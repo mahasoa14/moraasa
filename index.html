@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="mg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b6b53">
+  <meta name="description" content="MoraAsa — sehatra mampifandray olona amin'ny asa an-tserasera eto Madagasikara.">
+  <title>MoraAsa — Asa mora, dingana mazava</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="MoraAsa pejy fandraisana"><span class="brand-mark">M</span><span>MoraAsa</span></a>
+    <nav class="nav" aria-label="Navigation">
+      <a href="#fomba" data-i18n="navHow">Fomba fiasany</a>
+      <a href="#momba" data-i18n="navAbout">Momba anay</a>
+    </nav>
+    <label class="language">
+      <span class="sr-only">Fiteny</span>
+      <select id="language" aria-label="Safidio ny fiteny">
+        <option value="mg">Malagasy</option>
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="eyebrow">Sehatra asa an-tserasera</span>
+        <h1 data-i18n="headline">Mitadiava asa madinika, mandrosoa tsikelikely.</h1>
+        <p data-i18n="intro">MoraAsa dia sehatra kasaina hanampy ny olona hahita asa tsotra azo atao amin'ny finday na solosaina, araka ny fahafahana misy.</p>
+        <a class="primary-button" href="#fomba" data-i18n="cta">Fantaro ny fomba fiasany</a>
+        <p class="notice" data-i18n="notice">Dika fanombohana ity. Tsy mbola misy asa na fandoavam-bola mandeha eto.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="circle circle-one"></div><div class="circle circle-two"></div>
+        <div class="task-card"><span class="task-check">✓</span><div><strong data-i18n="sampleTask">Asa vita</strong><small data-i18n="sampleDesc">Dingana iray isaky ny mandeha</small></div></div>
+        <div class="phone-card"><span>✦</span><strong>MoraAsa</strong><small>Madagasikara</small></div>
+      </div>
+    </section>
+
+    <section class="section" id="fomba">
+      <div class="section-heading">
+        <span class="eyebrow" data-i18n="stepsLabel">Dingana tsotra</span>
+        <h2 data-i18n="stepsTitle">Ahoana no fiasany?</h2>
+      </div>
+      <div class="steps">
+        <article class="step"><span>01</span><h3 data-i18n="step1Title">Mamorona kaonty</h3><p data-i18n="step1Text">Hisoratra anarana rehefa misokatra ny fisoratana.</p></article>
+        <article class="step"><span>02</span><h3 data-i18n="step2Title">Misafidy asa</h3><p data-i18n="step2Text">Hijery ireo asa tena misy sy ny fepetra takiana.</p></article>
+        <article class="step"><span>03</span><h3 data-i18n="step3Title">Mandefa porofo</h3><p data-i18n="step3Text">Hanao ny asa ary handefa porofo hohamarinina.</p></article>
+      </div>
+    </section>
+
+    <section class="about" id="momba">
+      <div><span class="eyebrow" data-i18n="aboutLabel">Ny tanjonay</span><h2 data-i18n="aboutTitle">Asa mazava. Fitsipika mazava.</h2></div>
+      <p data-i18n="aboutText">Ny tanjon'ny MoraAsa dia ny hanolotra sehatra tsotra sy mangarahara. Tsy tokony handoa vola mialoha ny mpikambana vao mahazo mijery asa. Haseho mazava foana ny fepetra sy ny valisoa raha misy.</p>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">M</span><span>MoraAsa</span></a><p data-i18n="footer">© 2026 MoraAsa. Dika fanombohana.</p></footer>
+</body>
+</html>
