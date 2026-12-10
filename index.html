@@ -105,6 +105,29 @@
           <article><span>04</span><h3 data-admin-i18n="moduleProofs">Fanamarinana porofo</h3></article>
           <article><span>05</span><h3 data-admin-i18n="moduleRewards">Valisoa sy retrait</h3></article>
         </div>
+        <section class="admin-members" aria-labelledby="memberManagementTitle">
+          <div class="admin-members-heading">
+            <div><h3 id="memberManagementTitle" data-admin-i18n="memberListTitle">Lisitry ny mpikambana</h3>
+            <p data-admin-i18n="memberListIntro">Mpikambana voasoratra ao amin'ny MoraAsa.</p></div>
+            <button type="button" id="refreshMembers" class="secondary-button" data-admin-i18n="refresh">Havaozy</button>
+          </div>
+          <div class="admin-member-tools">
+            <input id="memberSearch" type="search" placeholder="Karohy amin'ny anarana na ID" aria-label="Karohy ny mpikambana">
+            <select id="memberStatusFilter" aria-label="Sivana satan'ny kaonty">
+              <option value="all" data-admin-i18n="filterAll">Sata rehetra</option>
+              <option value="active" data-admin-i18n="filterActive">Mavitrika</option>
+              <option value="inactive" data-admin-i18n="filterInactive">Tsy mavitrika</option>
+            </select>
+          </div>
+          <p id="memberListMessage" class="admin-list-message" role="status" aria-live="polite" data-admin-i18n="membersLoading">Ampidirina ny lisitra...</p>
+          <div class="admin-member-table-wrap">
+            <table class="admin-member-table">
+              <thead><tr><th data-admin-i18n="memberName">Anarana</th><th>ID</th><th data-admin-i18n="memberStatus">Satan'ny kaonty</th></tr></thead>
+              <tbody id="memberTableBody"></tbody>
+            </table>
+          </div>
+          <p class="admin-list-footnote" data-admin-i18n="memberLimit">Mpikambana 100 farafahabetsany no aseho eto isaky ny fangatahana.</p>
+        </section>
         <p class="admin-note" data-admin-i18n="note">Tsy mbola misy asa na valisoa azo tantanana eto. Hampifandraisina tsikelikely amin'ny database ireo sampana ireo.</p>
       </div>
     </section>
