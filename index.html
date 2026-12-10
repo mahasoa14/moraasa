@@ -11,6 +11,7 @@
   <script src="supabase-config.js"></script>
   <script src="app.js" defer></script>
   <script src="member.js" defer></script>
+  <script src="admin.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -76,6 +77,37 @@
       </div>
     </section>
 
+
+    <section class="admin-section" id="adminDashboard" hidden>
+      <div class="admin-panel">
+        <div class="admin-top">
+          <div>
+            <span class="eyebrow" data-admin-i18n="label">Foibe fitantanana</span>
+            <h2 data-admin-i18n="title">Dashboard Super Admin</h2>
+            <p class="admin-welcome" data-admin-i18n="welcome">Tongasoa, Super Administrateur</p>
+            <p id="adminEmail" class="admin-email"></p>
+          </div>
+          <button type="button" id="adminSignOut" class="secondary-button" data-admin-i18n="signOut">Hivoaka</button>
+        </div>
+        <p class="admin-intro" data-admin-i18n="intro">Eto no hitantanana ny MoraAsa manontolo. Ity no kinova voalohany amin'ny dashboard.</p>
+        <p id="adminAccessMessage" class="admin-message" role="status" hidden></p>
+        <div class="admin-stats">
+          <article><span data-admin-i18n="members">Mpikambana</span><strong>—</strong><small data-admin-i18n="pending">Hamboarina amin'ny dingana manaraka</small></article>
+          <article><span data-admin-i18n="advertisers">Annonceurs</span><strong>—</strong><small data-admin-i18n="pending">Hamboarina amin'ny dingana manaraka</small></article>
+          <article><span data-admin-i18n="tasks">Asa</span><strong>—</strong><small data-admin-i18n="pending">Hamboarina amin'ny dingana manaraka</small></article>
+          <article><span data-admin-i18n="proofs">Porofo miandry</span><strong>—</strong><small data-admin-i18n="pending">Hamboarina amin'ny dingana manaraka</small></article>
+        </div>
+        <h3 class="admin-modules-title" data-admin-i18n="modules">Sampana hotantanana</h3>
+        <div class="admin-modules">
+          <article><span>01</span><h3 data-admin-i18n="moduleMembers">Fitantanana mpikambana</h3></article>
+          <article><span>02</span><h3 data-admin-i18n="moduleAdvertisers">Fitantanana annonceurs</h3></article>
+          <article><span>03</span><h3 data-admin-i18n="moduleTasks">Famoronana sy fanaraha-maso asa</h3></article>
+          <article><span>04</span><h3 data-admin-i18n="moduleProofs">Fanamarinana porofo</h3></article>
+          <article><span>05</span><h3 data-admin-i18n="moduleRewards">Valisoa sy retrait</h3></article>
+        </div>
+        <p class="admin-note" data-admin-i18n="note">Tsy mbola misy asa na valisoa azo tantanana eto. Hampifandraisina tsikelikely amin'ny database ireo sampana ireo.</p>
+      </div>
+    </section>
 
     <section class="section" id="fomba">
       <div class="section-heading">
