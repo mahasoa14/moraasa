@@ -1,0 +1,11 @@
+(() => {
+ const client=window.moraasaSupabase, dashboard=document.querySelector("#memberDashboard"), auth=document.querySelector(".auth-section"), email=document.querySelector("#memberEmail"), status=document.querySelector("#accountStatusValue"), out=document.querySelector("#signOutButton"), lang=document.querySelector("#language");
+ const dict={mg:{memberLabel:"Kaontin’ny mpikambana",welcome:"Tongasoa eto MoraAsa",signOut:"Hivoaka",accountStatus:"Satan’ny kaonty",taskStatus:"Asa azo raisina",noTasks:"Mbola tsy misy",rewardStatus:"Valisoa voamarina",dashboardNote:"Haseho eto ny asa rehefa misy fampielezan-kevitra tena misy sy voavatsy vola. Tsy mila mandoa vola mialoha ianao.",active:"Mavitrika"},fr:{memberLabel:"Espace membre",welcome:"Bienvenue sur MoraAsa",signOut:"Déconnexion",accountStatus:"État du compte",taskStatus:"Missions disponibles",noTasks:"Aucune pour le moment",rewardStatus:"Récompenses validées",dashboardNote:"Les missions apparaîtront ici lorsqu'une campagne réelle et financée sera disponible. Aucun paiement anticipé n'est demandé.",active:"Actif"},en:{memberLabel:"Member area",welcome:"Welcome to MoraAsa",signOut:"Sign out",accountStatus:"Account status",taskStatus:"Available tasks",noTasks:"None yet",rewardStatus:"Verified rewards",dashboardNote:"Tasks will appear here when a real, funded campaign is available. No upfront payment is required.",active:"Active"}};
+ function translate(){const d=dict[lang?.value]||dict.mg;document.querySelectorAll("[data-member-i18n]").forEach(n=>{if(d[n.dataset.memberI18n])n.textContent=d[n.dataset.memberI18n]});if(status)status.textContent=d.active}
+ function render(user){dashboard.hidden=!user;auth.hidden=!!user;if(user)email.textContent=user.email||""}
+ lang?.addEventListener("change",translate);
+ out?.addEventListener("click",async()=>{if(!client)return;out.disabled=true;const {error}=await client.auth.signOut();out.disabled=false;if(error)alert(error.message)});
+ if(!client){render(null);return}
+ client.auth.getSession().then(({data,error})=>{if(error)console.error(error);render(data?.session?.user||null);translate()});
+ client.auth.onAuthStateChange((_event,session)=>{render(session?.user||null);translate()});
+})();
