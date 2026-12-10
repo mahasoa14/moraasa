@@ -5,120 +5,175 @@
   const authSection = document.querySelector(".auth-section");
   const signOut = document.querySelector("#adminSignOut");
   const language = document.querySelector("#language");
+  const tableBody = document.querySelector("#memberTableBody");
+  const listMessage = document.querySelector("#memberListMessage");
+  const searchInput = document.querySelector("#memberSearch");
+  const statusFilter = document.querySelector("#memberStatusFilter");
+  const refreshButton = document.querySelector("#refreshMembers");
+  let memberRows = [];
 
   const copy = {
     mg: {
-      label: "Foibe fitantanana", title: "Dashboard Super Admin",
-      welcome: "Tongasoa, Super Administrateur",
-      intro: "Eto no hitantanana ny MoraAsa manontolo. Ity no kinova voalohany amin'ny dashboard.",
-      members: "Mpikambana", advertisers: "Annonceurs", tasks: "Asa", proofs: "Porofo miandry",
-      pending: "Hamboarina amin'ny dingana manaraka",
-      modules: "Sampana hotantanana",
-      moduleMembers: "Fitantanana mpikambana",
-      moduleAdvertisers: "Fitantanana annonceurs",
-      moduleTasks: "Famoronana sy fanaraha-maso asa",
-      moduleProofs: "Fanamarinana porofo",
-      moduleRewards: "Valisoa sy retrait",
-      note: "Tsy mbola misy asa na valisoa azo tantanana eto. Hampifandraisina tsikelikely amin'ny database ireo sampana ireo.",
-      signOut: "Hivoaka",
-      denied: "Tsy manana zo Super Admin ity kaonty ity.",
-      loadError: "Tsy afaka nanamarina ny andraikitry ny kaonty. Hamarino ny fifandraisana sy ny fahazoan-dalana Supabase."
+      label:"Foibe fitantanana",title:"Dashboard Super Admin",welcome:"Tongasoa, Super Administrateur",
+      intro:"Eto no hitantanana ny MoraAsa manontolo. Ity no kinova voalohany amin'ny dashboard.",
+      members:"Mpikambana",advertisers:"Annonceurs",tasks:"Asa",proofs:"Porofo miandry",
+      pending:"Hamboarina amin'ny dingana manaraka",modules:"Sampana hotantanana",
+      moduleMembers:"Fitantanana mpikambana",moduleAdvertisers:"Fitantanana annonceurs",
+      moduleTasks:"Famoronana sy fanaraha-maso asa",moduleProofs:"Fanamarinana porofo",
+      moduleRewards:"Valisoa sy retrait",note:"Tsy mbola misy asa na valisoa azo tantanana eto. Hampifandraisina tsikelikely amin'ny database ireo sampana ireo.",
+      signOut:"Hivoaka",denied:"Tsy manana zo Super Admin ity kaonty ity.",
+      loadError:"Tsy afaka nanamarina ny andraikitry ny kaonty. Hamarino ny fifandraisana sy ny fahazoan-dalana Supabase.",
+      memberListTitle:"Lisitry ny mpikambana",memberListIntro:"Mpikambana voasoratra ao amin'ny MoraAsa.",
+      refresh:"Havaozy",filterAll:"Sata rehetra",filterActive:"Mavitrika",filterInactive:"Tsy mavitrika",
+      memberName:"Anarana",memberStatus:"Satan'ny kaonty",membersLoading:"Ampidirina ny lisitra...",
+      memberLimit:"Mpikambana 100 farafahabetsany no aseho eto isaky ny fangatahana.",
+      noMembers:"Mbola tsy misy mpikambana hita.",noMatch:"Tsy misy mifanaraka amin'ny fikarohana.",
+      memberLoadError:"Tsy afaka naka ny lisitry ny mpikambana. Mety tsy ampy ny fahazoan-dalana mamaky profiles.",
+      active:"Mavitrika",inactive:"Tsy mavitrika",unknown:"Tsy fantatra",unnamed:"Tsy misy anarana"
     },
     fr: {
-      label: "Centre d'administration", title: "Tableau de bord Super Admin",
-      welcome: "Bienvenue, Super Administrateur",
-      intro: "Gérez ici l'ensemble de MoraAsa. Il s'agit de la première version du tableau de bord.",
-      members: "Membres", advertisers: "Annonceurs", tasks: "Tâches", proofs: "Preuves en attente",
-      pending: "À développer à l'étape suivante",
-      modules: "Modules de gestion",
-      moduleMembers: "Gestion des membres",
-      moduleAdvertisers: "Gestion des annonceurs",
-      moduleTasks: "Création et suivi des tâches",
-      moduleProofs: "Vérification des preuves",
-      moduleRewards: "Récompenses et retraits",
-      note: "Aucune tâche ni récompense ne peut encore être gérée ici. Ces modules seront reliés progressivement à la base de données.",
-      signOut: "Déconnexion",
-      denied: "Ce compte ne possède pas le rôle Super Admin.",
-      loadError: "Impossible de vérifier le rôle du compte. Vérifiez la connexion et les autorisations Supabase."
+      label:"Centre d'administration",title:"Tableau de bord Super Admin",welcome:"Bienvenue, Super Administrateur",
+      intro:"Gérez ici l'ensemble de MoraAsa. Il s'agit de la première version du tableau de bord.",
+      members:"Membres",advertisers:"Annonceurs",tasks:"Tâches",proofs:"Preuves en attente",
+      pending:"À développer à l'étape suivante",modules:"Modules de gestion",
+      moduleMembers:"Gestion des membres",moduleAdvertisers:"Gestion des annonceurs",
+      moduleTasks:"Création et suivi des tâches",moduleProofs:"Vérification des preuves",
+      moduleRewards:"Récompenses et retraits",note:"Les tâches et récompenses ne sont pas encore gérables ici.",
+      signOut:"Déconnexion",denied:"Ce compte ne possède pas le rôle Super Admin.",
+      loadError:"Impossible de vérifier le rôle du compte.",
+      memberListTitle:"Liste des membres",memberListIntro:"Membres inscrits sur MoraAsa.",
+      refresh:"Actualiser",filterAll:"Tous les statuts",filterActive:"Actif",filterInactive:"Inactif",
+      memberName:"Nom",memberStatus:"Statut du compte",membersLoading:"Chargement de la liste...",
+      memberLimit:"Jusqu'à 100 membres affichés par demande.",noMembers:"Aucun membre trouvé.",
+      noMatch:"Aucun résultat correspondant.",memberLoadError:"Impossible de charger les membres. Vérifiez les autorisations de lecture des profils.",
+      active:"Actif",inactive:"Inactif",unknown:"Inconnu",unnamed:"Sans nom"
     },
     en: {
-      label: "Administration", title: "Super Admin Dashboard",
-      welcome: "Welcome, Super Administrator",
-      intro: "Manage the MoraAsa platform here. This is the first version of the dashboard.",
-      members: "Members", advertisers: "Advertisers", tasks: "Tasks", proofs: "Pending proofs",
-      pending: "Coming in a later step",
-      modules: "Management modules",
-      moduleMembers: "Member management",
-      moduleAdvertisers: "Advertiser management",
-      moduleTasks: "Task creation and monitoring",
-      moduleProofs: "Proof review",
-      moduleRewards: "Rewards and withdrawals",
-      note: "Tasks and rewards cannot be managed here yet. These modules will be connected to the database step by step.",
-      signOut: "Sign out",
-      denied: "This account does not have the Super Admin role.",
-      loadError: "Could not verify this account's role. Check the connection and Supabase permissions."
+      label:"Administration",title:"Super Admin Dashboard",welcome:"Welcome, Super Administrator",
+      intro:"Manage the MoraAsa platform here. This is the first version of the dashboard.",
+      members:"Members",advertisers:"Advertisers",tasks:"Tasks",proofs:"Pending proofs",
+      pending:"Coming in a later step",modules:"Management modules",
+      moduleMembers:"Member management",moduleAdvertisers:"Advertiser management",
+      moduleTasks:"Task creation and monitoring",moduleProofs:"Proof review",
+      moduleRewards:"Rewards and withdrawals",note:"Tasks and rewards cannot be managed here yet.",
+      signOut:"Sign out",denied:"This account does not have the Super Admin role.",
+      loadError:"Could not verify this account's role.",
+      memberListTitle:"Member list",memberListIntro:"Members registered on MoraAsa.",
+      refresh:"Refresh",filterAll:"All statuses",filterActive:"Active",filterInactive:"Inactive",
+      memberName:"Name",memberStatus:"Account status",membersLoading:"Loading members...",
+      memberLimit:"Up to 100 members are shown per request.",noMembers:"No members found.",
+      noMatch:"No matching results.",memberLoadError:"Could not load members. Check profile read permissions.",
+      active:"Active",inactive:"Inactive",unknown:"Unknown",unnamed:"Unnamed"
     }
   };
-
+  const t = () => copy[language?.value] || copy.mg;
   function translate() {
-    const t = copy[language?.value] || copy.mg;
-    dashboard?.querySelectorAll("[data-admin-i18n]").forEach((node) => {
-      const key = node.dataset.adminI18n;
-      if (t[key]) node.textContent = t[key];
+    const words=t();
+    dashboard?.querySelectorAll("[data-admin-i18n]").forEach(node => {
+      const key=node.dataset.adminI18n;
+      if(words[key]) node.textContent=words[key];
     });
+    if(searchInput) searchInput.placeholder=language?.value==="fr"?"Rechercher par nom ou ID":language?.value==="en"?"Search by name or ID":"Karohy amin'ny anarana na ID";
+    renderMemberRows();
   }
-
-  async function render(user) {
-    if (!dashboard) return;
-    dashboard.hidden = true;
-    if (memberDashboard) memberDashboard.hidden = !user;
-    if (authSection) authSection.hidden = !!user;
-    if (!user || !client) return;
-
-    const { data, error } = await client
-      .from("profiles")
-      .select("role, account_status")
-      .eq("id", user.id)
-      .maybeSingle();
-
-    if (error) {
-      if (memberDashboard) memberDashboard.hidden = true;
-      if (authSection) authSection.hidden = false;
-      const message = dashboard.querySelector("#adminAccessMessage");
-      message.textContent = copy[language?.value || "mg"].loadError;
-      message.hidden = false;
+  function showListMessage(message,isError=false) {
+    if(!listMessage) return;
+    listMessage.textContent=message;
+    listMessage.hidden=false;
+    listMessage.classList.toggle("error",isError);
+  }
+  function renderMemberRows() {
+    if(!tableBody) return;
+    const words=t();
+    const term=(searchInput?.value||"").trim().toLowerCase();
+    const status=statusFilter?.value||"all";
+    const filtered=memberRows.filter(row=>{
+      const active=row.account_status==="active";
+      const matchesStatus=status==="all"||(status==="active"&&active)||(status==="inactive"&&!active);
+      const name=(row.full_name||"").toLowerCase();
+      return matchesStatus&&(name.includes(term)||row.id.toLowerCase().includes(term));
+    });
+    tableBody.replaceChildren();
+    filtered.forEach(row=>{
+      const tr=document.createElement("tr");
+      const name=document.createElement("td");
+      name.textContent=row.full_name||words.unnamed;
+      const id=document.createElement("td");
+      id.textContent=row.id.slice(0,8)+"…";
+      id.className="member-id";
+      id.title=row.id;
+      const state=document.createElement("td");
+      const pill=document.createElement("span");
+      const active=row.account_status==="active";
+      pill.className="admin-status"+(active?"":" inactive");
+      pill.textContent=row.account_status==="active"?words.active:row.account_status==="inactive"?words.inactive:words.unknown;
+      state.append(pill);tr.append(name,id,state);tableBody.append(tr);
+    });
+    if(memberRows.length===0) showListMessage(words.noMembers);
+    else if(filtered.length===0) showListMessage(words.noMatch);
+    else { listMessage.hidden=true; listMessage.classList.remove("error"); }
+  }
+  async function loadMembers() {
+    if(!client||!listMessage) return;
+    if(refreshButton) refreshButton.disabled=true;
+    showListMessage(t().membersLoading);
+    const {data,error,count}=await client.from("profiles")
+      .select("id, full_name, role, account_status",{count:"exact"})
+      .eq("role","member")
+      .order("full_name",{ascending:true})
+      .limit(100);
+    if(refreshButton) refreshButton.disabled=false;
+    if(error) {
+      memberRows=[];
+      tableBody?.replaceChildren();
+      showListMessage(t().memberLoadError+" ("+error.message+")",true);
       return;
     }
-
-    if (data?.role === "super_admin" && data?.account_status === "active") {
-      if (memberDashboard) memberDashboard.hidden = true;
-      if (authSection) authSection.hidden = true;
-      dashboard.hidden = false;
-      dashboard.querySelector("#adminEmail").textContent = user.email || "";
-      dashboard.querySelector("#adminAccessMessage").hidden = true;
+    memberRows=data||[];
+    const countNode=dashboard?.querySelector(".admin-stats article:first-child strong");
+    if(countNode) countNode.textContent=String(count??memberRows.length);
+    renderMemberRows();
+  }
+  async function render(user) {
+    if(!dashboard) return;
+    dashboard.hidden=true;
+    if(memberDashboard) memberDashboard.hidden=!user;
+    if(authSection) authSection.hidden=!!user;
+    if(!user||!client) return;
+    const {data,error}=await client.from("profiles").select("role, account_status").eq("id",user.id).maybeSingle();
+    if(error) {
+      if(memberDashboard) memberDashboard.hidden=true;
+      if(authSection) authSection.hidden=false;
+      const message=dashboard.querySelector("#adminAccessMessage");
+      message.textContent=t().loadError;message.hidden=false;return;
+    }
+    if(data?.role==="super_admin"&&data?.account_status==="active") {
+      if(memberDashboard) memberDashboard.hidden=true;
+      if(authSection) authSection.hidden=true;
+      dashboard.hidden=false;
+      dashboard.querySelector("#adminEmail").textContent=user.email||"";
+      dashboard.querySelector("#adminAccessMessage").hidden=true;
       translate();
+      loadMembers();
     } else {
-      dashboard.hidden = true;
-      if (memberDashboard) memberDashboard.hidden = false;
-      if (authSection) authSection.hidden = true;
+      dashboard.hidden=true;
+      if(memberDashboard) memberDashboard.hidden=false;
+      if(authSection) authSection.hidden=true;
     }
   }
-
-  language?.addEventListener("change", translate);
-  signOut?.addEventListener("click", async () => {
-    if (!client) return;
-    signOut.disabled = true;
-    const { error } = await client.auth.signOut();
-    signOut.disabled = false;
-    if (error) {
-      const message = dashboard.querySelector("#adminAccessMessage");
-      message.textContent = error.message;
-      message.hidden = false;
-    }
+  language?.addEventListener("change",translate);
+  searchInput?.addEventListener("input",renderMemberRows);
+  statusFilter?.addEventListener("change",renderMemberRows);
+  refreshButton?.addEventListener("click",loadMembers);
+  signOut?.addEventListener("click",async()=>{
+    if(!client)return;
+    signOut.disabled=true;
+    const {error}=await client.auth.signOut();
+    signOut.disabled=false;
+    if(error) {const message=dashboard.querySelector("#adminAccessMessage");message.textContent=error.message;message.hidden=false;}
   });
-
-  if (client) {
-    client.auth.getSession().then(({ data }) => render(data?.session?.user || null));
-    client.auth.onAuthStateChange((_event, session) => render(session?.user || null));
+  if(client) {
+    client.auth.getSession().then(({data})=>render(data?.session?.user||null));
+    client.auth.onAuthStateChange((_event,session)=>render(session?.user||null));
   }
 })();
