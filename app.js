@@ -33,6 +33,7 @@ document.querySelector("#signupTab").addEventListener("click", () => { authMode 
 document.querySelector("#loginTab").addEventListener("click", () => { authMode = "login"; updateAuthMode(); showAuthMessage(translations[currentLanguage].authReady); });
 const supabaseReady = Boolean(window.supabase && window.MORAASA_SUPABASE_URL && window.MORAASA_SUPABASE_PUBLISHABLE_KEY);
 const supabaseClient = supabaseReady ? window.supabase.createClient(window.MORAASA_SUPABASE_URL, window.MORAASA_SUPABASE_PUBLISHABLE_KEY) : null;
+window.moraasaSupabase = supabaseClient;
 document.querySelector("#authForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!supabaseClient) { showAuthMessage("Tsy tafapetraka ny fifandraisana amin'ny Supabase. Hamarino ny internet sy ny config.", true); return; }
