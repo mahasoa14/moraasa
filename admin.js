@@ -98,11 +98,9 @@
       dashboard.querySelector("#adminAccessMessage").hidden = true;
       translate();
     } else {
-      if (memberDashboard) memberDashboard.hidden = true;
-      if (authSection) authSection.hidden = false;
-      const message = dashboard.querySelector("#adminAccessMessage");
-      message.textContent = copy[language?.value || "mg"].denied;
-      message.hidden = false;
+      dashboard.hidden = true;
+      if (memberDashboard) memberDashboard.hidden = false;
+      if (authSection) authSection.hidden = true;
     }
   }
 
