@@ -11,6 +11,7 @@
   const statusFilter = document.querySelector("#memberStatusFilter");
   const refreshButton = document.querySelector("#refreshMembers");
   let memberRows = [];
+  let renderVersion = 0;
 
   const copy = {
     mg: {
@@ -135,12 +136,14 @@
     renderMemberRows();
   }
   async function render(user) {
+    const currentRender = ++renderVersion;
     if(!dashboard) return;
     dashboard.hidden=true;
     if(memberDashboard) memberDashboard.hidden=!user;
     if(authSection) authSection.hidden=!!user;
     if(!user||!client) return;
     const {data,error}=await client.from("profiles").select("role, account_status").eq("id",user.id).maybeSingle();
+    if(currentRender !== renderVersion) return;
     if(error) {
       if(memberDashboard) memberDashboard.hidden=true;
       if(authSection) authSection.hidden=false;
@@ -173,7 +176,7 @@
     if(error) {const message=dashboard.querySelector("#adminAccessMessage");message.textContent=error.message;message.hidden=false;}
   });
   if(client) {
-    client.auth.getSession().then(({data})=>render(data?.session?.user||null));
+    // INITIAL_SESSION sy SIGNED_IN no mitantana ny routing; ialana ny getSession() faharoa izay mety hamerina state taloha.
     client.auth.onAuthStateChange((_event,session)=>render(session?.user||null));
   }
 })();
