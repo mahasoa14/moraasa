@@ -241,7 +241,7 @@
     const {data:existing,error:checkError}=await client.from("rewards").select("id")
       .eq("task_id",row.task_id).eq("member_id",row.member_id).limit(1);
     if(checkError){if(button)button.disabled=false;showProofMessage(t().proofUpdateError+checkError.message,true);return;}
-    if(existing?.length){if(button)button.disabled=false;showProofMessage(t().proofUpdated);await loadRewards();return;}
+    if(existing?.length){if(button)button.disabled=false;showProofMessage(t().proofUpdated);await loadRewards();await loadProofs();return;}
     const {data:task,error:taskError}=await client.from("tasks").select("reward_amount").eq("id",row.task_id).maybeSingle();
     if(taskError||!task||!Number.isSafeInteger(Number(task.reward_amount))||Number(task.reward_amount)<=0){
       if(button)button.disabled=false;showProofMessage(t().proofUpdateError+"Tsy afaka naka ny sandan'ny valisoa amin'ilay asa.",true);return;
@@ -250,8 +250,8 @@
       task_id:row.task_id,member_id:row.member_id,amount:Number(task.reward_amount),status:"credited"
     });
     if(button)button.disabled=false;
-    if(rewardError){showProofMessage(t().proofUpdateError+rewardError.message,true);return;}
-    showProofMessage(t().proofUpdated);await loadRewards();
+    if(rewardError){showProofMessage(t().proofUpdateError+rewardError.message,true);await loadProofs();return;}
+    showProofMessage(t().proofUpdated);await loadRewards();await loadProofs();
   }
   async function reviewProof(row,status){
     if(!window.confirm(t().proofConfirm))return;
