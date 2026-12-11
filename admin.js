@@ -35,6 +35,7 @@
       memberLoadError:"Tsy afaka naka ny lisitry ny mpikambana. Mety tsy ampy ny fahazoan-dalana mamaky profiles.",
       active:"Mavitrika",inactive:"Tsy mavitrika",unknown:"Tsy fantatra",unnamed:"Tsy misy anarana",advertiserListTitle:"Fangatahana ho Annonceur",advertiserListIntro:"Jereo sy diniho ny fangatahana nalefan'ny mpikambana.",appLoading:"Ampidirina ny fangatahana...",appNone:"Tsy mbola misy fangatahana.",appError:"Tsy afaka naka ny fangatahana.",approve:"Ankatoavy",reject:"Lavina",business:"Orinasa / activité",owner:"Tompon'andraikitra",phone:"Finday",activity:"Karazana activité",appStatus:"Sata",pendingApp:"Miandry",approvedApp:"Nankatoavina",rejectedApp:"Nolavina",reviewed:"Voatahiry ny fanapahan-kevitra.",rejectReason:"Antony fandavana (tsy voatery):",
       campaignTitle:"Famoronana fampielezan-kevitra",campaignIntro:"Mamorona campagne vaovao. Hijanona miandry fanamarinana ny famatsiam-bola.",campaignName:"Anaran'ny campagne",campaignDescription:"Fanazavana sy toromarika",campaignBudget:"Tetibola (Ar)",campaignReward:"Valisoa isaky ny asa (Ar)",campaignCreate:"Tehirizo ny campagne",campaignStatus:"Sata",campaignLoading:"Ampidirina ny campagnes...",campaignNone:"Tsy mbola misy campagne.",campaignSaved:"Voatahiry ny campagne ary miandry fanamarinana ny famatsiam-bola.",campaignError:"Tsy nahomby ny fitahirizana na famakiana campagne: ",campaignPending:"Miandry",campaignActive:"Mavitrika",campaignPaused:"Niato",campaignCompleted:"Vita",campaignRejected:"Nolavina",
+      campaignAction:"Hetsika",campaignActivate:"Alefa",campaignPause:"Atsaharo",campaignResume:"Tohizo",campaignActivateConfirm:"Efa nohamarininao ivelan'ny MoraAsa ve fa voaray ny fandoavam-bola? Raha eny vao alefa ny campagne.",campaignUpdated:"Novaina ny satan'ny campagne.",campaignUpdateError:"Tsy afaka nanova ny sata: ",campaignFundingWarning:"Aza alefa raha tsy efa voamarina ny fandoavam-bola.",
     },
     fr: {
       label:"Centre d'administration",title:"Tableau de bord Super Admin",welcome:"Bienvenue, Super Administrateur",
@@ -53,6 +54,7 @@
       noMatch:"Aucun résultat correspondant.",memberLoadError:"Impossible de charger les membres. Vérifiez les autorisations de lecture des profils.",
       active:"Actif",inactive:"Inactif",unknown:"Inconnu",unnamed:"Sans nom",advertiserListTitle:"Demandes annonceur",advertiserListIntro:"Consultez et examinez les demandes envoyées par les membres.",appLoading:"Chargement des demandes...",appNone:"Aucune demande pour le moment.",appError:"Impossible de charger les demandes.",approve:"Approuver",reject:"Refuser",business:"Entreprise / activité",owner:"Responsable",phone:"Téléphone",activity:"Type d'activité",appStatus:"Statut",pendingApp:"En attente",approvedApp:"Approuvée",rejectedApp:"Refusée",reviewed:"Décision enregistrée.",rejectReason:"Motif du refus (facultatif) :",
       campaignTitle:"Créer une campagne",campaignIntro:"Créez une campagne. Elle restera en attente de vérification du financement.",campaignName:"Nom de la campagne",campaignDescription:"Description et consignes",campaignBudget:"Budget (Ar)",campaignReward:"Récompense par tâche (Ar)",campaignCreate:"Enregistrer la campagne",campaignStatus:"Statut",campaignLoading:"Chargement des campagnes...",campaignNone:"Aucune campagne pour le moment.",campaignSaved:"Campagne enregistrée, en attente de vérification du financement.",campaignError:"Impossible d’enregistrer ou de charger la campagne : ",campaignPending:"En attente",campaignActive:"Active",campaignPaused:"En pause",campaignCompleted:"Terminée",campaignRejected:"Refusée",
+      campaignAction:"Action",campaignActivate:"Activer",campaignPause:"Mettre en pause",campaignResume:"Reprendre",campaignActivateConfirm:"Avez-vous vérifié en dehors de MoraAsa que le paiement a bien été reçu ? N'activez la campagne que si oui.",campaignUpdated:"Statut de la campagne mis à jour.",campaignUpdateError:"Impossible de modifier le statut : ",campaignFundingWarning:"N'activez pas avant d'avoir vérifié le paiement.",
     },
     en: {
       label:"Administration",title:"Super Admin Dashboard",welcome:"Welcome, Super Administrator",
@@ -71,6 +73,7 @@
       noMatch:"No matching results.",memberLoadError:"Could not load members. Check profile read permissions.",
       active:"Active",inactive:"Inactive",unknown:"Unknown",unnamed:"Unnamed",advertiserListTitle:"Advertiser applications",advertiserListIntro:"Review applications submitted by members.",appLoading:"Loading applications...",appNone:"No applications yet.",appError:"Could not load applications.",approve:"Approve",reject:"Reject",business:"Business / activity",owner:"Contact person",phone:"Phone",activity:"Activity type",appStatus:"Status",pendingApp:"Pending",approvedApp:"Approved",rejectedApp:"Rejected",reviewed:"Decision saved.",rejectReason:"Reason for rejection (optional):",
       campaignTitle:"Create campaign",campaignIntro:"Create a campaign. It will remain pending until its funding is verified.",campaignName:"Campaign name",campaignDescription:"Description and instructions",campaignBudget:"Budget (Ar)",campaignReward:"Reward per task (Ar)",campaignCreate:"Save campaign",campaignStatus:"Status",campaignLoading:"Loading campaigns...",campaignNone:"No campaigns yet.",campaignSaved:"Campaign saved and awaiting funding verification.",campaignError:"Could not save or load campaign: ",campaignPending:"Pending",campaignActive:"Active",campaignPaused:"Paused",campaignCompleted:"Completed",campaignRejected:"Rejected",
+      campaignAction:"Action",campaignActivate:"Activate",campaignPause:"Pause",campaignResume:"Resume",campaignActivateConfirm:"Have you verified outside MoraAsa that payment has been received? Activate the campaign only if yes.",campaignUpdated:"Campaign status updated.",campaignUpdateError:"Could not update status: ",campaignFundingWarning:"Do not activate until payment has been verified.",
     }
   };
   const t = () => copy[language?.value] || copy.mg;
@@ -190,9 +193,24 @@
       const reward=document.createElement("td");reward.textContent=Number(row.reward_per_task).toLocaleString()+" Ar";tr.append(reward);
       const status=document.createElement("td");
       const labels={pending:w.campaignPending,active:w.campaignActive,paused:w.campaignPaused,completed:w.campaignCompleted,rejected:w.campaignRejected};
-      status.textContent=labels[row.status]||row.status;tr.append(status);campaignBody.append(tr);
+      status.textContent=labels[row.status]||row.status;tr.append(status);
+      const actions=document.createElement("td");
+      if(row.status==="pending"||row.status==="paused"||row.status==="active"){
+        const action=document.createElement("button");action.type="button";action.className="secondary-button";
+        action.textContent=row.status==="pending"?w.campaignActivate:row.status==="paused"?w.campaignResume:w.campaignPause;
+        action.addEventListener("click",()=>changeCampaignStatus(row));
+        actions.append(action);
+      } else actions.textContent="—";
+      tr.append(actions);campaignBody.append(tr);
     });
     if(!campaignRows.length)showCampaignMessage(w.campaignNone);else campaignMessage.hidden=true;
+  }
+  async function changeCampaignStatus(row){
+    let nextStatus=row.status==="pending"?"active":row.status==="active"?"paused":"active";
+    if(nextStatus==="active"&&!window.confirm(t().campaignActivateConfirm+"\n"+t().campaignFundingWarning))return;
+    const {error}=await client.from("campaigns").update({status:nextStatus}).eq("id",row.id);
+    if(error){showCampaignMessage(t().campaignUpdateError+error.message,true);return;}
+    showCampaignMessage(t().campaignUpdated);await loadCampaigns();
   }
   async function loadCampaigns(){
     if(!client)return;
