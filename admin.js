@@ -12,6 +12,7 @@
   const refreshButton = document.querySelector("#refreshMembers");
   let memberRows = [];
   let renderVersion = 0;
+  let advertiserRows = [];
 
   const copy = {
     mg: {
@@ -30,7 +31,7 @@
       memberLimit:"Mpikambana 100 farafahabetsany no aseho eto isaky ny fangatahana.",
       noMembers:"Mbola tsy misy mpikambana hita.",noMatch:"Tsy misy mifanaraka amin'ny fikarohana.",
       memberLoadError:"Tsy afaka naka ny lisitry ny mpikambana. Mety tsy ampy ny fahazoan-dalana mamaky profiles.",
-      active:"Mavitrika",inactive:"Tsy mavitrika",unknown:"Tsy fantatra",unnamed:"Tsy misy anarana"
+      active:"Mavitrika",inactive:"Tsy mavitrika",unknown:"Tsy fantatra",unnamed:"Tsy misy anarana",advertiserListTitle:"Fangatahana ho Annonceur",advertiserListIntro:"Jereo sy diniho ny fangatahana nalefan'ny mpikambana.",appLoading:"Ampidirina ny fangatahana...",appNone:"Tsy mbola misy fangatahana.",appError:"Tsy afaka naka ny fangatahana.",approve:"Ankatoavy",reject:"Lavina",business:"Orinasa / activité",owner:"Tompon'andraikitra",phone:"Finday",activity:"Karazana activité",appStatus:"Sata",pendingApp:"Miandry",approvedApp:"Nankatoavina",rejectedApp:"Nolavina",reviewed:"Voatahiry ny fanapahan-kevitra.",rejectReason:"Antony fandavana (tsy voatery):"
     },
     fr: {
       label:"Centre d'administration",title:"Tableau de bord Super Admin",welcome:"Bienvenue, Super Administrateur",
@@ -47,7 +48,7 @@
       memberName:"Nom",memberStatus:"Statut du compte",membersLoading:"Chargement de la liste...",
       memberLimit:"Jusqu'à 100 membres affichés par demande.",noMembers:"Aucun membre trouvé.",
       noMatch:"Aucun résultat correspondant.",memberLoadError:"Impossible de charger les membres. Vérifiez les autorisations de lecture des profils.",
-      active:"Actif",inactive:"Inactif",unknown:"Inconnu",unnamed:"Sans nom"
+      active:"Actif",inactive:"Inactif",unknown:"Inconnu",unnamed:"Sans nom",advertiserListTitle:"Demandes annonceur",advertiserListIntro:"Consultez et examinez les demandes envoyées par les membres.",appLoading:"Chargement des demandes...",appNone:"Aucune demande pour le moment.",appError:"Impossible de charger les demandes.",approve:"Approuver",reject:"Refuser",business:"Entreprise / activité",owner:"Responsable",phone:"Téléphone",activity:"Type d'activité",appStatus:"Statut",pendingApp:"En attente",approvedApp:"Approuvée",rejectedApp:"Refusée",reviewed:"Décision enregistrée.",rejectReason:"Motif du refus (facultatif) :"
     },
     en: {
       label:"Administration",title:"Super Admin Dashboard",welcome:"Welcome, Super Administrator",
@@ -64,7 +65,7 @@
       memberName:"Name",memberStatus:"Account status",membersLoading:"Loading members...",
       memberLimit:"Up to 100 members are shown per request.",noMembers:"No members found.",
       noMatch:"No matching results.",memberLoadError:"Could not load members. Check profile read permissions.",
-      active:"Active",inactive:"Inactive",unknown:"Unknown",unnamed:"Unnamed"
+      active:"Active",inactive:"Inactive",unknown:"Unknown",unnamed:"Unnamed",advertiserListTitle:"Advertiser applications",advertiserListIntro:"Review applications submitted by members.",appLoading:"Loading applications...",appNone:"No applications yet.",appError:"Could not load applications.",approve:"Approve",reject:"Reject",business:"Business / activity",owner:"Contact person",phone:"Phone",activity:"Activity type",appStatus:"Status",pendingApp:"Pending",approvedApp:"Approved",rejectedApp:"Rejected",reviewed:"Decision saved.",rejectReason:"Reason for rejection (optional):"
     }
   };
   const t = () => copy[language?.value] || copy.mg;
@@ -135,6 +136,37 @@
     if(countNode) countNode.textContent=String(count??memberRows.length);
     renderMemberRows();
   }
+
+  function showAdvertiserMessage(message,isError=false){const node=document.querySelector("#advertiserListMessage");if(!node)return;node.textContent=message;node.hidden=false;node.classList.toggle("error",isError);}
+  function renderAdvertisers(){
+    const body=document.querySelector("#advertiserTableBody");if(!body)return;body.replaceChildren();const w=t();
+    advertiserRows.forEach(row=>{const tr=document.createElement("tr");
+      [row.business_name,row.owner_name,row.phone].forEach(value=>{const td=document.createElement("td");td.textContent=value||"—";tr.append(td)});
+      const status=document.createElement("td");status.textContent=row.status==="approved"?w.approvedApp:row.status==="rejected"?w.rejectedApp:w.pendingApp;tr.append(status);
+      const actions=document.createElement("td");
+      if(row.status==="pending"){
+        const yes=document.createElement("button");yes.type="button";yes.className="secondary-button";yes.textContent=w.approve;yes.addEventListener("click",()=>reviewAdvertiser(row.id,"approved"));
+        const no=document.createElement("button");no.type="button";no.className="secondary-button";no.textContent=w.reject;no.addEventListener("click",()=>reviewAdvertiser(row.id,"rejected"));
+        actions.append(yes,no);
+      } else actions.textContent="—";
+      tr.append(actions);body.append(tr);
+    });
+    if(!advertiserRows.length)showAdvertiserMessage(w.appNone);else{const n=document.querySelector("#advertiserListMessage");n.hidden=true;}
+  }
+  async function loadAdvertisers(){
+    const button=document.querySelector("#refreshAdvertisers");if(button)button.disabled=true;showAdvertiserMessage(t().appLoading);
+    const {data,error}=await client.from("advertiser_applications").select("id,user_id,business_name,owner_name,phone,activity_type,status,rejection_reason,created_at").order("created_at",{ascending:false}).limit(100);
+    if(button)button.disabled=false;
+    if(error){advertiserRows=[];renderAdvertisers();showAdvertiserMessage(t().appError+" ("+error.message+")",true);return;}
+    advertiserRows=data||[];renderAdvertisers();
+  }
+  async function reviewAdvertiser(id,status){
+    let reason=null;if(status==="rejected"){reason=window.prompt(t().rejectReason)||"";}
+    const {error}=await client.from("advertiser_applications").update({status,rejection_reason:status==="rejected"?reason:null}).eq("id",id);
+    if(error){showAdvertiserMessage(t().appError+" ("+error.message+")",true);return;}
+    showAdvertiserMessage(t().reviewed);await loadAdvertisers();
+  }
+
   async function render(user) {
     const currentRender = ++renderVersion;
     if(!dashboard) return;
@@ -158,6 +190,7 @@
       dashboard.querySelector("#adminAccessMessage").hidden=true;
       translate();
       loadMembers();
+      loadAdvertisers();
     } else {
       dashboard.hidden=true;
       if(memberDashboard) memberDashboard.hidden=false;
@@ -168,6 +201,7 @@
   searchInput?.addEventListener("input",renderMemberRows);
   statusFilter?.addEventListener("change",renderMemberRows);
   refreshButton?.addEventListener("click",loadMembers);
+  document.querySelector("#refreshAdvertisers")?.addEventListener("click",loadAdvertisers);
   signOut?.addEventListener("click",async()=>{
     if(!client)return;
     signOut.disabled=true;
