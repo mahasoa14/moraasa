@@ -36,7 +36,7 @@
       active:"Mavitrika",inactive:"Tsy mavitrika",unknown:"Tsy fantatra",unnamed:"Tsy misy anarana",advertiserListTitle:"Fangatahana ho Annonceur",advertiserListIntro:"Jereo sy diniho ny fangatahana nalefan'ny mpikambana.",appLoading:"Ampidirina ny fangatahana...",appNone:"Tsy mbola misy fangatahana.",appError:"Tsy afaka naka ny fangatahana.",approve:"Ankatoavy",reject:"Lavina",business:"Orinasa / activité",owner:"Tompon'andraikitra",phone:"Finday",activity:"Karazana activité",appStatus:"Sata",pendingApp:"Miandry",approvedApp:"Nankatoavina",rejectedApp:"Nolavina",reviewed:"Voatahiry ny fanapahan-kevitra.",rejectReason:"Antony fandavana (tsy voatery):",
       campaignTitle:"Famoronana fampielezan-kevitra",campaignIntro:"Mamorona campagne vaovao. Hijanona miandry fanamarinana ny famatsiam-bola.",campaignName:"Anaran'ny campagne",campaignDescription:"Fanazavana sy toromarika",campaignBudget:"Tetibola (Ar)",campaignReward:"Valisoa isaky ny asa (Ar)",campaignCreate:"Tehirizo ny campagne",campaignStatus:"Sata",campaignLoading:"Ampidirina ny campagnes...",campaignNone:"Tsy mbola misy campagne.",campaignSaved:"Voatahiry ny campagne ary miandry fanamarinana ny famatsiam-bola.",campaignError:"Tsy nahomby ny fitahirizana na famakiana campagne: ",campaignPending:"Miandry",campaignActive:"Mavitrika",campaignPaused:"Niato",campaignCompleted:"Vita",campaignRejected:"Nolavina",
       campaignAction:"Hetsika",campaignActivate:"Alefa",campaignPause:"Atsaharo",campaignResume:"Tohizo",campaignActivateConfirm:"Efa nohamarininao ivelan'ny MoraAsa ve fa voaray ny fandoavam-bola? Raha eny vao alefa ny campagne.",campaignUpdated:"Novaina ny satan'ny campagne.",campaignUpdateError:"Tsy afaka nanova ny sata: ",campaignFundingWarning:"Aza alefa raha tsy efa voamarina ny fandoavam-bola.",
-      proofReviewTitle:"Fanamarinana porofo",proofReviewIntro:"Jereo ny porofo nalefan’ny mpikambana ary ankatoavy na lavina.",proofLoading:"Ampidirina ny porofo...",proofNone:"Mbola tsy misy porofo miandry.",proofError:"Tsy afaka naka porofo: ",proofTask:"ID asa",proofMember:"ID mpikambana",proofContent:"Porofo",proofDate:"Daty",proofStatus:"Sata",proofPending:"Miandry",proofApproved:"Nankatoavina",proofRejected:"Nolavina",proofApprove:"Ankatoavy",proofReject:"Lavina",proofUpdated:"Voatahiry ny fanapahan-kevitra.",proofUpdateError:"Tsy afaka nanova ny sata: ",proofConfirm:"Hamarino tsara ny porofo alohan’ny hanapahana hevitra.",
+      rewardTitle:"Fitantanana valisoa",rewardIntro:"Jereo ny valisoa voarakitra ao amin’ny kaontin’ny mpikambana.",rewardAmount:"Vola (Ar)",rewardLoading:"Ampidirina ny valisoa...",rewardNone:"Mbola tsy misy valisoa voarakitra.",rewardError:"Tsy afaka naka valisoa: ",rewardTotal:"Fitambaran’ny valisoa voarakitra",proofReviewTitle:"Fanamarinana porofo",proofReviewIntro:"Jereo ny porofo nalefan’ny mpikambana ary ankatoavy na lavina.",proofLoading:"Ampidirina ny porofo...",proofNone:"Mbola tsy misy porofo miandry.",proofError:"Tsy afaka naka porofo: ",proofTask:"ID asa",proofMember:"ID mpikambana",proofContent:"Porofo",proofDate:"Daty",proofStatus:"Sata",proofPending:"Miandry",proofApproved:"Nankatoavina",proofRejected:"Nolavina",proofApprove:"Ankatoavy",proofReject:"Lavina",proofUpdated:"Voatahiry ny fanapahan-kevitra.",proofUpdateError:"Tsy afaka nanova ny sata: ",proofConfirm:"Hamarino tsara ny porofo alohan’ny hanapahana hevitra.",
     },
     fr: {
       label:"Centre d'administration",title:"Tableau de bord Super Admin",welcome:"Bienvenue, Super Administrateur",
@@ -56,7 +56,7 @@
       active:"Actif",inactive:"Inactif",unknown:"Inconnu",unnamed:"Sans nom",advertiserListTitle:"Demandes annonceur",advertiserListIntro:"Consultez et examinez les demandes envoyées par les membres.",appLoading:"Chargement des demandes...",appNone:"Aucune demande pour le moment.",appError:"Impossible de charger les demandes.",approve:"Approuver",reject:"Refuser",business:"Entreprise / activité",owner:"Responsable",phone:"Téléphone",activity:"Type d'activité",appStatus:"Statut",pendingApp:"En attente",approvedApp:"Approuvée",rejectedApp:"Refusée",reviewed:"Décision enregistrée.",rejectReason:"Motif du refus (facultatif) :",
       campaignTitle:"Créer une campagne",campaignIntro:"Créez une campagne. Elle restera en attente de vérification du financement.",campaignName:"Nom de la campagne",campaignDescription:"Description et consignes",campaignBudget:"Budget (Ar)",campaignReward:"Récompense par tâche (Ar)",campaignCreate:"Enregistrer la campagne",campaignStatus:"Statut",campaignLoading:"Chargement des campagnes...",campaignNone:"Aucune campagne pour le moment.",campaignSaved:"Campagne enregistrée, en attente de vérification du financement.",campaignError:"Impossible d’enregistrer ou de charger la campagne : ",campaignPending:"En attente",campaignActive:"Active",campaignPaused:"En pause",campaignCompleted:"Terminée",campaignRejected:"Refusée",
       campaignAction:"Action",campaignActivate:"Activer",campaignPause:"Mettre en pause",campaignResume:"Reprendre",campaignActivateConfirm:"Avez-vous vérifié en dehors de MoraAsa que le paiement a bien été reçu ? N'activez la campagne que si oui.",campaignUpdated:"Statut de la campagne mis à jour.",campaignUpdateError:"Impossible de modifier le statut : ",campaignFundingWarning:"N'activez pas avant d'avoir vérifié le paiement.",
-      proofReviewTitle:"Vérification des preuves",proofReviewIntro:"Consultez les preuves envoyées et approuvez-les ou refusez-les.",proofLoading:"Chargement des preuves...",proofNone:"Aucune preuve en attente.",proofError:"Impossible de charger les preuves : ",proofTask:"ID tâche",proofMember:"ID membre",proofContent:"Preuve",proofDate:"Date",proofStatus:"Statut",proofPending:"En attente",proofApproved:"Approuvée",proofRejected:"Refusée",proofApprove:"Approuver",proofReject:"Refuser",proofUpdated:"Décision enregistrée.",proofUpdateError:"Impossible de modifier le statut : ",proofConfirm:"Vérifiez soigneusement la preuve avant de prendre une décision.",
+      rewardTitle:"Registre des récompenses",rewardIntro:"Consultez les récompenses enregistrées pour les membres.",rewardAmount:"Montant (Ar)",rewardLoading:"Chargement des récompenses...",rewardNone:"Aucune récompense enregistrée.",rewardError:"Impossible de charger les récompenses : ",rewardTotal:"Total des récompenses enregistrées",proofReviewTitle:"Vérification des preuves",proofReviewIntro:"Consultez les preuves envoyées et approuvez-les ou refusez-les.",proofLoading:"Chargement des preuves...",proofNone:"Aucune preuve en attente.",proofError:"Impossible de charger les preuves : ",proofTask:"ID tâche",proofMember:"ID membre",proofContent:"Preuve",proofDate:"Date",proofStatus:"Statut",proofPending:"En attente",proofApproved:"Approuvée",proofRejected:"Refusée",proofApprove:"Approuver",proofReject:"Refuser",proofUpdated:"Décision enregistrée.",proofUpdateError:"Impossible de modifier le statut : ",proofConfirm:"Vérifiez soigneusement la preuve avant de prendre une décision.",
     },
     en: {
       label:"Administration",title:"Super Admin Dashboard",welcome:"Welcome, Super Administrator",
@@ -76,7 +76,7 @@
       active:"Active",inactive:"Inactive",unknown:"Unknown",unnamed:"Unnamed",advertiserListTitle:"Advertiser applications",advertiserListIntro:"Review applications submitted by members.",appLoading:"Loading applications...",appNone:"No applications yet.",appError:"Could not load applications.",approve:"Approve",reject:"Reject",business:"Business / activity",owner:"Contact person",phone:"Phone",activity:"Activity type",appStatus:"Status",pendingApp:"Pending",approvedApp:"Approved",rejectedApp:"Rejected",reviewed:"Decision saved.",rejectReason:"Reason for rejection (optional):",
       campaignTitle:"Create campaign",campaignIntro:"Create a campaign. It will remain pending until its funding is verified.",campaignName:"Campaign name",campaignDescription:"Description and instructions",campaignBudget:"Budget (Ar)",campaignReward:"Reward per task (Ar)",campaignCreate:"Save campaign",campaignStatus:"Status",campaignLoading:"Loading campaigns...",campaignNone:"No campaigns yet.",campaignSaved:"Campaign saved and awaiting funding verification.",campaignError:"Could not save or load campaign: ",campaignPending:"Pending",campaignActive:"Active",campaignPaused:"Paused",campaignCompleted:"Completed",campaignRejected:"Rejected",
       campaignAction:"Action",campaignActivate:"Activate",campaignPause:"Pause",campaignResume:"Resume",campaignActivateConfirm:"Have you verified outside MoraAsa that payment has been received? Activate the campaign only if yes.",campaignUpdated:"Campaign status updated.",campaignUpdateError:"Could not update status: ",campaignFundingWarning:"Do not activate until payment has been verified.",
-      proofReviewTitle:"Proof review",proofReviewIntro:"Review submitted proof and approve or reject it.",proofLoading:"Loading proofs...",proofNone:"No pending proofs.",proofError:"Could not load proofs: ",proofTask:"Task ID",proofMember:"Member ID",proofContent:"Proof",proofDate:"Date",proofStatus:"Status",proofPending:"Pending",proofApproved:"Approved",proofRejected:"Rejected",proofApprove:"Approve",proofReject:"Reject",proofUpdated:"Decision saved.",proofUpdateError:"Could not update status: ",proofConfirm:"Review the proof carefully before making a decision.",
+      rewardTitle:"Rewards ledger",rewardIntro:"View rewards recorded for members.",rewardAmount:"Amount (Ar)",rewardLoading:"Loading rewards...",rewardNone:"No rewards recorded yet.",rewardError:"Could not load rewards: ",rewardTotal:"Total recorded rewards",proofReviewTitle:"Proof review",proofReviewIntro:"Review submitted proof and approve or reject it.",proofLoading:"Loading proofs...",proofNone:"No pending proofs.",proofError:"Could not load proofs: ",proofTask:"Task ID",proofMember:"Member ID",proofContent:"Proof",proofDate:"Date",proofStatus:"Status",proofPending:"Pending",proofApproved:"Approved",proofRejected:"Rejected",proofApprove:"Approve",proofReject:"Reject",proofUpdated:"Decision saved.",proofUpdateError:"Could not update status: ",proofConfirm:"Review the proof carefully before making a decision.",
     }
   };
   const t = () => copy[language?.value] || copy.mg;
@@ -223,6 +223,41 @@
     showProofMessage(t().proofUpdated);await loadProofs();
   }
 
+
+  const rewardBody=document.querySelector("#rewardTableBody");
+  const rewardMessage=document.querySelector("#rewardListMessage");
+  let rewardRows=[];
+  function showRewardMessage(message,isError=false){
+    if(!rewardMessage)return;
+    rewardMessage.textContent=message;rewardMessage.hidden=false;rewardMessage.classList.toggle("error",isError);
+  }
+  function renderRewards(){
+    if(!rewardBody)return;
+    rewardBody.replaceChildren();
+    rewardRows.forEach(row=>{
+      const tr=document.createElement("tr");
+      const member=document.createElement("td");member.textContent=String(row.member_id||"").slice(0,8)+"…";member.title=row.member_id||"";tr.append(member);
+      const task=document.createElement("td");task.textContent=String(row.task_id||"").slice(0,8)+"…";task.title=row.task_id||"";tr.append(task);
+      const amount=document.createElement("td");amount.textContent=Number(row.amount||0).toLocaleString()+" Ar";tr.append(amount);
+      const status=document.createElement("td");status.textContent=row.status||"—";tr.append(status);
+      const date=document.createElement("td");date.textContent=row.created_at?new Date(row.created_at).toLocaleString():"—";tr.append(date);
+      rewardBody.append(tr);
+    });
+    if(!rewardRows.length)showRewardMessage(t().rewardNone);else{
+      const total=rewardRows.filter(r=>r.status==="credited").reduce((sum,r)=>sum+Number(r.amount||0),0);
+      showRewardMessage(t().rewardTotal+": "+total.toLocaleString()+" Ar");
+    }
+  }
+  async function loadRewards(){
+    if(!client)return;
+    const button=document.querySelector("#refreshRewards");if(button)button.disabled=true;
+    showRewardMessage(t().rewardLoading);
+    const {data,error}=await client.from("rewards").select("id,task_id,member_id,amount,status,created_at").order("created_at",{ascending:false}).limit(100);
+    if(button)button.disabled=false;
+    if(error){rewardRows=[];renderRewards();showRewardMessage(t().rewardError+error.message,true);return;}
+    rewardRows=data||[];renderRewards();
+  }
+
   const campaignForm=document.querySelector("#campaignForm");
   const campaignMessage=document.querySelector("#campaignMessage");
   const campaignBody=document.querySelector("#campaignTableBody");
@@ -311,6 +346,7 @@
       loadAdvertisers();
       loadCampaigns();
       loadProofs();
+      loadRewards();
     } else {
       dashboard.hidden=true;
       if(memberDashboard) memberDashboard.hidden=false;
@@ -324,6 +360,7 @@
   document.querySelector("#refreshAdvertisers")?.addEventListener("click",loadAdvertisers);
   document.querySelector("#refreshCampaigns")?.addEventListener("click",loadCampaigns);
   document.querySelector("#refreshProofs")?.addEventListener("click",loadProofs);
+  document.querySelector("#refreshRewards")?.addEventListener("click",loadRewards);
   signOut?.addEventListener("click",async()=>{
     if(!client)return;
     signOut.disabled=true;
