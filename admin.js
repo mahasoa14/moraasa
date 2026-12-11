@@ -36,7 +36,7 @@
       active:"Mavitrika",inactive:"Tsy mavitrika",unknown:"Tsy fantatra",unnamed:"Tsy misy anarana",advertiserListTitle:"Fangatahana ho Annonceur",advertiserListIntro:"Jereo sy diniho ny fangatahana nalefan'ny mpikambana.",appLoading:"Ampidirina ny fangatahana...",appNone:"Tsy mbola misy fangatahana.",appError:"Tsy afaka naka ny fangatahana.",approve:"Ankatoavy",reject:"Lavina",business:"Orinasa / activité",owner:"Tompon'andraikitra",phone:"Finday",activity:"Karazana activité",appStatus:"Sata",pendingApp:"Miandry",approvedApp:"Nankatoavina",rejectedApp:"Nolavina",reviewed:"Voatahiry ny fanapahan-kevitra.",rejectReason:"Antony fandavana (tsy voatery):",
       campaignTitle:"Famoronana fampielezan-kevitra",campaignIntro:"Mamorona campagne vaovao. Hijanona miandry fanamarinana ny famatsiam-bola.",campaignName:"Anaran'ny campagne",campaignDescription:"Fanazavana sy toromarika",campaignBudget:"Tetibola (Ar)",campaignReward:"Valisoa isaky ny asa (Ar)",campaignCreate:"Tehirizo ny campagne",campaignStatus:"Sata",campaignLoading:"Ampidirina ny campagnes...",campaignNone:"Tsy mbola misy campagne.",campaignSaved:"Voatahiry ny campagne ary miandry fanamarinana ny famatsiam-bola.",campaignError:"Tsy nahomby ny fitahirizana na famakiana campagne: ",campaignPending:"Miandry",campaignActive:"Mavitrika",campaignPaused:"Niato",campaignCompleted:"Vita",campaignRejected:"Nolavina",
       campaignAction:"Hetsika",campaignActivate:"Alefa",campaignPause:"Atsaharo",campaignResume:"Tohizo",campaignActivateConfirm:"Efa nohamarininao ivelan'ny MoraAsa ve fa voaray ny fandoavam-bola? Raha eny vao alefa ny campagne.",campaignUpdated:"Novaina ny satan'ny campagne.",campaignUpdateError:"Tsy afaka nanova ny sata: ",campaignFundingWarning:"Aza alefa raha tsy efa voamarina ny fandoavam-bola.",
-      rewardTitle:"Fitantanana valisoa",rewardIntro:"Jereo ny valisoa voarakitra ao amin’ny kaontin’ny mpikambana.",rewardAmount:"Vola (Ar)",rewardLoading:"Ampidirina ny valisoa...",rewardNone:"Mbola tsy misy valisoa voarakitra.",rewardError:"Tsy afaka naka valisoa: ",rewardTotal:"Fitambaran’ny valisoa voarakitra",proofReviewTitle:"Fanamarinana porofo",proofReviewIntro:"Jereo ny porofo nalefan’ny mpikambana ary ankatoavy na lavina.",proofLoading:"Ampidirina ny porofo...",proofNone:"Mbola tsy misy porofo miandry.",proofError:"Tsy afaka naka porofo: ",proofTask:"ID asa",proofMember:"ID mpikambana",proofContent:"Porofo",proofDate:"Daty",proofStatus:"Sata",proofPending:"Miandry",proofApproved:"Nankatoavina",proofRejected:"Nolavina",proofApprove:"Ankatoavy",proofReject:"Lavina",proofUpdated:"Voatahiry ny fanapahan-kevitra.",proofUpdateError:"Tsy afaka nanova ny sata: ",proofConfirm:"Hamarino tsara ny porofo alohan’ny hanapahana hevitra.",
+      rewardTitle:"Fitantanana valisoa",rewardIntro:"Jereo ny valisoa voarakitra ao amin’ny kaontin’ny mpikambana.",rewardAmount:"Vola (Ar)",rewardLoading:"Ampidirina ny valisoa...",rewardNone:"Mbola tsy misy valisoa voarakitra.",rewardError:"Tsy afaka naka valisoa: ",rewardTotal:"Fitambaran’ny valisoa voarakitra",proofReviewTitle:"Fanamarinana porofo",proofReviewIntro:"Jereo ny porofo nalefan’ny mpikambana ary ankatoavy na lavina.",proofLoading:"Ampidirina ny porofo...",proofNone:"Mbola tsy misy porofo miandry.",proofError:"Tsy afaka naka porofo: ",proofTask:"ID asa",proofMember:"ID mpikambana",proofContent:"Porofo",proofDate:"Daty",proofStatus:"Sata",proofPending:"Miandry",proofApproved:"Nankatoavina",proofRejected:"Nolavina",proofApprove:"Ankatoavy",proofReject:"Lavina",proofUpdated:"Voatahiry ny fanapahan-kevitra.",proofUpdateError:"Tsy afaka nanova ny sata: ",proofConfirm:"Hamarino tsara ny porofo alohan’ny hanapahana hevitra.",withdrawAdminTitle:"Fangatahana retrait",withdrawAdminIntro:"Diniho ny fangatahana ary raketo ny fandoavana rehefa vita.",withdrawAdminLoading:"Ampidirina ny fangatahana retrait...",withdrawAdminNone:"Tsy mbola misy fangatahana retrait.",withdrawAdminError:"Tsy afaka naka fangatahana retrait: ",withdrawAdminStatus:"Sata",withdrawAdminApprove:"Ankatoavy",withdrawAdminReject:"Lavina",withdrawAdminPaid:"Mariho fa voaloa",withdrawAdminReference:"Référence de paiement (raha misy): ",withdrawAdminReason:"Antony fandavana (tsy voatery): ",withdrawAdminUpdated:"Nohavaozina ny fangatahana retrait.",withdrawAdminUpdateError:"Tsy afaka nanova ny fangatahana: "
     },
     fr: {
       label:"Centre d'administration",title:"Tableau de bord Super Admin",welcome:"Bienvenue, Super Administrateur",
@@ -56,7 +56,7 @@
       active:"Actif",inactive:"Inactif",unknown:"Inconnu",unnamed:"Sans nom",advertiserListTitle:"Demandes annonceur",advertiserListIntro:"Consultez et examinez les demandes envoyées par les membres.",appLoading:"Chargement des demandes...",appNone:"Aucune demande pour le moment.",appError:"Impossible de charger les demandes.",approve:"Approuver",reject:"Refuser",business:"Entreprise / activité",owner:"Responsable",phone:"Téléphone",activity:"Type d'activité",appStatus:"Statut",pendingApp:"En attente",approvedApp:"Approuvée",rejectedApp:"Refusée",reviewed:"Décision enregistrée.",rejectReason:"Motif du refus (facultatif) :",
       campaignTitle:"Créer une campagne",campaignIntro:"Créez une campagne. Elle restera en attente de vérification du financement.",campaignName:"Nom de la campagne",campaignDescription:"Description et consignes",campaignBudget:"Budget (Ar)",campaignReward:"Récompense par tâche (Ar)",campaignCreate:"Enregistrer la campagne",campaignStatus:"Statut",campaignLoading:"Chargement des campagnes...",campaignNone:"Aucune campagne pour le moment.",campaignSaved:"Campagne enregistrée, en attente de vérification du financement.",campaignError:"Impossible d’enregistrer ou de charger la campagne : ",campaignPending:"En attente",campaignActive:"Active",campaignPaused:"En pause",campaignCompleted:"Terminée",campaignRejected:"Refusée",
       campaignAction:"Action",campaignActivate:"Activer",campaignPause:"Mettre en pause",campaignResume:"Reprendre",campaignActivateConfirm:"Avez-vous vérifié en dehors de MoraAsa que le paiement a bien été reçu ? N'activez la campagne que si oui.",campaignUpdated:"Statut de la campagne mis à jour.",campaignUpdateError:"Impossible de modifier le statut : ",campaignFundingWarning:"N'activez pas avant d'avoir vérifié le paiement.",
-      rewardTitle:"Registre des récompenses",rewardIntro:"Consultez les récompenses enregistrées pour les membres.",rewardAmount:"Montant (Ar)",rewardLoading:"Chargement des récompenses...",rewardNone:"Aucune récompense enregistrée.",rewardError:"Impossible de charger les récompenses : ",rewardTotal:"Total des récompenses enregistrées",proofReviewTitle:"Vérification des preuves",proofReviewIntro:"Consultez les preuves envoyées et approuvez-les ou refusez-les.",proofLoading:"Chargement des preuves...",proofNone:"Aucune preuve en attente.",proofError:"Impossible de charger les preuves : ",proofTask:"ID tâche",proofMember:"ID membre",proofContent:"Preuve",proofDate:"Date",proofStatus:"Statut",proofPending:"En attente",proofApproved:"Approuvée",proofRejected:"Refusée",proofApprove:"Approuver",proofReject:"Refuser",proofUpdated:"Décision enregistrée.",proofUpdateError:"Impossible de modifier le statut : ",proofConfirm:"Vérifiez soigneusement la preuve avant de prendre une décision.",
+      rewardTitle:"Registre des récompenses",rewardIntro:"Consultez les récompenses enregistrées pour les membres.",rewardAmount:"Montant (Ar)",rewardLoading:"Chargement des récompenses...",rewardNone:"Aucune récompense enregistrée.",rewardError:"Impossible de charger les récompenses : ",rewardTotal:"Total des récompenses enregistrées",proofReviewTitle:"Vérification des preuves",proofReviewIntro:"Consultez les preuves envoyées et approuvez-les ou refusez-les.",proofLoading:"Chargement des preuves...",proofNone:"Aucune preuve en attente.",proofError:"Impossible de charger les preuves : ",proofTask:"ID tâche",proofMember:"ID membre",proofContent:"Preuve",proofDate:"Date",proofStatus:"Statut",proofPending:"En attente",proofApproved:"Approuvée",proofRejected:"Refusée",proofApprove:"Approuver",proofReject:"Refuser",proofUpdated:"Décision enregistrée.",proofUpdateError:"Impossible de modifier le statut : ",proofConfirm:"Vérifiez soigneusement la preuve avant de prendre une décision.",withdrawAdminTitle:"Demandes de retrait",withdrawAdminIntro:"Examinez les demandes et enregistrez le paiement une fois effectué.",withdrawAdminLoading:"Chargement des demandes de retrait...",withdrawAdminNone:"Aucune demande de retrait.",withdrawAdminError:"Impossible de charger les retraits : ",withdrawAdminStatus:"Statut",withdrawAdminApprove:"Approuver",withdrawAdminReject:"Refuser",withdrawAdminPaid:"Marquer comme payé",withdrawAdminReference:"Référence de paiement (facultative) : ",withdrawAdminReason:"Motif du refus (facultatif) : ",withdrawAdminUpdated:"Demande de retrait mise à jour.",withdrawAdminUpdateError:"Impossible de modifier la demande : "
     },
     en: {
       label:"Administration",title:"Super Admin Dashboard",welcome:"Welcome, Super Administrator",
@@ -76,7 +76,7 @@
       active:"Active",inactive:"Inactive",unknown:"Unknown",unnamed:"Unnamed",advertiserListTitle:"Advertiser applications",advertiserListIntro:"Review applications submitted by members.",appLoading:"Loading applications...",appNone:"No applications yet.",appError:"Could not load applications.",approve:"Approve",reject:"Reject",business:"Business / activity",owner:"Contact person",phone:"Phone",activity:"Activity type",appStatus:"Status",pendingApp:"Pending",approvedApp:"Approved",rejectedApp:"Rejected",reviewed:"Decision saved.",rejectReason:"Reason for rejection (optional):",
       campaignTitle:"Create campaign",campaignIntro:"Create a campaign. It will remain pending until its funding is verified.",campaignName:"Campaign name",campaignDescription:"Description and instructions",campaignBudget:"Budget (Ar)",campaignReward:"Reward per task (Ar)",campaignCreate:"Save campaign",campaignStatus:"Status",campaignLoading:"Loading campaigns...",campaignNone:"No campaigns yet.",campaignSaved:"Campaign saved and awaiting funding verification.",campaignError:"Could not save or load campaign: ",campaignPending:"Pending",campaignActive:"Active",campaignPaused:"Paused",campaignCompleted:"Completed",campaignRejected:"Rejected",
       campaignAction:"Action",campaignActivate:"Activate",campaignPause:"Pause",campaignResume:"Resume",campaignActivateConfirm:"Have you verified outside MoraAsa that payment has been received? Activate the campaign only if yes.",campaignUpdated:"Campaign status updated.",campaignUpdateError:"Could not update status: ",campaignFundingWarning:"Do not activate until payment has been verified.",
-      rewardTitle:"Rewards ledger",rewardIntro:"View rewards recorded for members.",rewardAmount:"Amount (Ar)",rewardLoading:"Loading rewards...",rewardNone:"No rewards recorded yet.",rewardError:"Could not load rewards: ",rewardTotal:"Total recorded rewards",proofReviewTitle:"Proof review",proofReviewIntro:"Review submitted proof and approve or reject it.",proofLoading:"Loading proofs...",proofNone:"No pending proofs.",proofError:"Could not load proofs: ",proofTask:"Task ID",proofMember:"Member ID",proofContent:"Proof",proofDate:"Date",proofStatus:"Status",proofPending:"Pending",proofApproved:"Approved",proofRejected:"Rejected",proofApprove:"Approve",proofReject:"Reject",proofUpdated:"Decision saved.",proofUpdateError:"Could not update status: ",proofConfirm:"Review the proof carefully before making a decision.",
+      rewardTitle:"Rewards ledger",rewardIntro:"View rewards recorded for members.",rewardAmount:"Amount (Ar)",rewardLoading:"Loading rewards...",rewardNone:"No rewards recorded yet.",rewardError:"Could not load rewards: ",rewardTotal:"Total recorded rewards",proofReviewTitle:"Proof review",proofReviewIntro:"Review submitted proof and approve or reject it.",proofLoading:"Loading proofs...",proofNone:"No pending proofs.",proofError:"Could not load proofs: ",proofTask:"Task ID",proofMember:"Member ID",proofContent:"Proof",proofDate:"Date",proofStatus:"Status",proofPending:"Pending",proofApproved:"Approved",proofRejected:"Rejected",proofApprove:"Approve",proofReject:"Reject",proofUpdated:"Decision saved.",proofUpdateError:"Could not update status: ",proofConfirm:"Review the proof carefully before making a decision.",withdrawAdminTitle:"Withdrawal requests",withdrawAdminIntro:"Review requests and record payment after the transfer is completed.",withdrawAdminLoading:"Loading withdrawal requests...",withdrawAdminNone:"No withdrawal requests yet.",withdrawAdminError:"Could not load withdrawals: ",withdrawAdminStatus:"Status",withdrawAdminApprove:"Approve",withdrawAdminReject:"Reject",withdrawAdminPaid:"Mark as paid",withdrawAdminReference:"Payment reference (optional): ",withdrawAdminReason:"Rejection reason (optional): ",withdrawAdminUpdated:"Withdrawal request updated.",withdrawAdminUpdateError:"Could not update request: "
     }
   };
   const t = () => copy[language?.value] || copy.mg;
@@ -258,6 +258,63 @@
     rewardRows=data||[];renderRewards();
   }
 
+
+  const withdrawalBody=document.querySelector("#withdrawAdminBody");
+  const withdrawalMessage=document.querySelector("#withdrawAdminMessage");
+  let withdrawalRows=[];
+  function showWithdrawalAdminMessage(message,isError=false){
+    if(!withdrawalMessage)return;
+    withdrawalMessage.textContent=message;withdrawalMessage.hidden=false;withdrawalMessage.classList.toggle("error",isError);
+  }
+  function renderWithdrawalRequests(){
+    if(!withdrawalBody)return;
+    withdrawalBody.replaceChildren();const w=t();
+    withdrawalRows.forEach(row=>{
+      const tr=document.createElement("tr");
+      const member=document.createElement("td");member.textContent=String(row.member_id||"").slice(0,8)+"…";member.title=row.member_id||"";tr.append(member);
+      const method=document.createElement("td");method.textContent=(row.method==="mvola"?"MVola":"Airtel Money")+" / "+row.phone;tr.append(method);
+      const amount=document.createElement("td");amount.textContent=Number(row.amount||0).toLocaleString()+" Ar";tr.append(amount);
+      const state=document.createElement("td");state.textContent=row.status;tr.append(state);
+      const date=document.createElement("td");date.textContent=row.created_at?new Date(row.created_at).toLocaleString():"—";tr.append(date);
+      const actions=document.createElement("td");
+      if(row.status==="pending"){
+        const yes=document.createElement("button");yes.type="button";yes.className="secondary-button";yes.textContent=w.withdrawAdminApprove;yes.addEventListener("click",()=>updateWithdrawal(row,"approved"));actions.append(yes);
+        const no=document.createElement("button");no.type="button";no.className="secondary-button";no.textContent=w.withdrawAdminReject;no.addEventListener("click",()=>updateWithdrawal(row,"rejected"));actions.append(no);
+      } else if(row.status==="approved"){
+        const paid=document.createElement("button");paid.type="button";paid.className="secondary-button";paid.textContent=w.withdrawAdminPaid;paid.addEventListener("click",()=>updateWithdrawal(row,"paid"));actions.append(paid);
+      } else actions.textContent="—";
+      tr.append(actions);withdrawalBody.append(tr);
+    });
+    if(!withdrawalRows.length)showWithdrawalAdminMessage(w.withdrawAdminNone);else withdrawalMessage.hidden=true;
+  }
+  async function loadWithdrawalRequests(){
+    if(!client)return;
+    const button=document.querySelector("#refreshWithdrawals");if(button)button.disabled=true;
+    showWithdrawalAdminMessage(t().withdrawAdminLoading);
+    const {data,error}=await client.from("withdrawal_requests").select("id,member_id,method,phone,amount,status,rejection_reason,payment_reference,created_at").order("created_at",{ascending:false}).limit(100);
+    if(button)button.disabled=false;
+    if(error){withdrawalRows=[];renderWithdrawalRequests();showWithdrawalAdminMessage(t().withdrawAdminError+error.message,true);return;}
+    withdrawalRows=data||[];renderWithdrawalRequests();
+  }
+  async function updateWithdrawal(row,status){
+    let updates={status,reviewed_by:activeAdminId,reviewed_at:new Date().toISOString()};
+    if(status==="rejected"){
+      const reason=window.prompt(t().withdrawAdminReason);
+      if(reason===null)return;
+      updates.rejection_reason=reason.trim()||null;
+    }
+    if(status==="paid"){
+      const reference=window.prompt(t().withdrawAdminReference);
+      if(reference===null)return;
+      updates.payment_reference=reference.trim()||null;
+      updates.paid_at=new Date().toISOString();
+    }
+    if(!window.confirm(t().withdrawAdminUpdated+" ?"))return;
+    const {error}=await client.from("withdrawal_requests").update(updates).eq("id",row.id).eq("status",row.status);
+    if(error){showWithdrawalAdminMessage(t().withdrawAdminUpdateError+error.message,true);return;}
+    showWithdrawalAdminMessage(t().withdrawAdminUpdated);await loadWithdrawalRequests();
+  }
+
   const campaignForm=document.querySelector("#campaignForm");
   const campaignMessage=document.querySelector("#campaignMessage");
   const campaignBody=document.querySelector("#campaignTableBody");
@@ -347,6 +404,7 @@
       loadCampaigns();
       loadProofs();
       loadRewards();
+      loadWithdrawalRequests();
     } else {
       dashboard.hidden=true;
       if(memberDashboard) memberDashboard.hidden=false;
@@ -361,6 +419,7 @@
   document.querySelector("#refreshCampaigns")?.addEventListener("click",loadCampaigns);
   document.querySelector("#refreshProofs")?.addEventListener("click",loadProofs);
   document.querySelector("#refreshRewards")?.addEventListener("click",loadRewards);
+  document.querySelector("#refreshWithdrawals")?.addEventListener("click",loadWithdrawalRequests);
   signOut?.addEventListener("click",async()=>{
     if(!client)return;
     signOut.disabled=true;
