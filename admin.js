@@ -218,9 +218,27 @@
   }
   async function reviewProof(row,status){
     if(!window.confirm(t().proofConfirm))return;
-    const {error}=await client.from("submissions").update({status,reviewed_by:activeAdminId,reviewed_at:new Date().toISOString()}).eq("id",row.id).eq("status","pending");
+    const {data:updatedRows,error}=await client.from("submissions")
+      .update({status,reviewed_by:activeAdminId,reviewed_at:new Date().toISOString()})
+      .eq("id",row.id).eq("status","pending").select("id");
     if(error){showProofMessage(t().proofUpdateError+error.message,true);return;}
-    showProofMessage(t().proofUpdated);await loadProofs();
+    if(!updatedRows?.length){showProofMessage(t().proofUpdateError+"Efa nohavaozina na tsy miandry intsony ity porofo ity.",true);await loadProofs();return;}
+    if(status==="approved"){
+      const {data:existing,error:checkError}=await client.from("rewards").select("id")
+        .eq("task_id",row.task_id).eq("member_id",row.member_id).limit(1);
+      if(checkError){showProofMessage(t().proofUpdated+" Tsy voamarina ny valisoa: "+checkError.message,true);await loadProofs();return;}
+      if(!existing?.length){
+        const {data:task,error:taskError}=await client.from("tasks").select("reward_amount").eq("id",row.task_id).maybeSingle();
+        if(taskError||!task||!Number.isSafeInteger(Number(task.reward_amount))||Number(task.reward_amount)<=0){
+          showProofMessage(t().proofUpdated+" Tsy afaka naka ny sandan'ny valisoa amin'ilay asa.",true);await loadProofs();return;
+        }
+        const {error:rewardError}=await client.from("rewards").insert({
+          task_id:row.task_id,member_id:row.member_id,amount:Number(task.reward_amount),status:"credited"
+        });
+        if(rewardError){showProofMessage(t().proofUpdated+" Tsy tafiditra ny valisoa: "+rewardError.message,true);await loadProofs();return;}
+      }
+    }
+    showProofMessage(t().proofUpdated);await loadProofs();await loadRewards();
   }
 
 
