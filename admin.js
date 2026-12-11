@@ -13,6 +13,8 @@
   let memberRows = [];
   let renderVersion = 0;
   let advertiserRows = [];
+  let campaignRows = [];
+  let activeAdminId = null;
 
   const copy = {
     mg: {
@@ -32,6 +34,7 @@
       noMembers:"Mbola tsy misy mpikambana hita.",noMatch:"Tsy misy mifanaraka amin'ny fikarohana.",
       memberLoadError:"Tsy afaka naka ny lisitry ny mpikambana. Mety tsy ampy ny fahazoan-dalana mamaky profiles.",
       active:"Mavitrika",inactive:"Tsy mavitrika",unknown:"Tsy fantatra",unnamed:"Tsy misy anarana",advertiserListTitle:"Fangatahana ho Annonceur",advertiserListIntro:"Jereo sy diniho ny fangatahana nalefan'ny mpikambana.",appLoading:"Ampidirina ny fangatahana...",appNone:"Tsy mbola misy fangatahana.",appError:"Tsy afaka naka ny fangatahana.",approve:"Ankatoavy",reject:"Lavina",business:"Orinasa / activité",owner:"Tompon'andraikitra",phone:"Finday",activity:"Karazana activité",appStatus:"Sata",pendingApp:"Miandry",approvedApp:"Nankatoavina",rejectedApp:"Nolavina",reviewed:"Voatahiry ny fanapahan-kevitra.",rejectReason:"Antony fandavana (tsy voatery):"
+      campaignTitle:"Famoronana fampielezan-kevitra",campaignIntro:"Mamorona campagne vaovao. Hijanona miandry fanamarinana ny famatsiam-bola.",campaignName:"Anaran'ny campagne",campaignDescription:"Fanazavana sy toromarika",campaignBudget:"Tetibola (Ar)",campaignReward:"Valisoa isaky ny asa (Ar)",campaignCreate:"Tehirizo ny campagne",campaignStatus:"Sata",campaignLoading:"Ampidirina ny campagnes...",campaignNone:"Tsy mbola misy campagne.",campaignSaved:"Voatahiry ny campagne ary miandry fanamarinana ny famatsiam-bola.",campaignError:"Tsy nahomby ny fitahirizana na famakiana campagne: ",campaignPending:"Miandry",campaignActive:"Mavitrika",campaignPaused:"Niato",campaignCompleted:"Vita",campaignRejected:"Nolavina",
     },
     fr: {
       label:"Centre d'administration",title:"Tableau de bord Super Admin",welcome:"Bienvenue, Super Administrateur",
@@ -49,6 +52,7 @@
       memberLimit:"Jusqu'à 100 membres affichés par demande.",noMembers:"Aucun membre trouvé.",
       noMatch:"Aucun résultat correspondant.",memberLoadError:"Impossible de charger les membres. Vérifiez les autorisations de lecture des profils.",
       active:"Actif",inactive:"Inactif",unknown:"Inconnu",unnamed:"Sans nom",advertiserListTitle:"Demandes annonceur",advertiserListIntro:"Consultez et examinez les demandes envoyées par les membres.",appLoading:"Chargement des demandes...",appNone:"Aucune demande pour le moment.",appError:"Impossible de charger les demandes.",approve:"Approuver",reject:"Refuser",business:"Entreprise / activité",owner:"Responsable",phone:"Téléphone",activity:"Type d'activité",appStatus:"Statut",pendingApp:"En attente",approvedApp:"Approuvée",rejectedApp:"Refusée",reviewed:"Décision enregistrée.",rejectReason:"Motif du refus (facultatif) :"
+      campaignTitle:"Créer une campagne",campaignIntro:"Créez une campagne. Elle restera en attente de vérification du financement.",campaignName:"Nom de la campagne",campaignDescription:"Description et consignes",campaignBudget:"Budget (Ar)",campaignReward:"Récompense par tâche (Ar)",campaignCreate:"Enregistrer la campagne",campaignStatus:"Statut",campaignLoading:"Chargement des campagnes...",campaignNone:"Aucune campagne pour le moment.",campaignSaved:"Campagne enregistrée, en attente de vérification du financement.",campaignError:"Impossible d’enregistrer ou de charger la campagne : ",campaignPending:"En attente",campaignActive:"Active",campaignPaused:"En pause",campaignCompleted:"Terminée",campaignRejected:"Refusée",
     },
     en: {
       label:"Administration",title:"Super Admin Dashboard",welcome:"Welcome, Super Administrator",
@@ -66,6 +70,7 @@
       memberLimit:"Up to 100 members are shown per request.",noMembers:"No members found.",
       noMatch:"No matching results.",memberLoadError:"Could not load members. Check profile read permissions.",
       active:"Active",inactive:"Inactive",unknown:"Unknown",unnamed:"Unnamed",advertiserListTitle:"Advertiser applications",advertiserListIntro:"Review applications submitted by members.",appLoading:"Loading applications...",appNone:"No applications yet.",appError:"Could not load applications.",approve:"Approve",reject:"Reject",business:"Business / activity",owner:"Contact person",phone:"Phone",activity:"Activity type",appStatus:"Status",pendingApp:"Pending",approvedApp:"Approved",rejectedApp:"Rejected",reviewed:"Decision saved.",rejectReason:"Reason for rejection (optional):"
+      campaignTitle:"Create campaign",campaignIntro:"Create a campaign. It will remain pending until its funding is verified.",campaignName:"Campaign name",campaignDescription:"Description and instructions",campaignBudget:"Budget (Ar)",campaignReward:"Reward per task (Ar)",campaignCreate:"Save campaign",campaignStatus:"Status",campaignLoading:"Loading campaigns...",campaignNone:"No campaigns yet.",campaignSaved:"Campaign saved and awaiting funding verification.",campaignError:"Could not save or load campaign: ",campaignPending:"Pending",campaignActive:"Active",campaignPaused:"Paused",campaignCompleted:"Completed",campaignRejected:"Rejected",
     }
   };
   const t = () => copy[language?.value] || copy.mg;
@@ -167,6 +172,53 @@
     showAdvertiserMessage(t().reviewed);await loadAdvertisers();
   }
 
+
+  const campaignForm=document.querySelector("#campaignForm");
+  const campaignMessage=document.querySelector("#campaignMessage");
+  const campaignBody=document.querySelector("#campaignTableBody");
+  function showCampaignMessage(message,isError=false){
+    if(!campaignMessage)return;
+    campaignMessage.textContent=message;campaignMessage.hidden=false;campaignMessage.classList.toggle("error",isError);
+  }
+  function renderCampaigns(){
+    if(!campaignBody)return;
+    campaignBody.replaceChildren();const w=t();
+    campaignRows.forEach(row=>{
+      const tr=document.createElement("tr");
+      const name=document.createElement("td");name.textContent=row.title;tr.append(name);
+      const budget=document.createElement("td");budget.textContent=Number(row.budget_total).toLocaleString()+" Ar";tr.append(budget);
+      const reward=document.createElement("td");reward.textContent=Number(row.reward_per_task).toLocaleString()+" Ar";tr.append(reward);
+      const status=document.createElement("td");
+      const labels={pending:w.campaignPending,active:w.campaignActive,paused:w.campaignPaused,completed:w.campaignCompleted,rejected:w.campaignRejected};
+      status.textContent=labels[row.status]||row.status;tr.append(status);campaignBody.append(tr);
+    });
+    if(!campaignRows.length)showCampaignMessage(w.campaignNone);else campaignMessage.hidden=true;
+  }
+  async function loadCampaigns(){
+    if(!client)return;
+    const button=document.querySelector("#refreshCampaigns");if(button)button.disabled=true;
+    showCampaignMessage(t().campaignLoading);
+    const {data,error}=await client.from("campaigns").select("id,title,budget_total,budget_remaining,reward_per_task,status,created_at").order("created_at",{ascending:false}).limit(100);
+    if(button)button.disabled=false;
+    if(error){campaignRows=[];renderCampaigns();showCampaignMessage(t().campaignError+error.message,true);return;}
+    campaignRows=data||[];renderCampaigns();
+  }
+  campaignForm?.addEventListener("submit",async event=>{
+    event.preventDefault();if(!client||!activeAdminId)return;
+    const title=document.querySelector("#campaignName").value.trim();
+    const description=document.querySelector("#campaignDescription").value.trim();
+    const budget=Number(document.querySelector("#campaignBudget").value);
+    const reward=Number(document.querySelector("#campaignReward").value);
+    if(!title||!description||!Number.isSafeInteger(budget)||!Number.isSafeInteger(reward)||budget<=0||reward<=0||reward>budget){
+      showCampaignMessage(t().campaignError+"Hamarino ny saha sy ny vola nampidirina.",true);return;
+    }
+    const button=document.querySelector("#campaignSubmit");button.disabled=true;
+    const {error}=await client.from("campaigns").insert({advertiser_id:activeAdminId,title,description,budget_total:budget,budget_remaining:budget,reward_per_task:reward,status:"pending"});
+    button.disabled=false;
+    if(error){showCampaignMessage(t().campaignError+error.message,true);return;}
+    campaignForm.reset();showCampaignMessage(t().campaignSaved);await loadCampaigns();
+  });
+
   async function render(user) {
     const currentRender = ++renderVersion;
     if(!dashboard) return;
@@ -174,6 +226,7 @@
     if(memberDashboard) memberDashboard.hidden=!user;
     if(authSection) authSection.hidden=!!user;
     if(!user||!client) return;
+    activeAdminId=user.id;
     const {data,error}=await client.from("profiles").select("role, account_status").eq("id",user.id).maybeSingle();
     if(currentRender !== renderVersion) return;
     if(error) {
@@ -191,6 +244,7 @@
       translate();
       loadMembers();
       loadAdvertisers();
+      loadCampaigns();
     } else {
       dashboard.hidden=true;
       if(memberDashboard) memberDashboard.hidden=false;
@@ -202,6 +256,7 @@
   statusFilter?.addEventListener("change",renderMemberRows);
   refreshButton?.addEventListener("click",loadMembers);
   document.querySelector("#refreshAdvertisers")?.addEventListener("click",loadAdvertisers);
+  document.querySelector("#refreshCampaigns")?.addEventListener("click",loadCampaigns);
   signOut?.addEventListener("click",async()=>{
     if(!client)return;
     signOut.disabled=true;
