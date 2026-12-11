@@ -1,10 +1,11 @@
 (() => {
  const client=window.moraasaSupabase, dashboard=document.querySelector("#memberDashboard"), email=document.querySelector("#memberEmail"), status=document.querySelector("#accountStatusValue"), out=document.querySelector("#signOutButton"), lang=document.querySelector("#language");
  const application=document.querySelector("#advertiserApplication"), form=document.querySelector("#advertiserApplicationForm"), message=document.querySelector("#advertiserApplicationMessage"), submit=document.querySelector("#advertiserApplicationSubmit");
+ const taskList=document.querySelector("#memberTasksList"), taskMessage=document.querySelector("#memberTasksMessage");
  const dict={
-  mg:{memberLabel:"Kaontin’ny mpikambana",welcome:"Tongasoa eto MoraAsa",signOut:"Hivoaka",accountStatus:"Satan’ny kaonty",taskStatus:"Asa azo raisina",noTasks:"Mbola tsy misy",rewardStatus:"Valisoa voamarina",dashboardNote:"Haseho eto ny asa rehefa misy fampielezan-kevitra tena misy sy voavatsy vola. Tsy mila mandoa vola mialoha ianao.",active:"Mavitrika",applyTitle:"Mangataka ho Annonceur",applyIntro:"Fenoy ny mombamomba ny orinasa na asa ataonao. Ny Super Admin no handinika ny fangatahana.",businessName:"Anaran'ny orinasa na activité",ownerName:"Anarana feno",phone:"Laharana finday",activityType:"Karazana activité",description:"Fanazavana fohy",applyButton:"Alefa ny fangatahana",pending:"Efa voaray ny fangatahanao. Miandry ny fanapahan-kevitry ny Super Admin.",approved:"Nankatoavina ny fangatahanao. Hamarinin’ny fitantanana ny fampandehanana ny kaonty Annonceur.",rejected:"Nolavina ny fangatahanao. Afaka mandefa fangatahana vaovao ianao.",sent:"Voaray ny fangatahana. Miandry fanamarinana.",error:"Nisy olana: ",loading:"Andraso kely..."},
-  fr:{memberLabel:"Espace membre",welcome:"Bienvenue sur MoraAsa",signOut:"Déconnexion",accountStatus:"État du compte",taskStatus:"Missions disponibles",noTasks:"Aucune pour le moment",rewardStatus:"Récompenses validées",dashboardNote:"Les missions apparaîtront ici lorsqu'une campagne réelle et financée sera disponible. Aucun paiement anticipé n'est demandé.",active:"Actif",applyTitle:"Devenir annonceur",applyIntro:"Renseignez les informations de votre activité. Le Super Admin examinera la demande.",businessName:"Nom de l'entreprise ou activité",ownerName:"Nom complet",phone:"Numéro de téléphone",activityType:"Type d'activité",description:"Brève description",applyButton:"Envoyer la demande",pending:"Votre demande a été reçue et attend l'examen du Super Admin.",approved:"Votre demande est approuvée. L’activation de votre espace annonceur doit encore être finalisée.",rejected:"Votre demande a été refusée. Vous pouvez en envoyer une nouvelle.",sent:"Demande reçue. En attente de vérification.",error:"Une erreur est survenue : ",loading:"Veuillez patienter..."},
-  en:{memberLabel:"Member area",welcome:"Welcome to MoraAsa",signOut:"Sign out",accountStatus:"Account status",taskStatus:"Available tasks",noTasks:"None yet",rewardStatus:"Verified rewards",dashboardNote:"Tasks will appear here when a real, funded campaign is available. No upfront payment is required.",active:"Active",applyTitle:"Apply to become an advertiser",applyIntro:"Enter your business details. The Super Admin will review your application.",businessName:"Business or activity name",ownerName:"Full name",phone:"Phone number",activityType:"Activity type",description:"Short description",applyButton:"Submit application",pending:"Your application was received and is awaiting Super Admin review.",approved:"Your application is approved. Your advertiser access still needs to be activated.",rejected:"Your application was rejected. You may submit a new one.",sent:"Application received. Awaiting review.",error:"An error occurred: ",loading:"Please wait..."}
+  mg:{memberLabel:"Kaontin’ny mpikambana",welcome:"Tongasoa eto MoraAsa",signOut:"Hivoaka",accountStatus:"Satan’ny kaonty",taskStatus:"Asa azo raisina",noTasks:"Mbola tsy misy",rewardStatus:"Valisoa voamarina",dashboardNote:"Haseho eto ny asa rehefa misy fampielezan-kevitra tena misy sy voavatsy vola. Tsy mila mandoa vola mialoha ianao.",active:"Mavitrika",applyTitle:"Mangataka ho Annonceur",applyIntro:"Fenoy ny mombamomba ny orinasa na asa ataonao. Ny Super Admin no handinika ny fangatahana.",businessName:"Anaran'ny orinasa na activité",ownerName:"Anarana feno",phone:"Laharana finday",activityType:"Karazana activité",description:"Fanazavana fohy",applyButton:"Alefa ny fangatahana",pending:"Efa voaray ny fangatahanao. Miandry ny fanapahan-kevitry ny Super Admin.",approved:"Nankatoavina ny fangatahanao. Hamarinin’ny fitantanana ny fampandehanana ny kaonty Annonceur.",rejected:"Nolavina ny fangatahanao. Afaka mandefa fangatahana vaovao ianao.",sent:"Voaray ny fangatahana. Miandry fanamarinana.",error:"Nisy olana: ",loading:"Andraso kely...",availableTasksTitle:"Asa azonao raisina",availableTasksIntro:"Ireo asa natokana ho anao no hiseho eto.",tasksLoading:"Ampidirina ny asa...",tasksNone:"Mbola tsy misy asa natokana ho anao.",tasksError:"Tsy afaka naka ny asa. Mety mbola tsy napetraka ny fahazoan-dalana.",proofLabel:"Porofo na fanazavana momba ny asa vita",proofUrlLabel:"Rohy mankany amin’ny porofo (raha misy)",proofSend:"Alefa ny porofo",proofSent:"Voaray ny porofo. Miandry fanamarinana.",proofRequired:"Ampidiro ny porofo na fanazavana."},
+  fr:{memberLabel:"Espace membre",welcome:"Bienvenue sur MoraAsa",signOut:"Déconnexion",accountStatus:"État du compte",taskStatus:"Missions disponibles",noTasks:"Aucune pour le moment",rewardStatus:"Récompenses validées",dashboardNote:"Les missions apparaîtront ici lorsqu'une campagne réelle et financée sera disponible. Aucun paiement anticipé n'est demandé.",active:"Actif",applyTitle:"Devenir annonceur",applyIntro:"Renseignez les informations de votre activité. Le Super Admin examinera la demande.",businessName:"Nom de l'entreprise ou activité",ownerName:"Nom complet",phone:"Numéro de téléphone",activityType:"Type d'activité",description:"Brève description",applyButton:"Envoyer la demande",pending:"Votre demande a été reçue et attend l'examen du Super Admin.",approved:"Votre demande est approuvée. L’activation de votre espace annonceur doit encore être finalisée.",rejected:"Votre demande a été refusée. Vous pouvez en envoyer une nouvelle.",sent:"Demande reçue. En attente de vérification.",error:"Une erreur est survenue : ",loading:"Veuillez patienter...",availableTasksTitle:"Missions qui vous sont attribuées",availableTasksIntro:"Les missions qui vous sont attribuées apparaîtront ici.",tasksLoading:"Chargement des missions...",tasksNone:"Aucune mission ne vous est attribuée pour le moment.",tasksError:"Impossible de charger les missions. Les autorisations peuvent ne pas être configurées.",proofLabel:"Preuve ou description du travail effectué",proofUrlLabel:"Lien vers la preuve (facultatif)",proofSend:"Envoyer la preuve",proofSent:"Preuve reçue. En attente de vérification.",proofRequired:"Veuillez saisir une preuve ou une description."},
+  en:{memberLabel:"Member area",welcome:"Welcome to MoraAsa",signOut:"Sign out",accountStatus:"Account status",taskStatus:"Available tasks",noTasks:"None yet",rewardStatus:"Verified rewards",dashboardNote:"Tasks will appear here when a real, funded campaign is available. No upfront payment is required.",active:"Active",applyTitle:"Apply to become an advertiser",applyIntro:"Enter your business details. The Super Admin will review your application.",businessName:"Business or activity name",ownerName:"Full name",phone:"Phone number",activityType:"Activity type",description:"Short description",applyButton:"Submit application",pending:"Your application was received and is awaiting Super Admin review.",approved:"Your application is approved. Your advertiser access still needs to be activated.",rejected:"Your application was rejected. You may submit a new one.",sent:"Application received. Awaiting review.",error:"An error occurred: ",loading:"Please wait...",availableTasksTitle:"Your assigned tasks",availableTasksIntro:"Tasks assigned to you will appear here.",tasksLoading:"Loading tasks...",tasksNone:"No tasks have been assigned to you yet.",tasksError:"Could not load tasks. Permissions may not be configured yet.",proofLabel:"Proof or description of completed work",proofUrlLabel:"Link to proof (optional)",proofSend:"Submit proof",proofSent:"Proof received. Awaiting review.",proofRequired:"Please enter proof or a description."}
  };
  function words(){return dict[lang?.value]||dict.mg}
  function translate(){const d=words();document.querySelectorAll("[data-member-i18n]").forEach(n=>{if(d[n.dataset.memberI18n])n.textContent=d[n.dataset.memberI18n]});if(submit)submit.textContent=d.applyButton}
@@ -19,6 +20,30 @@
   else if(data?.status==="rejected"){form.hidden=false;showMessage(words().rejected+(data.rejection_reason?" "+data.rejection_reason:""))}
   else{form.hidden=false;showMessage("")}
  }
+
+ async function loadTasks(user){
+  if(!taskList||!client)return;
+  taskList.replaceChildren();
+  taskMessage.textContent=words().tasksLoading;
+  const {data,error}=await client.from("tasks").select("id,title,instructions,reward_amount,status,assigned_at").eq("member_id",user.id).eq("status","assigned").order("assigned_at",{ascending:false}).limit(50);
+  if(error){taskMessage.textContent=words().tasksError+" "+error.message;taskMessage.classList.add("error");return}
+  taskMessage.classList.remove("error");
+  if(!data?.length){taskMessage.textContent=words().tasksNone;return}
+  taskMessage.textContent="";
+  data.forEach(task=>{
+   const card=document.createElement("article");card.className="member-task-card";
+   const title=document.createElement("h4");title.textContent=task.title||"MoraAsa task";card.append(title);
+   const desc=document.createElement("p");desc.textContent=task.instructions||"";card.append(desc);
+   const reward=document.createElement("strong");reward.textContent=Number(task.reward_amount||0).toLocaleString()+" Ar";card.append(reward);
+   const proofForm=document.createElement("form");proofForm.className="member-proof-form";proofForm.dataset.taskId=task.id;
+   const proofLabel=document.createElement("label");proofLabel.textContent=words().proofLabel;
+   const proof=document.createElement("textarea");proof.name="proof_text";proof.required=true;proof.maxLength=3000;proof.rows=3;proofForm.append(proofLabel,proof);
+   const urlLabel=document.createElement("label");urlLabel.textContent=words().proofUrlLabel;
+   const url=document.createElement("input");url.type="url";url.name="proof_url";url.maxLength=1000;url.placeholder="https://";proofForm.append(urlLabel,url);
+   const button=document.createElement("button");button.type="submit";button.className="primary-button";button.textContent=words().proofSend;proofForm.append(button);
+   card.append(proofForm);taskList.append(card);
+  });
+ }
  async function render(user){
   // Ny admin.js irery no mitantana ny fampisehoana ny pejy fidirana sy ny dashboard.
   if(!user)return;
@@ -27,8 +52,22 @@
    const {data,error}=await client.from("profiles").select("role,account_status").eq("id",user.id).maybeSingle();
    if(error){application.hidden=true;return}
    await loadApplication(user,data);
+   if(data?.role==="member"&&data?.account_status==="active") await loadTasks(user);
   }
  }
+
+ taskList?.addEventListener("submit",async(event)=>{
+  const proofForm=event.target.closest(".member-proof-form");if(!proofForm)return;
+  event.preventDefault();const userResult=await client.auth.getUser();const user=userResult.data?.user;
+  if(!user){taskMessage.textContent=words().error+"Tsy tafiditra ny kaonty.";taskMessage.classList.add("error");return}
+  const values=Object.fromEntries(new FormData(proofForm).entries());const proofText=String(values.proof_text||"").trim();const proofUrl=String(values.proof_url||"").trim();
+  if(!proofText){taskMessage.textContent=words().proofRequired;return}
+  const button=proofForm.querySelector("button");button.disabled=true;
+  const {error}=await client.from("submissions").insert({task_id:proofForm.dataset.taskId,member_id:user.id,proof_text:proofText,proof_url:proofUrl||null,status:"pending"});
+  button.disabled=false;
+  if(error){taskMessage.textContent=words().error+error.message;taskMessage.classList.add("error");return}
+  taskMessage.textContent=words().proofSent;proofForm.remove();
+ });
  lang?.addEventListener("change",translate);
  out?.addEventListener("click",async()=>{if(!client)return;out.disabled=true;const {error}=await client.auth.signOut();out.disabled=false;if(error)alert(error.message)});
  form?.addEventListener("submit",async(event)=>{
