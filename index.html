@@ -73,6 +73,12 @@
       <div class="member-card">
         <div class="member-heading"><div><span class="eyebrow" data-member-i18n="memberLabel">Kaontin’ny mpikambana</span><h2 data-member-i18n="welcome">Tongasoa eto MoraAsa</h2><p id="memberEmail"></p></div><button type="button" id="signOutButton" class="secondary-button" data-member-i18n="signOut">Hivoaka</button></div>
         <div class="member-stats"><article><span data-member-i18n="accountStatus">Satan’ny kaonty</span><strong id="accountStatusValue">Mavitrika</strong></article><article><span data-member-i18n="taskStatus">Asa azo raisina</span><strong data-member-i18n="noTasks">Mbola tsy misy</strong></article><article><span data-member-i18n="rewardStatus">Valisoa voamarina</span><strong>0 Ar</strong></article></div>
+        <section class="member-tasks" aria-labelledby="memberTasksTitle">
+          <h3 id="memberTasksTitle" data-member-i18n="availableTasksTitle">Asa azonao raisina</h3>
+          <p data-member-i18n="availableTasksIntro">Ireo asa natokana ho anao no hiseho eto.</p>
+          <p id="memberTasksMessage" class="application-message" role="status" aria-live="polite"></p>
+          <div id="memberTasksList"></div>
+        </section>
         <p class="member-note" data-member-i18n="dashboardNote">Haseho eto ny asa rehefa misy fampielezan-kevitra tena misy sy voavatsy vola. Tsy mila mandoa vola mialoha ianao.</p>
         <section class="advertiser-application" id="advertiserApplication" hidden>
           <h3 data-member-i18n="applyTitle">Mangataka ho Annonceur</h3>
