@@ -172,10 +172,28 @@
     advertiserRows=data||[];renderAdvertisers();
   }
   async function reviewAdvertiser(id,status){
-    let reason=null;if(status==="rejected"){reason=window.prompt(t().rejectReason)||"";}
-    const {error}=await client.from("advertiser_applications").update({status,rejection_reason:status==="rejected"?reason:null}).eq("id",id);
-    if(error){showAdvertiserMessage(t().appError+" ("+error.message+")",true);return;}
-    showAdvertiserMessage(t().reviewed);await loadAdvertisers();
+    if(status!=="approved"&&status!=="rejected")return;
+    let reason=null;
+    if(status==="rejected"){
+      reason=window.prompt(t().rejectReason);
+      if(reason===null)return;
+      reason=reason.trim();
+    }
+    const buttons=[...document.querySelectorAll("#advertiserTableBody button")];
+    buttons.forEach(button=>button.disabled=true);
+    const {error}=await client.rpc("review_advertiser_application",{
+      p_application_id:id,
+      p_decision:status,
+      p_rejection_reason:reason
+    });
+    buttons.forEach(button=>button.disabled=false);
+    if(error){
+      showAdvertiserMessage(t().appError+" ("+error.message+")",true);
+      return;
+    }
+    showAdvertiserMessage(t().reviewed);
+    await loadAdvertisers();
+    await loadMembers();
   }
 
 
