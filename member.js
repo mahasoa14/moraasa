@@ -1,5 +1,5 @@
 (() => {
- const client=window.moraasaSupabase, dashboard=document.querySelector("#memberDashboard"), auth=document.querySelector(".auth-section"), email=document.querySelector("#memberEmail"), status=document.querySelector("#accountStatusValue"), out=document.querySelector("#signOutButton"), lang=document.querySelector("#language");
+ const client=window.moraasaSupabase, dashboard=document.querySelector("#memberDashboard"), email=document.querySelector("#memberEmail"), status=document.querySelector("#accountStatusValue"), out=document.querySelector("#signOutButton"), lang=document.querySelector("#language");
  const application=document.querySelector("#advertiserApplication"), form=document.querySelector("#advertiserApplicationForm"), message=document.querySelector("#advertiserApplicationMessage"), submit=document.querySelector("#advertiserApplicationSubmit");
  const dict={
   mg:{memberLabel:"Kaontin’ny mpikambana",welcome:"Tongasoa eto MoraAsa",signOut:"Hivoaka",accountStatus:"Satan’ny kaonty",taskStatus:"Asa azo raisina",noTasks:"Mbola tsy misy",rewardStatus:"Valisoa voamarina",dashboardNote:"Haseho eto ny asa rehefa misy fampielezan-kevitra tena misy sy voavatsy vola. Tsy mila mandoa vola mialoha ianao.",active:"Mavitrika",applyTitle:"Mangataka ho Annonceur",applyIntro:"Fenoy ny mombamomba ny orinasa na asa ataonao. Ny Super Admin no handinika ny fangatahana.",businessName:"Anaran'ny orinasa na activité",ownerName:"Anarana feno",phone:"Laharana finday",activityType:"Karazana activité",description:"Fanazavana fohy",applyButton:"Alefa ny fangatahana",pending:"Efa voaray ny fangatahanao. Miandry ny fanapahan-kevitry ny Super Admin.",approved:"Ekena ny fangatahanao. Efa lasa Annonceur ny kaontinao.",rejected:"Nolavina ny fangatahanao. Afaka mandefa fangatahana vaovao ianao.",sent:"Voaray ny fangatahana. Miandry fanamarinana.",error:"Nisy olana: ",loading:"Andraso kely..."},
@@ -20,8 +20,7 @@
   else{form.hidden=false;showMessage("")}
  }
  async function render(user){
-  dashboard.hidden=!user;auth.hidden=!!user;
-  if(!user)return;
+  // Ny admin.js irery no mitantana ny fampisehoana ny pejy fidirana sy ny dashboard.\n  if(!user)return;
   email.textContent=user.email||"";
   if(client){
    const {data,error}=await client.from("profiles").select("role,account_status").eq("id",user.id).maybeSingle();
@@ -42,7 +41,7 @@
   if(error){showMessage(words().error+error.message,true);return}
   form.reset();await loadApplication(user,{role:"member",account_status:"active"});
  });
- if(!client){dashboard.hidden=true;return}
+ if(!client)return;
  client.auth.getSession().then(({data,error})=>{if(error)console.error(error);render(data?.session?.user||null);translate()});
  client.auth.onAuthStateChange((_event,session)=>{render(session?.user||null);translate()});
 })();
