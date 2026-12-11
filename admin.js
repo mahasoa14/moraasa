@@ -482,10 +482,13 @@
     const {data,error}=await client.from("profiles").select("role, account_status").eq("id",user.id).maybeSingle();
     if(currentRender !== renderVersion) return;
     if(error) {
-      if(memberDashboard) memberDashboard.hidden=true;
-      if(authSection) authSection.hidden=false;
-      const message=dashboard.querySelector("#adminAccessMessage");
-      message.textContent=t().loadError;message.hidden=false;return;
+      // Mbola misy session: aza aseho ho toy ny nivoaka ny mpampiasa noho ny olana vetivety amin'ny profil.
+      dashboard.hidden=true;
+      if(memberDashboard) memberDashboard.hidden=false;
+      if(authSection) authSection.hidden=true;
+      const message=document.querySelector("#memberTasksMessage");
+      if(message){message.textContent=t().loadError;message.hidden=false;message.classList.add("error");}
+      return;
     }
     if(data?.role==="super_admin"&&data?.account_status==="active") {
       if(memberDashboard) memberDashboard.hidden=true;
@@ -527,6 +530,6 @@
   });
   if(client) {
     // INITIAL_SESSION sy SIGNED_IN no mitantana ny routing; ialana ny getSession() faharoa izay mety hamerina state taloha.
-    client.auth.onAuthStateChange((_event,session)=>render(session?.user||null));
+    client.auth.onAuthStateChange((_event,session)=>{const user=session?.user||null;setTimeout(()=>render(user),0)});
   }
 })();
