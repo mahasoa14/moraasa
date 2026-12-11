@@ -111,6 +111,7 @@
   // Ny admin.js irery no mitantana ny fampisehoana ny pejy fidirana sy ny dashboard.
   if(!user)return;
   email.textContent=user.email||"";
+  restoreWithdrawalDetails(user);
   if(client){
    const {data,error}=await client.from("profiles").select("role,account_status").eq("id",user.id).maybeSingle();
    if(error){application.hidden=true;return}
@@ -124,9 +125,30 @@
 
  
  const withdrawalForm=document.querySelector("#withdrawalForm");
+ const withdrawalMethod=document.querySelector("#withdrawMethod");
+ const withdrawalPhone=document.querySelector("#withdrawPhone");
+ let withdrawalStorageKey="";
+ function restoreWithdrawalDetails(user){
+  withdrawalStorageKey=user?.id?"moraasa.withdrawal."+user.id:"";
+  if(!withdrawalStorageKey)return;
+  try{
+   const saved=JSON.parse(localStorage.getItem(withdrawalStorageKey)||"null");
+   if(saved&&typeof saved==="object"){
+    if(["mvola","airtel_money"].includes(saved.method)&&withdrawalMethod)withdrawalMethod.value=saved.method;
+    if(typeof saved.phone==="string"&&withdrawalPhone)withdrawalPhone.value=saved.phone;
+   }
+  }catch(_error){}
+ }
+ function saveWithdrawalDetails(){
+  if(!withdrawalStorageKey)return;
+  try{localStorage.setItem(withdrawalStorageKey,JSON.stringify({method:withdrawalMethod?.value||"mvola",phone:withdrawalPhone?.value||""}));}catch(_error){}
+ }
+ withdrawalMethod?.addEventListener("change",saveWithdrawalDetails);
+ withdrawalPhone?.addEventListener("input",saveWithdrawalDetails);
  withdrawalForm?.addEventListener("submit",async(event)=>{
   event.preventDefault();if(!client)return;
   const {data:{user}}=await client.auth.getUser();
+  if(user)restoreWithdrawalDetails(user);
   if(!user){const msg=document.querySelector("#withdrawalMessage");msg.textContent=words().withdrawError+"Tsy tafiditra ny kaonty.";msg.classList.add("error");return}
   const values=Object.fromEntries(new FormData(withdrawalForm).entries());
   const amount=Number(values.amount),phone=String(values.phone||"").trim(),method=String(values.method||"");
@@ -136,7 +158,7 @@
   const {data,error}=await client.rpc("request_withdrawal",{p_amount:amount,p_method:method,p_phone:phone});
   button.disabled=false;
   if(error){msg.textContent=words().withdrawError+error.message;msg.classList.add("error");return}
-  withdrawalForm.reset();msg.textContent=words().withdrawSent;await loadWithdrawals(user);
+  saveWithdrawalDetails();msg.textContent=words().withdrawSent;await loadWithdrawals(user);
  });
  taskList?.addEventListener("submit",async(event)=>{
   const proofForm=event.target.closest(".member-proof-form");if(!proofForm)return;
