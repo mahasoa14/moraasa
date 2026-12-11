@@ -101,6 +101,19 @@
           <div id="withdrawalHistory"></div>
         </section>
         <p class="member-note" data-member-i18n="dashboardNote">Haseho eto ny asa rehefa misy fampielezan-kevitra tena misy sy voavatsy vola. Tsy mila mandoa vola mialoha ianao.</p>
+        <section class="advertiser-application" id="advertiserCampaignSection" hidden>
+          <h3 data-member-i18n="advertiserSpace">Espace Annonceur</h3>
+          <p data-member-i18n="advertiserSpaceIntro">Mamoròna fampielezan-kevitra. Miandry fanamarinana ny famatsiam-bola ny campagne vaovao.</p>
+          <form id="advertiserCampaignForm" class="member-proof-form">
+            <label for="advertiserCampaignName" data-member-i18n="campaignName">Anaran’ny campagne</label><input id="advertiserCampaignName" name="title" required maxlength="180">
+            <label for="advertiserCampaignDescription" data-member-i18n="campaignDescription">Fanazavana sy toromarika</label><textarea id="advertiserCampaignDescription" name="description" rows="4" required maxlength="3000"></textarea>
+            <label for="advertiserCampaignBudget" data-member-i18n="campaignBudget">Tetibola (Ar)</label><input id="advertiserCampaignBudget" name="budget" type="number" min="1" step="1" required>
+            <label for="advertiserCampaignReward" data-member-i18n="campaignReward">Valisoa isaky ny asa (Ar)</label><input id="advertiserCampaignReward" name="reward" type="number" min="1" step="1" required>
+            <button type="submit" class="primary-button" id="advertiserCampaignSubmit" data-member-i18n="campaignSubmit">Alefa ny campagne</button>
+          </form>
+          <p id="advertiserCampaignMessage" class="application-message" role="status" aria-live="polite"></p>
+          <div id="advertiserCampaignList"></div>
+        </section>
         <section class="advertiser-application" id="advertiserApplication" hidden>
           <h3 data-member-i18n="applyTitle">Mangataka ho Annonceur</h3>
           <p data-member-i18n="applyIntro">Fenoy ny mombamomba ny orinasa na asa ataonao. Ny Super Admin no handinika ny fangatahana.</p>
