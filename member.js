@@ -122,8 +122,18 @@
    if(renderVersion!==memberRenderVersion)return;
    const advertiserSection=document.querySelector("#advertiserCampaignSection");
    if(advertiserSection)advertiserSection.hidden=!(data?.role==="advertiser"&&data?.account_status==="active");
-   if(data?.role==="advertiser"&&data?.account_status==="active"){await loadAdvertiserCampaigns(user);}
-   if(data?.role==="member"&&data?.account_status==="active"){await loadTasks(user);await loadRewards(user);await loadWithdrawals(user);}
+   if(data?.role==="advertiser"&&data?.account_status==="active"){
+    await loadAdvertiserCampaigns(user);
+    if(renderVersion!==memberRenderVersion)return;
+   }
+   if(data?.role==="member"&&data?.account_status==="active"){
+    await loadTasks(user);
+    if(renderVersion!==memberRenderVersion)return;
+    await loadRewards(user);
+    if(renderVersion!==memberRenderVersion)return;
+    await loadWithdrawals(user);
+    if(renderVersion!==memberRenderVersion)return;
+   }
   }
  }
 
