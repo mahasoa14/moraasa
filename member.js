@@ -107,15 +107,19 @@
    history.append(item);
   });
  }
+ let memberRenderVersion=0;
  async function render(user){
+  const renderVersion=++memberRenderVersion;
   // Ny admin.js irery no mitantana ny fampisehoana ny pejy fidirana sy ny dashboard.
   if(!user)return;
   email.textContent=user.email||"";
   restoreWithdrawalDetails(user);
   if(client){
    const {data,error}=await client.from("profiles").select("role,account_status").eq("id",user.id).maybeSingle();
+   if(renderVersion!==memberRenderVersion)return;
    if(error){application.hidden=true;return}
    await loadApplication(user,data);
+   if(renderVersion!==memberRenderVersion)return;
    const advertiserSection=document.querySelector("#advertiserCampaignSection");
    if(advertiserSection)advertiserSection.hidden=!(data?.role==="advertiser"&&data?.account_status==="active");
    if(data?.role==="advertiser"&&data?.account_status==="active"){await loadAdvertiserCampaigns(user);}
@@ -186,6 +190,6 @@
   form.reset();await loadApplication(user,{role:"member",account_status:"active"});
  });
  if(!client)return;
- client.auth.getSession().then(({data,error})=>{if(error)console.error(error);render(data?.session?.user||null);translate()});
+ // INITIAL_SESSION no SIGNED_IN ihany no mitantana ny fanombohana; ialana ny fifanosehan’ny getSession() sy ny listener.
  client.auth.onAuthStateChange((_event,session)=>{render(session?.user||null);translate()});
 })();
