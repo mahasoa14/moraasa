@@ -20,7 +20,8 @@
   else{form.hidden=false;showMessage("")}
  }
  async function render(user){
-  // Ny admin.js irery no mitantana ny fampisehoana ny pejy fidirana sy ny dashboard.\n  if(!user)return;
+  // Ny admin.js irery no mitantana ny fampisehoana ny pejy fidirana sy ny dashboard.
+  if(!user)return;
   email.textContent=user.email||"";
   if(client){
    const {data,error}=await client.from("profiles").select("role,account_status").eq("id",user.id).maybeSingle();
