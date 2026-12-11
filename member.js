@@ -101,6 +101,7 @@
    const method=document.createElement("p");method.textContent=(row.method==="mvola"?"MVola":"Airtel Money")+" — "+row.phone;
    const state=document.createElement("p");state.textContent=({pending:words().withdrawPending,approved:words().withdrawApproved,rejected:words().withdrawRejected,paid:words().withdrawPaid})[row.status]||row.status;
    const date=document.createElement("small");date.textContent=row.created_at?new Date(row.created_at).toLocaleString():"";
+   if(row.paid_at)date.textContent+=" · Voaloa: "+new Date(row.paid_at).toLocaleString();
    item.append(amount,method,state,date);
    if(row.rejection_reason){const reason=document.createElement("p");reason.textContent=row.rejection_reason;item.append(reason)}
    if(row.payment_reference){const ref=document.createElement("small");ref.textContent="Référence: "+row.payment_reference;item.append(ref)}
