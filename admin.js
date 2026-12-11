@@ -444,6 +444,8 @@
       loadMembers();
       loadAdvertisers();
       loadCampaigns();
+      loadTaskMembers();
+      loadAdminTasks();
       loadProofs();
       loadRewards();
       loadWithdrawalRequests();
@@ -459,6 +461,7 @@
   refreshButton?.addEventListener("click",loadMembers);
   document.querySelector("#refreshAdvertisers")?.addEventListener("click",loadAdvertisers);
   document.querySelector("#refreshCampaigns")?.addEventListener("click",loadCampaigns);
+  document.querySelector("#refreshAdminTasks")?.addEventListener("click",loadAdminTasks);
   document.querySelector("#refreshProofs")?.addEventListener("click",loadProofs);
   document.querySelector("#refreshRewards")?.addEventListener("click",loadRewards);
   document.querySelector("#refreshWithdrawals")?.addEventListener("click",loadWithdrawalRequests);
