@@ -305,12 +305,17 @@
   function renderWithdrawalRequests(){
     if(!withdrawalBody)return;
     withdrawalBody.replaceChildren();const w=t();
+    const locale=language?.value||"mg";
+    const statusLabels={mg:{pending:"Miandry",approved:"Nankatoavina",rejected:"Nolavina",paid:"Voaloa"},fr:{pending:"En attente",approved:"Approuvé",rejected:"Refusé",paid:"Payé"},en:{pending:"Pending",approved:"Approved",rejected:"Rejected",paid:"Paid"}}[locale]||{};
     withdrawalRows.forEach(row=>{
       const tr=document.createElement("tr");
       const member=document.createElement("td");member.textContent=String(row.member_id||"").slice(0,8)+"…";member.title=row.member_id||"";tr.append(member);
-      const method=document.createElement("td");method.textContent=(row.method==="mvola"?"MVola":"Airtel Money")+" / "+row.phone;tr.append(method);
+      const method=document.createElement("td");method.textContent=(row.method==="mvola"?"MVola":"Airtel Money")+" / "+row.phone;
+      if(row.payment_reference)method.textContent+=" · Réf: "+row.payment_reference;
+      if(row.rejection_reason)method.textContent+=" · Antony: "+row.rejection_reason;
+      tr.append(method);
       const amount=document.createElement("td");amount.textContent=Number(row.amount||0).toLocaleString()+" Ar";tr.append(amount);
-      const state=document.createElement("td");state.textContent=row.status;tr.append(state);
+      const state=document.createElement("td");state.textContent=statusLabels[row.status]||row.status;tr.append(state);
       const date=document.createElement("td");date.textContent=row.created_at?new Date(row.created_at).toLocaleString():"—";tr.append(date);
       const actions=document.createElement("td");
       if(row.status==="pending"){
@@ -327,7 +332,7 @@
     if(!client)return;
     const button=document.querySelector("#refreshWithdrawals");if(button)button.disabled=true;
     showWithdrawalAdminMessage(t().withdrawAdminLoading);
-    const {data,error}=await client.from("withdrawal_requests").select("id,member_id,method,phone,amount,status,rejection_reason,payment_reference,created_at").order("created_at",{ascending:false}).limit(100);
+    const {data,error}=await client.from("withdrawal_requests").select("id,member_id,method,phone,amount,status,rejection_reason,payment_reference,created_at,paid_at").order("created_at",{ascending:false}).limit(100);
     if(button)button.disabled=false;
     if(error){withdrawalRows=[];renderWithdrawalRequests();showWithdrawalAdminMessage(t().withdrawAdminError+error.message,true);return;}
     withdrawalRows=data||[];renderWithdrawalRequests();
