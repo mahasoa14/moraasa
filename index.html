@@ -186,6 +186,18 @@
           <p id="campaignMessage" class="admin-list-message" role="status" aria-live="polite"></p>
           <div class="admin-member-table-wrap"><table class="admin-member-table"><thead><tr><th data-admin-i18n="campaignName">Campagne</th><th data-admin-i18n="campaignBudget">Tetibola</th><th data-admin-i18n="campaignReward">Valisoa</th><th data-admin-i18n="campaignStatus">Sata</th><th data-admin-i18n="campaignAction">Hetsika</th></tr></thead><tbody id="campaignTableBody"></tbody></table></div>
         </section>
+        <section class="admin-members" aria-labelledby="adminTaskManagementTitle">
+          <div class="admin-members-heading"><div><h3 id="adminTaskManagementTitle" data-admin-i18n="taskAdminTitle">Famoronana sy fizarana asa</h3><p data-admin-i18n="taskAdminIntro">Mamorona asa ary tendreo mpikambana mavitrika iray.</p></div><button type="button" id="refreshAdminTasks" class="secondary-button" data-admin-i18n="refresh">Havaozy</button></div>
+          <form id="adminTaskForm" class="admin-data-form">
+            <label for="adminTaskTitle" data-admin-i18n="taskTitle">Lohatenin’ny asa</label><input id="adminTaskTitle" maxlength="180" required>
+            <label for="adminTaskInstructions" data-admin-i18n="taskInstructions">Toromarika momba ny asa</label><textarea id="adminTaskInstructions" rows="3" maxlength="3000" required></textarea>
+            <label for="adminTaskMember" data-admin-i18n="taskMember">Mpikambana handray asa</label><select id="adminTaskMember" required><option value="">—</option></select>
+            <label for="adminTaskReward" data-admin-i18n="taskReward">Valisoa (Ar)</label><input id="adminTaskReward" type="number" min="1" step="1" required>
+            <button type="submit" class="primary-button" id="adminTaskSubmit" data-admin-i18n="taskCreate">Mamorona sy manome asa</button>
+          </form>
+          <p id="adminTaskMessage" class="admin-list-message" role="status" aria-live="polite"></p>
+          <div class="admin-member-table-wrap"><table class="admin-member-table"><thead><tr><th data-admin-i18n="taskTitle">Asa</th><th data-admin-i18n="taskMember">Mpikambana</th><th data-admin-i18n="taskReward">Valisoa</th><th data-admin-i18n="campaignStatus">Sata</th><th data-admin-i18n="proofDate">Daty</th></tr></thead><tbody id="adminTaskTableBody"></tbody></table></div>
+        </section>
         <section class="admin-members" aria-labelledby="advertiserManagementTitle">
           <div class="admin-members-heading"><div><h3 id="advertiserManagementTitle" data-admin-i18n="advertiserListTitle">Fangatahana ho Annonceur</h3><p data-admin-i18n="advertiserListIntro">Jereo sy diniho ny fangatahana nalefan'ny mpikambana.</p></div><button type="button" id="refreshAdvertisers" class="secondary-button" data-admin-i18n="refresh">Havaozy</button></div>
           <p id="advertiserListMessage" class="admin-list-message" role="status" aria-live="polite"></p>
