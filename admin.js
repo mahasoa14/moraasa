@@ -487,7 +487,7 @@
       if(memberDashboard) memberDashboard.hidden=false;
       if(authSection) authSection.hidden=true;
       const message=document.querySelector("#memberTasksMessage");
-      if(message){message.textContent=t().loadError;message.hidden=false;message.classList.add("error");}
+      if(message){message.textContent=t().loadError+" ("+(error.code||"")+" "+error.message+")";message.hidden=false;message.classList.add("error");}
       return;
     }
     if(data?.role==="super_admin"&&data?.account_status==="active") {
