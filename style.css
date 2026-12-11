@@ -21,3 +21,5 @@
 @media(max-width:600px){.admin-form-grid{grid-template-columns:1fr}}
 
 .member-tasks{margin-top:26px;padding-top:22px;border-top:1px solid #e6eee9}.member-tasks h3{margin:0 0 8px;color:#173e32}.member-tasks>p{color:#637970;font-size:13px;line-height:1.6}.member-task-card{margin:14px 0;padding:17px;border:1px solid #e2ece6;border-radius:12px;background:#fbfdfb}.member-task-card h4{margin:0 0 8px;color:#173e32}.member-task-card p{color:#526a62;font-size:13px;line-height:1.6;white-space:pre-wrap}.member-task-card>strong{display:block;color:#0b6b53;margin:10px 0}.member-proof-form{display:grid;gap:8px;margin-top:14px}.member-proof-form label{font-size:12px;font-weight:700;color:#31564a}.member-proof-form textarea,.member-proof-form input{width:100%;padding:11px;border:1px solid #d7e4dc;border-radius:9px;background:#fff;color:#17352e;font:inherit}.member-proof-form .primary-button{justify-self:start;border:0;cursor:pointer}.member-proof-form button:disabled{opacity:.6}
+
+.member-proof-form select{width:100%;padding:11px;border:1px solid #d7e4dc;border-radius:9px;background:#fff;color:#17352e;font:inherit}.member-proof-form button:disabled{opacity:.6;cursor:wait}
