@@ -202,5 +202,5 @@
  });
  if(!client)return;
  // INITIAL_SESSION no SIGNED_IN ihany no mitantana ny fanombohana; ialana ny fifanosehan’ny getSession() sy ny listener.
- client.auth.onAuthStateChange((_event,session)=>{render(session?.user||null);translate()});
+ client.auth.onAuthStateChange((_event,session)=>{const user=session?.user||null;setTimeout(()=>{render(user);translate()},0)});
 })();
