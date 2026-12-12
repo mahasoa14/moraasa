@@ -20,11 +20,11 @@
     mg: {
       label:"Foibe fitantanana",title:"Dashboard Super Admin",welcome:"Tongasoa, Super Administrateur",
       intro:"Eto no hitantanana ny MoraAsa manontolo. Ity no kinova voalohany amin'ny dashboard.",
-      members:"Mpikambana",advertisers:"Annonceurs",tasks:"Asa",proofs:"Porofo miandry",
+      members:"Mpikambana",advertisers:"Annonceurs",tasks:"Asa",proofs:"Porofo miandry",statsLive:"Isan'ny voarakitra",statsApproved:"Nankatoavina",statsPending:"Miandry fanamarinana",
       pending:"Hamboarina amin'ny dingana manaraka",modules:"Sampana hotantanana",
       moduleMembers:"Fitantanana mpikambana",moduleAdvertisers:"Fitantanana annonceurs",
       moduleTasks:"Famoronana sy fanaraha-maso asa",moduleProofs:"Fanamarinana porofo",
-      moduleRewards:"Valisoa sy retrait",note:"Tsy mbola misy asa na valisoa azo tantanana eto. Hampifandraisina tsikelikely amin'ny database ireo sampana ireo.",
+      moduleRewards:"Valisoa sy retrait",note:"Ny lisitra sy ny antontan'isa eto ambany dia alaina avy amin'ny database. Raha mbola tsy misy zavatra aseho dia mety mbola tsy nisy angona voarakitra.",
       signOut:"Hivoaka",denied:"Tsy manana zo Super Admin ity kaonty ity.",
       loadError:"Tsy afaka nanamarina ny andraikitry ny kaonty. Hamarino ny fifandraisana sy ny fahazoan-dalana Supabase.",
       memberListTitle:"Lisitry ny mpikambana",memberListIntro:"Mpikambana voasoratra ao amin'ny MoraAsa.",
@@ -41,11 +41,11 @@
     fr: {
       label:"Centre d'administration",title:"Tableau de bord Super Admin",welcome:"Bienvenue, Super Administrateur",
       intro:"Gérez ici l'ensemble de MoraAsa. Il s'agit de la première version du tableau de bord.",
-      members:"Membres",advertisers:"Annonceurs",tasks:"Tâches",proofs:"Preuves en attente",
+      members:"Membres",advertisers:"Annonceurs",tasks:"Tâches",proofs:"Preuves en attente",statsLive:"Total enregistré",statsApproved:"Approuvés",statsPending:"En attente de vérification",
       pending:"À développer à l'étape suivante",modules:"Modules de gestion",
       moduleMembers:"Gestion des membres",moduleAdvertisers:"Gestion des annonceurs",
       moduleTasks:"Création et suivi des tâches",moduleProofs:"Vérification des preuves",
-      moduleRewards:"Récompenses et retraits",note:"Les tâches et récompenses ne sont pas encore gérables ici.",
+      moduleRewards:"Récompenses et retraits",note:"Les listes et statistiques ci-dessous proviennent de la base de données. Une liste vide signifie qu’aucune donnée correspondante n’est encore enregistrée.",
       signOut:"Déconnexion",denied:"Ce compte ne possède pas le rôle Super Admin.",
       loadError:"Impossible de vérifier le rôle du compte.",
       memberListTitle:"Liste des membres",memberListIntro:"Membres inscrits sur MoraAsa.",
@@ -61,11 +61,11 @@
     en: {
       label:"Administration",title:"Super Admin Dashboard",welcome:"Welcome, Super Administrator",
       intro:"Manage the MoraAsa platform here. This is the first version of the dashboard.",
-      members:"Members",advertisers:"Advertisers",tasks:"Tasks",proofs:"Pending proofs",
+      members:"Members",advertisers:"Advertisers",tasks:"Tasks",proofs:"Pending proofs",statsLive:"Recorded total",statsApproved:"Approved",statsPending:"Awaiting review",
       pending:"Coming in a later step",modules:"Management modules",
       moduleMembers:"Member management",moduleAdvertisers:"Advertiser management",
       moduleTasks:"Task creation and monitoring",moduleProofs:"Proof review",
-      moduleRewards:"Rewards and withdrawals",note:"Tasks and rewards cannot be managed here yet.",
+      moduleRewards:"Rewards and withdrawals",note:"The lists and statistics below are loaded from the database. An empty list means no matching records have been saved yet.",
       signOut:"Sign out",denied:"This account does not have the Super Admin role.",
       loadError:"Could not verify this account's role.",
       memberListTitle:"Member list",memberListIntro:"Members registered on MoraAsa.",
@@ -88,6 +88,10 @@
     });
     if(searchInput) searchInput.placeholder=language?.value==="fr"?"Rechercher par nom ou ID":language?.value==="en"?"Search by name or ID":"Karohy amin'ny anarana na ID";
     renderMemberRows();
+  }
+  function setAdminStat(id,value){
+    const node=document.querySelector("#"+id);
+    if(node)node.textContent=String(value);
   }
   function showListMessage(message,isError=false) {
     if(!listMessage) return;
@@ -143,8 +147,7 @@
       return;
     }
     memberRows=data||[];
-    const countNode=dashboard?.querySelector(".admin-stats article:first-child strong");
-    if(countNode) countNode.textContent=String(count??memberRows.length);
+    setAdminStat("adminStatMembers",count??memberRows.length);
     renderMemberRows();
   }
 
@@ -169,7 +172,7 @@
     const {data,error}=await client.from("advertiser_applications").select("id,user_id,business_name,owner_name,phone,activity_type,status,rejection_reason,created_at").order("created_at",{ascending:false}).limit(100);
     if(button)button.disabled=false;
     if(error){advertiserRows=[];renderAdvertisers();showAdvertiserMessage(t().appError+" ("+error.message+")",true);return;}
-    advertiserRows=data||[];renderAdvertisers();
+    advertiserRows=data||[];setAdminStat("adminStatAdvertisers",advertiserRows.filter(row=>row.status==="approved").length);renderAdvertisers();
   }
   async function reviewAdvertiser(id,status){
     if(status!=="approved"&&status!=="rejected")return;
@@ -234,7 +237,7 @@
     const {data,error}=await client.from("submissions").select("id,task_id,member_id,proof_text,proof_url,status,created_at,reviewed_by,reviewed_at").order("created_at",{ascending:false}).limit(100);
     if(button)button.disabled=false;
     if(error){proofRows=[];renderProofs();showProofMessage(t().proofError+error.message,true);return;}
-    proofRows=data||[];renderProofs();
+    proofRows=data||[];setAdminStat("adminStatProofs",proofRows.filter(row=>row.status==="pending").length);renderProofs();
   }
   async function ensureProofReward(row,button){
     if(button)button.disabled=true;
@@ -397,7 +400,7 @@
     if(error){adminTaskRows=[];renderAdminTasks();showAdminTaskMessage(t().taskError+error.message,true);return;}
     const ids=[...new Set((data||[]).map(row=>row.member_id).filter(Boolean))];let names={};
     if(ids.length){const result=await client.from("profiles").select("id,full_name").in("id",ids);if(!result.error)(result.data||[]).forEach(p=>names[p.id]=p.full_name||"");}
-    adminTaskRows=(data||[]).map(row=>({...row,member_name:names[row.member_id]||""}));renderAdminTasks();
+    adminTaskRows=(data||[]).map(row=>({...row,member_name:names[row.member_id]||""}));setAdminStat("adminStatTasks",adminTaskRows.length===100?"100+":adminTaskRows.length);renderAdminTasks();
   }
   taskAdminForm?.addEventListener("submit",async event=>{
     event.preventDefault();if(!client||!activeAdminId)return;
