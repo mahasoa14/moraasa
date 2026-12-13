@@ -165,6 +165,9 @@
     ensureAdminUI();
     const body=document.querySelector("#campaignPaymentAdminBody"),msg=document.querySelector("#campaignPaymentAdminMessage");
     if(!body||!msg)return;
+    const section=document.querySelector("#campaignPaymentAdmin");
+    if(section?.querySelector("h3"))section.querySelector("h3").textContent=tr().adminTitle;
+    if(section?.querySelector(".admin-members-heading p"))section.querySelector(".admin-members-heading p").textContent=tr().adminIntro;
     document.querySelectorAll("#campaignPaymentAdmin thead th").forEach((th,i)=>{if(tr().headers[i])th.textContent=tr().headers[i]});
     const refresh=document.querySelector("#campaignPaymentAdmin button");if(refresh)refresh.textContent=tr().refresh;
     body.replaceChildren();msg.textContent=tr().loading;msg.classList.remove("error");
