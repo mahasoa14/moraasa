@@ -122,7 +122,7 @@
   const renderVersion=++memberRenderVersion;
   // Ny admin.js irery no mitantana ny fampisehoana ny pejy fidirana sy ny dashboard.
   if(!user)return;
-  email.textContent=user.email||"";
+  email.textContent=user.user_metadata?.full_name||user.email||"";
   restoreWithdrawalDetails(user);
   if(client){
    const {data,error}=await client.from("profiles").select("role,account_status").eq("id",user.id).maybeSingle();
