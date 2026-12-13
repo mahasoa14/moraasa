@@ -79,8 +79,10 @@
             <label for="authFullName" data-i18n="fullNameLabel">Anarana feno</label>
             <input id="authFullName" type="text" autocomplete="name" maxlength="150" required>
           </div>
-          <label for="authEmail" data-i18n="emailLabel">Adiresy mailaka</label>
-          <input id="authEmail" type="email" autocomplete="email" required placeholder="anarana@example.com">
+          <div id="loginIdentifierField" hidden>
+            <label for="authEmail" data-i18n="emailLabel">Anarana feno na mailaka</label>
+            <input id="authEmail" type="text" autocomplete="username" placeholder="Anarana feno na mailaka">
+          </div>
           <label for="authPassword" data-i18n="passwordLabel">Tenimiafina (8 tarehintsoratra farafahakeliny)</label>
           <input id="authPassword" type="password" autocomplete="new-password" minlength="8" required>
           <button class="primary-button auth-submit" id="authSubmit" type="submit" data-i18n="signupButton">Mamorona kaonty</button>
