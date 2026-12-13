@@ -484,22 +484,6 @@
     if(error){showCampaignMessage(t().campaignUpdateError+error.message,true);return;}
     showCampaignMessage(t().campaignUpdated);await loadCampaigns();
   }
-  async function deleteDuplicateTestCampaign(row){
-    if(!client||!activeAdminId)return;
-    if(row.title!=="Fitsapana MoraAsa"||Number(row.budget_total)!==100000||Number(row.reward_per_task)!==500||row.status!=="pending"){
-      showCampaignMessage(t().campaignDeleteError+"Tsy mifanaraka amin'ilay campagne kendrena ny antsipiriany.",true);return;
-    }
-    if(!window.confirm(t().campaignDeleteConfirm))return;
-    const {data:linkedTasks,error:taskError}=await client.from("tasks").select("id").eq("campaign_id",row.id).limit(1);
-    if(taskError){showCampaignMessage(t().campaignDeleteError+taskError.message,true);return;}
-    if(linkedTasks?.length){showCampaignMessage(t().campaignDeleteBlocked,true);return;}
-    const {data:deletedRows,error}=await client.from("campaigns").delete()
-      .eq("id",row.id).eq("title","Fitsapana MoraAsa").eq("budget_total",100000)
-      .eq("reward_per_task",500).eq("status","pending").select("id");
-    if(error){showCampaignMessage(t().campaignDeleteError+error.message,true);return;}
-    if(!deletedRows?.length){showCampaignMessage(t().campaignDeleteError+"Tsy nisy andalana voafafa; havaozy ny lisitra.",true);await loadCampaigns();return;}
-    showCampaignMessage(t().campaignDeleteDone);await loadCampaigns();
-  }
   async function loadCampaigns(){
     if(!client)return;
     const button=document.querySelector("#refreshCampaigns");if(button)button.disabled=true;
