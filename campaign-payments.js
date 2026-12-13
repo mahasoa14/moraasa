@@ -12,7 +12,8 @@
       err:"Nisy olana: ", choose:"Safidio ny campagne", status:{pending:"Miandry fanamarinana",confirmed:"Voamarina",rejected:"Nolavina"},
       adminTitle:"Fanamarinana famatsiam-bola campagne", adminIntro:"Hamarino amin'ny kaonty MVola na Airtel Money fa tena voaray ny vola alohan'ny hanamarihana azy ho voamarina.",
       adminNone:"Tsy misy fandoavana miandry.", approve:"Hamarino fa voaray", reject:"Lavina", notes:"Fanamarihana (tsy voatery):",
-      saved:"Voatahiry ny fanapahan-kevitra.", wallet:"Alefaso eto ny vola", warning:"Tsy porofo ampy ny sary na référence irery. Hamarino amin'ny kaonty mpandray ny tena fidiran'ny vola."
+      saved:"Voatahiry ny fanapahan-kevitra.", wallet:"Alefaso eto ny vola", warning:"Tsy porofo ampy ny sary na référence irery. Hamarino amin'ny kaonty mpandray ny tena fidiran'ny vola.",
+      headers:["Campagne","Mpandefa / finday","Fomba","Vola","Référence","Porofo","Sata","Hetsika"],refresh:"Havaozy",methodLabel:"Fomba fandoavana"
     },
     fr: {
       heading:"Financement de campagne", intro:"Effectuez le transfert vers l'un des numéros officiels MoraAsa. La vérification n'est pas automatique.",
@@ -22,7 +23,8 @@
       err:"Une erreur est survenue : ", choose:"Choisir une campagne", status:{pending:"En attente",confirmed:"Confirmé",rejected:"Refusé"},
       adminTitle:"Vérification du financement", adminIntro:"Vérifiez sur le compte MVola ou Airtel Money que les fonds sont réellement reçus avant confirmation.",
       adminNone:"Aucun paiement en attente.", approve:"Confirmer la réception", reject:"Refuser", notes:"Note (facultative) :",
-      saved:"Décision enregistrée.", wallet:"Envoyer le paiement à", warning:"Une capture ou une référence ne suffit pas. Vérifiez le crédit réel sur le compte destinataire."
+      saved:"Décision enregistrée.", wallet:"Envoyer le paiement à", warning:"Une capture ou une référence ne suffit pas. Vérifiez le crédit réel sur le compte destinataire.",
+      headers:["Campagne","Expéditeur / téléphone","Moyen","Montant","Référence","Preuve","Statut","Action"],refresh:"Actualiser",methodLabel:"Moyen de paiement"
     },
     en: {
       heading:"Campaign funding", intro:"Transfer funds to one of these official MoraAsa numbers. Verification is manual, not automatic.",
@@ -32,7 +34,8 @@
       err:"An error occurred: ", choose:"Choose campaign", status:{pending:"Pending review",confirmed:"Confirmed",rejected:"Rejected"},
       adminTitle:"Campaign funding verification", adminIntro:"Check the receiving MVola or Airtel Money account and confirm funds were actually received.",
       adminNone:"No pending payments.", approve:"Confirm received", reject:"Reject", notes:"Notes (optional):",
-      saved:"Decision saved.", wallet:"Send payment to", warning:"A screenshot or reference alone is not proof. Verify the actual incoming funds."
+      saved:"Decision saved.", wallet:"Send payment to", warning:"A screenshot or reference alone is not proof. Verify the actual incoming funds.",
+      headers:["Campaign","Sender / phone","Method","Amount","Reference","Proof","Status","Action"],refresh:"Refresh",methodLabel:"Payment method"
     }
   };
   const tr = () => text[lang()] || text.mg;
@@ -46,7 +49,8 @@
   function ensureAdvertiserUI(user) {
     const section=document.querySelector("#advertiserCampaignSection");
     const form=document.querySelector("#advertiserCampaignForm");
-    if(!section||!form||document.querySelector("#campaignPaymentPanel"))return;
+    if(!section||!form)return;
+    if(document.querySelector("#campaignPaymentPanel")){translateAdvertiserUI();return;}
     const panel=el("section",undefined,"member-tasks"); panel.id="campaignPaymentPanel";
     panel.append(el("h3",tr().heading),el("p",tr().intro));
     const wallets=el("div",""); wallets.className="member-task-card";
@@ -93,6 +97,23 @@
     });
   }
 
+  function translateAdvertiserUI(){
+    const panel=document.querySelector("#campaignPaymentPanel");if(!panel)return;
+    const w=tr();
+    const children=panel.children;
+    if(children[0])children[0].textContent=w.heading;
+    if(children[1])children[1].textContent=w.intro;
+    const wallet=panel.querySelector(".member-task-card");
+    if(wallet){
+      if(wallet.children[0])wallet.children[0].textContent=w.wallet;
+      if(wallet.children[3])wallet.children[3].textContent=w.warning;
+    }
+    const labels=[w.campaign,w.methodLabel,w.sender,w.phone,w.amount,w.reference,w.proof];
+    panel.querySelectorAll("#campaignPaymentForm label").forEach((n,i)=>{if(labels[i])n.textContent=labels[i]});
+    const submit=panel.querySelector("#campaignPaymentForm button[type=submit]");if(submit)submit.textContent=w.send;
+    const historyTitle=panel.querySelector("#campaignPaymentHistory")?.previousElementSibling;if(historyTitle)historyTitle.textContent=w.history;
+  }
+
   async function loadAdvertiser(user) {
     ensureAdvertiserUI(user);
     const select=document.querySelector("#campaignPaymentForm select[name=campaign_id]");
@@ -133,7 +154,7 @@
     const wrap=el("div",undefined,"admin-member-table-wrap");
     const table=el("table",undefined,"admin-member-table");
     const thead=el("thead"),head=el("tr");
-    ["Campagne","Mpandefa / finday","Fomba","Vola","Référence","Porofo","Sata","Hetsika"].forEach(v=>head.append(el("th",v)));
+    tr().headers.forEach(v=>head.append(el("th",v)));
     thead.append(head);const tbody=el("tbody");tbody.id="campaignPaymentAdminBody";table.append(thead,tbody);wrap.append(table);
     section.append(heading,msg,wrap);
     const campaignSection=document.querySelector("#campaignManagementTitle")?.closest(".admin-members");
@@ -144,6 +165,8 @@
     ensureAdminUI();
     const body=document.querySelector("#campaignPaymentAdminBody"),msg=document.querySelector("#campaignPaymentAdminMessage");
     if(!body||!msg)return;
+    document.querySelectorAll("#campaignPaymentAdmin thead th").forEach((th,i)=>{if(tr().headers[i])th.textContent=tr().headers[i]});
+    const refresh=document.querySelector("#campaignPaymentAdmin button");if(refresh)refresh.textContent=tr().refresh;
     body.replaceChildren();msg.textContent=tr().loading;msg.classList.remove("error");
     const {data,error}=await client.from("campaign_payments").select("id,campaign_id,advertiser_id,payment_method,sender_name,sender_phone,amount,transaction_reference,proof_url,status,admin_notes,created_at").order("created_at",{ascending:false}).limit(200);
     if(error){msg.textContent=tr().err+error.message;msg.classList.add("error");return;}
