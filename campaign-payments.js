@@ -74,7 +74,14 @@
       if(!values.campaign_id||!values.sender_name.trim()||!values.sender_phone.trim()||!values.transaction_reference.trim()||!Number.isSafeInteger(amt)||amt<=0){
         message.textContent=tr().err+"Hamarino ny saha rehetra.";message.classList.add("error");return;
       }
+      if(values.proof_url.trim()){
+        try{if(new URL(values.proof_url).protocol!=="https:")throw new Error("https");}
+        catch(_e){message.textContent=tr().err+"Ampiasao rohy HTTPS azo antoka ho an'ny porofo.";message.classList.add("error");return;}
+      }
       submit.disabled=true;message.textContent=tr().loading;message.classList.remove("error");
+      const {data:duplicate,error:duplicateError}=await client.from("campaign_payments").select("id").eq("advertiser_id",user.id).eq("transaction_reference",values.transaction_reference.trim()).limit(1);
+      if(duplicateError){submit.disabled=false;message.textContent=tr().err+duplicateError.message;message.classList.add("error");return;}
+      if(duplicate?.length){submit.disabled=false;message.textContent=tr().err+"Efa nampiasaina tamin'ny fangatahana teo aloha io référence io.";message.classList.add("error");return;}
       const {error}=await client.from("campaign_payments").insert({
         campaign_id:values.campaign_id,advertiser_id:user.id,payment_method:values.payment_method,
         sender_name:values.sender_name.trim(),sender_phone:values.sender_phone.trim(),amount:amt,
