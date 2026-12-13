@@ -51,8 +51,10 @@
   select.id = "adminTaskTemplate";
   select.innerHTML = '<option value="">-- Safidio ny modely (tsy voatery) --</option>';
   label.textContent = "Modely asa (tsy voatery)";
-  form.insertBefore(select, title.parentElement || title);
-  form.insertBefore(label, select);
+  const titleLabel = form.querySelector('label[for="adminTaskTitle"]');
+  const anchor = titleLabel || title;
+  form.insertBefore(label, anchor);
+  form.insertBefore(select, anchor);
 
   function renderOptions() {
     const lang = ["mg", "fr", "en"].includes(language?.value) ? language.value : "mg";
