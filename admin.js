@@ -464,10 +464,6 @@
         action.addEventListener("click",()=>changeCampaignStatus(row));
         actions.append(action);
       }
-      if(row.title==="Fitsapana MoraAsa"&&Number(row.budget_total)===100000&&Number(row.reward_per_task)===500&&row.status==="pending"){
-        const remove=document.createElement("button");remove.type="button";remove.className="secondary-button";remove.textContent=w.campaignDelete;
-        remove.addEventListener("click",()=>deleteDuplicateTestCampaign(row));actions.append(remove);
-      }
       if(!actions.childElementCount)actions.textContent="—";
       tr.append(actions);campaignBody.append(tr);
     });
@@ -475,7 +471,15 @@
   }
   async function changeCampaignStatus(row){
     let nextStatus=row.status==="pending"?"active":row.status==="active"?"paused":"active";
-    if(nextStatus==="active"&&!window.confirm(t().campaignActivateConfirm+"\n"+t().campaignFundingWarning))return;
+    if(nextStatus==="active"){
+      const {data:payments,error:paymentError}=await client.from("campaign_payments").select("amount").eq("campaign_id",row.id).eq("status","confirmed");
+      if(paymentError){showCampaignMessage(t().campaignUpdateError+paymentError.message,true);return;}
+      const confirmed=(payments||[]).reduce((sum,p)=>sum+Number(p.amount||0),0);
+      if(confirmed<Number(row.budget_total||0)){
+        showCampaignMessage("Tsy azo alefa: mbola tsy voamarina ny fandoavana feno. Voamarina: "+confirmed.toLocaleString()+" Ar / "+Number(row.budget_total||0).toLocaleString()+" Ar.",true);return;
+      }
+      if(!window.confirm(t().campaignActivateConfirm+"\\n"+t().campaignFundingWarning))return;
+    }
     const {error}=await client.from("campaigns").update({status:nextStatus}).eq("id",row.id);
     if(error){showCampaignMessage(t().campaignUpdateError+error.message,true);return;}
     showCampaignMessage(t().campaignUpdated);await loadCampaigns();
