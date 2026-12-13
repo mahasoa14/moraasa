@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b6b53">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MoraAsa">
+  <link rel="icon" href="/icons/moraasa-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/moraasa-192.svg">
   <meta name="description" content="MoraAsa — sehatra mampifandray olona amin'ny asa an-tserasera eto Madagasikara.">
   <title>MoraAsa — Asa mora, dingana mazava</title>
   <link rel="stylesheet" href="style.css">
@@ -12,6 +19,15 @@
   <script src="app.js" defer></script>
   <script src="member.js" defer></script>
   <script src="admin.js" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js").catch((error) => {
+          console.error("MoraAsa service worker registration failed:", error);
+        });
+      });
+    }
+  </script>
 </head>
 <body>
   <header class="topbar">
