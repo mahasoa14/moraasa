@@ -92,10 +92,10 @@
     const history=document.querySelector("#campaignPaymentHistory");
     const message=document.querySelector("#campaignPaymentMessage");
     if(!select||!history)return;
-    const {data:campaigns,error:cError}=await client.from("campaigns").select("id,title,budget_total,status").eq("advertiser_id",user.id).eq("status","pending").order("created_at",{ascending:false});
+    const {data:campaigns,error:cError}=await client.from("campaigns").select("id,title,budget_total,status").eq("advertiser_id",user.id).order("created_at",{ascending:false});
     if(cError){message.textContent=tr().err+cError.message;message.classList.add("error");}
     select.replaceChildren();const placeholder=el("option",tr().choose);placeholder.value="";placeholder.disabled=true;placeholder.selected=true;select.append(placeholder);
-    (campaigns||[]).forEach(c=>{const o=el("option",c.title+" — "+money(c.budget_total));o.value=c.id;select.append(o)});
+    (campaigns||[]).filter(c=>c.status==="pending").forEach(c=>{const o=el("option",c.title+" — "+money(c.budget_total));o.value=c.id;select.append(o)});
     select.disabled=!(campaigns||[]).length;
     const submit=document.querySelector("#campaignPaymentForm button[type=submit]");if(submit)submit.disabled=!(campaigns||[]).length;
     history.replaceChildren(el("p",tr().loading));
