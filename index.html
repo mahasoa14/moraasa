@@ -223,9 +223,10 @@
         <section class="admin-members" aria-labelledby="adminTaskManagementTitle">
           <div class="admin-members-heading"><div><h3 id="adminTaskManagementTitle" data-admin-i18n="taskAdminTitle">Famoronana sy fizarana asa</h3><p data-admin-i18n="taskAdminIntro">Mamoròna asa iray dia hiseho amin’ny mpikambana rehetra izany.</p></div><button type="button" id="refreshAdminTasks" class="secondary-button" data-admin-i18n="refresh">Havaozy</button></div>
           <form id="adminTaskForm" class="admin-data-form">
+            <label for="adminTaskCampaign" data-admin-i18n="taskCampaign">Campagne mavitrika</label><select id="adminTaskCampaign" required><option value="">Tsy mbola misy campagne mavitrika</option></select>
             <label for="adminTaskTitle" data-admin-i18n="taskTitle">Lohatenin’ny asa</label><input id="adminTaskTitle" maxlength="180" required>
             <label for="adminTaskInstructions" data-admin-i18n="taskInstructions">Toromarika momba ny asa</label><textarea id="adminTaskInstructions" rows="3" maxlength="3000" required></textarea>
-            <label for="adminTaskReward" data-admin-i18n="taskReward">Valisoa (Ar)</label><input id="adminTaskReward" type="number" min="1" step="1" required>
+            <label for="adminTaskReward" data-admin-i18n="taskReward">Valisoa (Ar)</label><input id="adminTaskReward" type="number" min="1" step="1" required readonly>
             <button type="submit" class="primary-button" id="adminTaskSubmit" data-admin-i18n="taskCreate">Avoahy ny asa</button>
           </form>
           <p id="adminTaskMessage" class="admin-list-message" role="status" aria-live="polite"></p>
