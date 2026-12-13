@@ -1,0 +1,28 @@
+{
+  "id": "/",
+  "name": "MoraAsa — Asa mora, dingana mazava",
+  "short_name": "MoraAsa",
+  "description": "Sehatra mampifandray olona amin'ny asa an-tserasera eto Madagasikara.",
+  "lang": "mg",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7faf8",
+  "theme_color": "#0b6b53",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/moraasa-192.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/moraasa-512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
