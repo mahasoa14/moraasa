@@ -205,6 +205,10 @@ BEGIN
     AND c.video_path IS NOT NULL
     AND c.video_duration_seconds = 15
     AND c.budget_remaining >= c.reward_per_task
+    AND NOT EXISTS (
+      SELECT 1 FROM public.video_reactions vr
+      WHERE vr.campaign_id = c.id AND vr.member_id = v_user_id
+    )
   ORDER BY c.created_at ASC
   LIMIT 100;
 END;
@@ -233,7 +237,7 @@ BEGIN
   IF v_user_id IS NULL THEN
     RAISE EXCEPTION 'Tsy maintsy miditra aloha.';
   END IF;
-  IF p_reaction NOT IN ('great', 'interesting', 'story', 'like') THEN
+  IF p_reaction IS NULL OR p_reaction NOT IN ('great', 'interesting', 'story', 'like') THEN
     RAISE EXCEPTION 'Réaction tsy ekena.';
   END IF;
   IF NOT EXISTS (
