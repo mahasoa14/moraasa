@@ -191,7 +191,7 @@ RETURNS uuid
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = public, pg_temp
-AS $
+AS $$
 DECLARE
   v_user_id uuid := auth.uid();
   v_session_id uuid;
@@ -245,7 +245,7 @@ BEGIN
 
   RETURN v_session_id;
 END;
-$;
+$$;
 
 REVOKE ALL ON FUNCTION public.start_video_watch(uuid) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.start_video_watch(uuid) TO authenticated;
