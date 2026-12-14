@@ -27,14 +27,15 @@
   taskList.replaceChildren();
   taskMessage.textContent=words().tasksLoading;
   const {data,error}=await client.from("tasks")
-   .select("id,title,instructions,reward_amount,status,member_id,assigned_at")
+   .select("id,title,instructions,reward_amount,status,member_id,assigned_at,video_reactions(id)")
    .or(`and(member_id.eq.${user.id},status.eq.assigned),and(status.eq.available,member_id.is.null)`)
    .order("assigned_at",{ascending:false}).limit(50);
   if(error){taskMessage.textContent=words().tasksError+" "+error.message;taskMessage.classList.add("error");return}
   taskMessage.classList.remove("error");
-  if(!data?.length){taskMessage.textContent=words().tasksNone;return}
+  const visibleTasks=(data||[]).filter(task=>!task.video_reactions?.length);
+  if(!visibleTasks.length){taskMessage.textContent=words().tasksNone;return}
   taskMessage.textContent="";
-  data.forEach(task=>{
+  visibleTasks.forEach(task=>{
    const card=document.createElement("article");card.className="member-task-card";
    const title=document.createElement("h4");title.textContent=task.title||"MoraAsa task";card.append(title);
    const desc=document.createElement("p");desc.textContent=task.instructions||"";card.append(desc);
