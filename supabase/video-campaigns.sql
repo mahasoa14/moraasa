@@ -20,6 +20,7 @@ CREATE INDEX IF NOT EXISTS video_reactions_member_created_idx
   ON public.video_reactions (member_id, created_at DESC);
 
 ALTER TABLE public.video_reactions ENABLE ROW LEVEL SECURITY;
+GRANT SELECT ON public.video_reactions TO authenticated;
 
 DROP POLICY IF EXISTS "Members read own video reactions or admin" ON public.video_reactions;
 CREATE POLICY "Members read own video reactions or admin"
@@ -46,6 +47,13 @@ VALUES (
   ARRAY['video/mp4', 'video/webm', 'video/quicktime']
 )
 ON CONFLICT (id) DO NOTHING;
+
+-- Keep the bucket private even if it was created during an earlier setup attempt.
+UPDATE storage.buckets
+SET public = false,
+    file_size_limit = 52428800,
+    allowed_mime_types = ARRAY['video/mp4', 'video/webm', 'video/quicktime']
+WHERE id = 'campaign-videos';
 
 CREATE OR REPLACE FUNCTION public.can_read_campaign_video(p_object_name text)
 RETURNS boolean
@@ -126,6 +134,14 @@ BEGIN
   IF v_user_id IS NULL THEN
     RAISE EXCEPTION 'Tsy maintsy miditra aloha.';
   END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM public.profiles p
+    WHERE p.id = v_user_id
+      AND p.role = 'advertiser'
+      AND p.account_status = 'active'
+  ) THEN
+    RAISE EXCEPTION 'Annonceur mavitrika ihany no afaka mampiditra vidéo.';
+  END IF;
   IF p_duration_seconds IS DISTINCT FROM 15 THEN
     RAISE EXCEPTION 'Tokony ho 15 segondra ny vidéo.';
   END IF;
@@ -170,6 +186,7 @@ CREATE INDEX IF NOT EXISTS video_watch_sessions_member_started_idx
   ON public.video_watch_sessions (member_id, started_at DESC);
 
 ALTER TABLE public.video_watch_sessions ENABLE ROW LEVEL SECURITY;
+GRANT SELECT ON public.video_watch_sessions TO authenticated;
 
 DROP POLICY IF EXISTS "Members read own video watch sessions or admin" ON public.video_watch_sessions;
 CREATE POLICY "Members read own video watch sessions or admin"
