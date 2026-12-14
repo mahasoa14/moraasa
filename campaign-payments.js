@@ -199,11 +199,16 @@
     const notes=window.prompt(tr().notes,row.admin_notes||"");
     if(notes===null)return;
     if(status==="confirmed"&&!window.confirm(tr().warning+"\n"+tr().approve+"?"))return;
-    const {error}=await client.from("campaign_payments").update({
+    const {data:updatedRows,error}=await client.from("campaign_payments").update({
       status,admin_notes:notes.trim()||null,reviewed_by:adminUserId,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()
-    }).eq("id",row.id).eq("status","pending");
-    if(error){const msg=document.querySelector("#campaignPaymentAdminMessage");msg.textContent=tr().err+error.message;msg.classList.add("error");return;}
-    const msg=document.querySelector("#campaignPaymentAdminMessage");msg.textContent=tr().saved;await loadAdminPayments();
+    }).eq("id",row.id).eq("status","pending").select("id");
+    const msg=document.querySelector("#campaignPaymentAdminMessage");
+    if(error){msg.textContent=tr().err+error.message;msg.classList.add("error");return;}
+    if(!updatedRows?.length){
+      msg.textContent="Efa nohavaozina na tsy miandry intsony ity fandoavana ity. Havaozy ny lisitra.";
+      msg.classList.add("error");await loadAdminPayments();return;
+    }
+    msg.textContent=tr().saved;await loadAdminPayments();
   }
 
   async function route(user) {
