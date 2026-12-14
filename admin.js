@@ -374,71 +374,6 @@
   const taskAdminBody=document.querySelector("#adminTaskTableBody");
   const taskAdminMessage=document.querySelector("#adminTaskMessage");
   const taskAdminForm=document.querySelector("#adminTaskForm");
-  const taskCampaignSelect=document.querySelector("#adminTaskCampaign");
-  const taskRewardInput=document.querySelector("#adminTaskReward");
-  let adminTaskRows=[];
-  function showAdminTaskMessage(message,isError=false){if(!taskAdminMessage)return;taskAdminMessage.textContent=message;taskAdminMessage.hidden=false;taskAdminMessage.classList.toggle("error",isError);}
-  function updateTaskCampaignOptions(){
-    if(!taskCampaignSelect)return;
-    const previous=taskCampaignSelect.value;
-    taskCampaignSelect.replaceChildren();
-    const activeCampaigns=campaignRows.filter(row=>row.status==="active");
-    const placeholder=document.createElement("option");
-    placeholder.value="";
-    placeholder.textContent=activeCampaigns.length?t().taskCampaign:t().taskNoActiveCampaigns;
-    placeholder.disabled=true;
-    placeholder.selected=true;
-    taskCampaignSelect.append(placeholder);
-    activeCampaigns.forEach(row=>{
-      const option=document.createElement("option");
-      option.value=row.id;
-      option.textContent=row.title+" — "+Number(row.reward_per_task).toLocaleString()+" Ar";
-      taskCampaignSelect.append(option);
-    });
-    if(activeCampaigns.some(row=>row.id===previous))taskCampaignSelect.value=previous;
-    else if(activeCampaigns.length)taskCampaignSelect.value=activeCampaigns[0].id;
-    if(taskRewardInput){
-      const selected=activeCampaigns.find(row=>row.id===taskCampaignSelect.value);
-      taskRewardInput.value=selected?String(selected.reward_per_task):"";
-    }
-    taskCampaignSelect.disabled=activeCampaigns.length===0;
-    const submit=document.querySelector("#adminTaskSubmit");
-    if(submit)submit.disabled=activeCampaigns.length===0;
-  }
-  taskCampaignSelect?.addEventListener("change",()=>{
-    const selected=campaignRows.find(row=>row.id===taskCampaignSelect.value&&row.status==="active");
-    if(taskRewardInput)taskRewardInput.value=selected?String(selected.reward_per_task):"";
-  });
-  function renderAdminTasks(){
-    if(!taskAdminBody)return;taskAdminBody.replaceChildren();
-    adminTaskRows.forEach(row=>{const tr=document.createElement("tr");
-      [row.title,row.member_id?(row.member_name||String(row.member_id).slice(0,8)+"…"):t().taskEveryone,Number(row.reward_amount||0).toLocaleString()+" Ar",row.status].forEach(value=>{const td=document.createElement("td");td.textContent=value||"—";tr.append(td);});
-      const date=document.createElement("td");date.textContent=row.assigned_at?new Date(row.assigned_at).toLocaleString():"—";tr.append(date);taskAdminBody.append(tr);
-    });
-    if(!adminTaskRows.length)showAdminTaskMessage(t().taskNone);else taskAdminMessage.hidden=true;
-  }
-  async function loadAdminTasks(){
-    if(!client||!taskAdminBody)return;const button=document.querySelector("#refreshAdminTasks");if(button)button.disabled=true;showAdminTaskMessage(t().taskLoading);
-    const {data,error}=await client.from("tasks").select("id,title,instructions,reward_amount,status,member_id,assigned_at").order("assigned_at",{ascending:false}).limit(100);
-    if(button)button.disabled=false;
-    if(error){adminTaskRows=[];renderAdminTasks();showAdminTaskMessage(t().taskError+error.message,true);return;}
-    const ids=[...new Set((data||[]).map(row=>row.member_id).filter(Boolean))];let names={};
-    if(ids.length){const result=await client.from("profiles").select("id,full_name").in("id",ids);if(!result.error)(result.data||[]).forEach(p=>names[p.id]=p.full_name||"");}
-    adminTaskRows=(data||[]).map(row=>({...row,member_name:names[row.member_id]||""}));setAdminStat("adminStatTasks",adminTaskRows.length===100?"100+":adminTaskRows.length);renderAdminTasks();
-  }
-  taskAdminForm?.addEventListener("submit",async event=>{
-    event.preventDefault();if(!client||!activeAdminId)return;
-    const title=document.querySelector("#adminTaskTitle").value.trim();
-    const instructions=document.querySelector("#adminTaskInstructions").value.trim();
-    const campaign=campaignRows.find(row=>row.id===taskCampaignSelect?.value&&row.status==="active");
-    const reward=Number(campaign?.reward_per_task);
-    if(!campaign){showAdminTaskMessage(t().taskError+t().taskNoActiveCampaigns,true);return;}
-    if(!title||!instructions||!Number.isSafeInteger(reward)||reward<=0){showAdminTaskMessage(t().taskError+"Hamarino ny saha rehetra sy ny valisoa.",true);return;}
-    const button=document.querySelector("#adminTaskSubmit");button.disabled=true;
-    const {error}=await client.from("tasks").insert({campaign_id:campaign.id,title,instructions,member_id:null,reward_amount:reward,status:"available",assigned_at:new Date().toISOString()});
-    button.disabled=false;if(error){showAdminTaskMessage(t().taskError+error.message,true);return;}
-    taskAdminForm.reset();showAdminTaskMessage(t().taskSaved);await loadAdminTasks();
-  });
   const campaignForm=document.querySelector("#campaignForm");
   const campaignMessage=document.querySelector("#campaignMessage");
   const campaignBody=document.querySelector("#campaignTableBody");
@@ -510,7 +445,7 @@
     const {data,error}=await client.from("campaigns").select("id,title,budget_total,budget_remaining,reward_per_task,status,created_at,video_path,video_duration_seconds").order("created_at",{ascending:false}).limit(100);
     if(button)button.disabled=false;
     if(error){campaignRows=[];renderCampaigns();showCampaignMessage(t().campaignError+error.message,true);return;}
-    campaignRows=data||[];renderCampaigns();updateTaskCampaignOptions();
+    campaignRows=data||[];renderCampaigns();
   }
   campaignForm?.addEventListener("submit",async event=>{
     event.preventDefault();if(!client||!activeAdminId)return;
