@@ -215,6 +215,10 @@
   }
   client.auth.onAuthStateChange((_event,session)=>{const user=session?.user||null;setTimeout(()=>route(user),0)});
   client.auth.getSession().then(({data})=>route(data?.session?.user||null));
+  window.addEventListener("moraasa:campaign-updated",async()=>{
+    const {data:{user}}=await client.auth.getUser();
+    if(user){ensureAdvertiserUI(user);await loadAdvertiser(user);}
+  });
   document.querySelector("#language")?.addEventListener("change",()=>{
     if(advertiserUserId)loadAdvertiser({id:advertiserUserId});
     if(adminUserId)loadAdminPayments();
