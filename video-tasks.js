@@ -240,6 +240,7 @@
           try {
             await uploadCampaignVideo(row.id, currentFile, user, msg, retry);
             await loadAdvertiserCampaigns(user);
+            window.dispatchEvent(new Event("moraasa:campaign-updated"));
             message(msg, t().videoReady);
           } catch (err) {
             message(msg, t().uploadFailed + (err?.message || String(err)), true);
@@ -307,6 +308,7 @@
       message(msg, t().error + (error?.message || "Tsy voatahiry ny campagne."), true);
       return;
     }
+    window.dispatchEvent(new Event("moraasa:campaign-updated"));
     try {
       await uploadCampaignVideo(campaign.id, file, user, msg, button);
       advertiserForm.reset();
