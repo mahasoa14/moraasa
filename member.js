@@ -63,7 +63,6 @@
   });
  }
 
- async function loadRewards(user){
   window.moraasaRefreshRewardTotal=async function(memberId){
    if(!client||!memberId)throw new Error("Kaonty tsy fantatra.");
    let total=0,offset=0;
@@ -81,7 +80,8 @@
    if(rewardTotal)rewardTotal.textContent=total.toLocaleString()+" Ar";
    return total;
   };
-   if(!rewardsList||!client)return;
+    async function loadRewards(user){
+if(!rewardsList||!client)return;
    rewardsList.replaceChildren();rewardsMessage.textContent=words().rewardsLoading;
    const {data,error}=await client.from("rewards").select("id,task_id,amount,status,created_at")
      .eq("member_id",user.id).eq("status","credited")
