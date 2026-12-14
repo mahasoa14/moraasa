@@ -462,11 +462,13 @@
         const preview=document.createElement("button");preview.type="button";preview.className="secondary-button";
         preview.textContent="Jereo";
         preview.addEventListener("click",async()=>{
+          const popup=window.open("about:blank","_blank");
+          if(!popup){showCampaignMessage("Avelao ny navigateur hanokatra onglet vaovao hijerena vidéo.",true);return;}
           preview.disabled=true;
           const {data,error}=await client.storage.from("campaign-videos").createSignedUrl(row.video_path,600);
           preview.disabled=false;
-          if(error||!data?.signedUrl){showCampaignMessage("Tsy afaka nanokatra ny vidéo: "+(error?.message||"URL tsy azo."),true);return;}
-          window.open(data.signedUrl,"_blank","noopener");
+          if(error||!data?.signedUrl){popup.close();showCampaignMessage("Tsy afaka nanokatra ny vidéo: "+(error?.message||"URL tsy azo."),true);return;}
+          popup.location.href=data.signedUrl;
         });
         videoCell.append(preview);
       }else videoCell.textContent="Tsy misy";
