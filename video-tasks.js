@@ -17,6 +17,11 @@
       uploading: "Ampidirina ny vidéo...",
       campaignSaved: "Voatahiry ny campagne sy ny vidéo. Miandry ny fandoavana sy ny fanamarinana ataon’ny Super Admin.",
       campaignNone: "Mbola tsy manana campagne ianao.",
+      statusPending: "Miandry fandoavana sy fanamarinana",
+      statusActive: "Mavitrika",
+      statusPaused: "Niato",
+      statusCompleted: "Vita",
+      statusRejected: "Nolavina",
       uploadFailed: "Voatahiry ny campagne fa tsy tafiditra ny vidéo: ",
       uploadRetry: "Ampidiro eto ny vidéo 15 segondra",
       retry: "Ampidiro / avereno",
@@ -45,6 +50,11 @@
       uploading: "Téléversement de la vidéo...",
       campaignSaved: "Campagne et vidéo enregistrées. En attente du paiement et de la validation du Super Admin.",
       campaignNone: "Vous n’avez pas encore de campagne.",
+      statusPending: "En attente du paiement et de la validation",
+      statusActive: "Active",
+      statusPaused: "En pause",
+      statusCompleted: "Terminée",
+      statusRejected: "Refusée",
       uploadFailed: "Campagne enregistrée, mais échec du téléversement : ",
       uploadRetry: "Ajouter la vidéo de 15 secondes",
       retry: "Téléverser / réessayer",
@@ -73,6 +83,11 @@
       uploading: "Uploading video...",
       campaignSaved: "Campaign and video saved. Awaiting payment and Super Admin approval.",
       campaignNone: "You do not have any campaigns yet.",
+      statusPending: "Awaiting payment and approval",
+      statusActive: "Active",
+      statusPaused: "Paused",
+      statusCompleted: "Completed",
+      statusRejected: "Rejected",
       uploadFailed: "Campaign saved, but video upload failed: ",
       uploadRetry: "Add the 15-second video",
       retry: "Upload / retry",
@@ -201,7 +216,7 @@
       detail.textContent = Number(row.budget_total || 0).toLocaleString() + " Ar · " +
         Number(row.reward_per_task || 0).toLocaleString() + " Ar / vidéo";
       const status = document.createElement("strong");
-      status.textContent = ({pending:t().videoMissing,active:t().videoReady,paused:t().videoReady,completed:t().videoReady,rejected:t().videoMissing})[row.status] || row.status;
+      status.textContent = ({pending:t().statusPending,active:t().statusActive,paused:t().statusPaused,completed:t().statusCompleted,rejected:t().statusRejected})[row.status] || row.status;
       card.append(title, detail, status);
       if (row.video_path) {
         const ready = document.createElement("p");
@@ -224,8 +239,8 @@
           }
           try {
             await uploadCampaignVideo(row.id, currentFile, user, msg, retry);
-            message(msg, t().videoReady);
             await loadAdvertiserCampaigns(user);
+            message(msg, t().videoReady);
           } catch (err) {
             message(msg, t().uploadFailed + (err?.message || String(err)), true);
           }
@@ -295,8 +310,8 @@
     try {
       await uploadCampaignVideo(campaign.id, file, user, msg, button);
       advertiserForm.reset();
-      message(msg, t().campaignSaved);
       await loadAdvertiserCampaigns(user);
+      message(msg, t().campaignSaved);
     } catch (err) {
       message(msg, t().uploadFailed + (err?.message || String(err)), true);
       await loadAdvertiserCampaigns(user);
@@ -384,6 +399,8 @@
         const rewardTotalNode = document.querySelector("#memberRewardTotal");
         if (rewardTotalNode) rewardTotalNode.textContent = total.toLocaleString() + " Ar";
         await loadMemberVideos(user);
+        const panelMessage = document.querySelector("#videoTasksMessage");
+        message(panelMessage, t().success + Number(data?.reward_amount || 0).toLocaleString() + " Ar");
       });
       buttons.push(button);
       reactionWrap.append(button);
