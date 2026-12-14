@@ -159,10 +159,14 @@ async function loadAdvertiserCampaigns(user){
    if(status)status.textContent=data?.account_status==="active"?words().active:words().inactive;
    await loadApplication(user,data);
    if(renderVersion!==memberRenderVersion)return;
+   const isActiveMember=data?.role==="member"&&data?.account_status==="active";
+   ["#memberTasksSection","#memberRewardsSection","#memberWithdrawalSection"].forEach(selector=>{
+    const section=document.querySelector(selector);if(section)section.hidden=!isActiveMember;
+   });
    const advertiserSection=document.querySelector("#advertiserCampaignSection");
    if(advertiserSection)advertiserSection.hidden=!(data?.role==="advertiser"&&data?.account_status==="active");
    // Ny video-tasks.js no mitantana ny lisitry ny campagnes Annonceur, anisan'izany ny fampidirana vidéo.
-   if(data?.role==="member"&&data?.account_status==="active"){
+   if(isActiveMember){
     await loadTasks(user);
     if(renderVersion!==memberRenderVersion)return;
     await loadRewards(user);
