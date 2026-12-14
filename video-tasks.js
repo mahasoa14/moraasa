@@ -349,6 +349,8 @@
     video.src = signedUrl;
     let maxPlayed = 0;
     let unlocked = false;
+    let watchSessionId = null;
+    let startingWatch = false;
     const reactionWrap = document.createElement("div");
     reactionWrap.className = "video-reaction-wrap";
     const choose = document.createElement("p");
@@ -367,7 +369,8 @@
         message(choose, t().sending);
         const { data, error } = await client.rpc("submit_video_reaction", {
           p_campaign_id: campaign.id,
-          p_reaction: value
+          p_reaction: value,
+          p_watch_session_id: watchSessionId
         });
         if (error) {
           message(choose, t().error + error.message, true);
@@ -384,6 +387,27 @@
       });
       buttons.push(button);
       reactionWrap.append(button);
+    });
+    video.addEventListener("play", async () => {
+      if (watchSessionId) return;
+      if (startingWatch) {
+        video.pause();
+        return;
+      }
+      video.pause();
+      startingWatch = true;
+      const { data: sessionId, error } = await client.rpc("start_video_watch", {
+        p_campaign_id: campaign.id
+      });
+      startingWatch = false;
+      if (error || !sessionId) {
+        message(choose, t().error + (error?.message || "Tsy afaka nanomboka ny fijerena."), true);
+        return;
+      }
+      watchSessionId = sessionId;
+      try { await video.play(); } catch (playError) {
+        message(choose, t().error + (playError?.message || "Tsy afaka nandefa ny vidéo."), true);
+      }
     });
     video.addEventListener("timeupdate", () => {
       if (video.currentTime <= maxPlayed + 1.25) maxPlayed = Math.max(maxPlayed, video.currentTime);
