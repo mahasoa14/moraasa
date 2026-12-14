@@ -6,7 +6,9 @@ MoraAsa is a Malagasy-first online task platform (Malagasy, French, English).
 - Email sign-up, sign-in and password reset through Supabase Auth.
 - Member dashboard: assigned tasks, proof submission, verified reward history and withdrawal requests.
 - Withdrawal methods: MVola and Airtel Money; the member's preferred method and phone number are remembered locally on that device.
-- Advertiser application and advertiser campaign submission.
+- Advertiser application and advertiser campaign submission with private 15-second video uploads.
+- Member video tasks: watch a 15-second advertisement, choose one of four reactions, and receive one automatic reward per campaign video; maximum five completed videos per member per Madagascar calendar day.
+- Super Admin video preview, full-payment verification, and campaign activation checks.
 - Super Admin dashboard: member list, advertiser review, campaign review, task assignment, proof review, reward ledger and withdrawal review.
 - Responsive static frontend intended for Cloudflare Pages.
 
@@ -19,10 +21,12 @@ MoraAsa is a Malagasy-first online task platform (Malagasy, French, English).
 
 ## Supabase configuration
 The browser uses `supabase-config.js` with the public publishable key only. Never add a service-role key or other secret to frontend files.
-The frontend expects the existing Supabase schema, policies and RPCs. Do not change the database schema or RLS policies as part of routine frontend deployment.
+The frontend uses the existing Supabase schema plus the video-campaign migration in `supabase/video-campaigns.sql`. Apply that SQL once in the Supabase SQL Editor before using the video workflow. It adds a private Storage bucket, narrowly scoped Storage policies, video reaction/watch-session tables, and server-side RPCs. It does not modify `profiles`, the existing Super Admin account, or existing RLS policies.
 
 ## Important operational notes
 - A Super Admin must verify campaign funding outside the platform before activating a campaign.
 - A withdrawal must only be marked paid after the transfer is actually completed. Enter its payment reference when marking it paid.
 - No member should be asked to pay an upfront fee to access tasks.
+- The video-campaign workflow is not ready until `supabase/video-campaigns.sql` has been applied successfully and the Cloudflare Pages deployment has completed.
+- Video duration is checked in the browser before upload; the server also requires at least 15 seconds between starting a watch session and submitting a reaction. This cannot prove a person paid visual attention to every frame.
 - Before opening the platform publicly, complete an end-to-end test using test accounts and small controlled amounts. Confirm that Supabase permissions allow every intended action and that withdrawal balance checks are enforced by the existing server-side RPC.
