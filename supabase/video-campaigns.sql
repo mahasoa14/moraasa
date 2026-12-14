@@ -158,6 +158,98 @@ $$;
 REVOKE ALL ON FUNCTION public.attach_campaign_video(uuid, text, integer) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.attach_campaign_video(uuid, text, integer) TO authenticated;
 
+CREATE TABLE IF NOT EXISTS public.video_watch_sessions (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  campaign_id uuid NOT NULL REFERENCES public.campaigns(id) ON DELETE CASCADE,
+  member_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+  started_at timestamptz NOT NULL DEFAULT now(),
+  used_at timestamptz
+);
+
+CREATE INDEX IF NOT EXISTS video_watch_sessions_member_started_idx
+  ON public.video_watch_sessions (member_id, started_at DESC);
+
+ALTER TABLE public.video_watch_sessions ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Members read own video watch sessions or admin" ON public.video_watch_sessions;
+CREATE POLICY "Members read own video watch sessions or admin"
+  ON public.video_watch_sessions
+  FOR SELECT
+  TO authenticated
+  USING (
+    member_id = auth.uid()
+    OR EXISTS (
+      SELECT 1 FROM public.profiles p
+      WHERE p.id = auth.uid()
+        AND p.role = 'super_admin'
+        AND p.account_status = 'active'
+    )
+  );
+
+CREATE OR REPLACE FUNCTION public.start_video_watch(p_campaign_id uuid)
+RETURNS uuid
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $
+DECLARE
+  v_user_id uuid := auth.uid();
+  v_session_id uuid;
+  v_day_start timestamptz;
+  v_count integer;
+BEGIN
+  IF v_user_id IS NULL OR NOT EXISTS (
+    SELECT 1 FROM public.profiles p
+    WHERE p.id = v_user_id AND p.role = 'member' AND p.account_status = 'active'
+  ) THEN
+    RAISE EXCEPTION 'Kaonty mpikambana mavitrika ihany no afaka mijery vidéo.';
+  END IF;
+
+  PERFORM pg_advisory_xact_lock(hashtextextended(v_user_id::text, 0));
+
+  IF NOT EXISTS (
+    SELECT 1 FROM public.campaigns c
+    WHERE c.id = p_campaign_id
+      AND c.status = 'active'
+      AND c.video_path IS NOT NULL
+      AND c.video_duration_seconds = 15
+      AND c.budget_remaining >= c.reward_per_task
+  ) THEN
+    RAISE EXCEPTION 'Tsy misy na tsy mavitrika intsony ilay vidéo.';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM public.video_reactions vr
+    WHERE vr.campaign_id = p_campaign_id AND vr.member_id = v_user_id
+  ) THEN
+    RAISE EXCEPTION 'Efa nahazo valisoa tamin’ity vidéo ity ianao.';
+  END IF;
+
+  v_day_start := date_trunc('day', now() AT TIME ZONE 'Indian/Antananarivo')
+                 AT TIME ZONE 'Indian/Antananarivo';
+  SELECT count(*)::integer INTO v_count
+  FROM public.video_reactions vr
+  WHERE vr.member_id = v_user_id
+    AND vr.created_at >= v_day_start
+    AND vr.created_at < v_day_start + interval '1 day';
+  IF v_count >= 5 THEN
+    RAISE EXCEPTION 'Efa tratra ny fetra 5 vidéo isan’andro.';
+  END IF;
+
+  DELETE FROM public.video_watch_sessions
+  WHERE member_id = v_user_id AND started_at < now() - interval '2 days';
+
+  INSERT INTO public.video_watch_sessions (campaign_id, member_id)
+  VALUES (p_campaign_id, v_user_id)
+  RETURNING id INTO v_session_id;
+
+  RETURN v_session_id;
+END;
+$;
+
+REVOKE ALL ON FUNCTION public.start_video_watch(uuid) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.start_video_watch(uuid) TO authenticated;
+
 CREATE OR REPLACE FUNCTION public.get_member_video_campaigns()
 RETURNS TABLE (
   id uuid,
@@ -217,9 +309,12 @@ $$;
 REVOKE ALL ON FUNCTION public.get_member_video_campaigns() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.get_member_video_campaigns() TO authenticated;
 
+DROP FUNCTION IF EXISTS public.submit_video_reaction(uuid, text);
+
 CREATE OR REPLACE FUNCTION public.submit_video_reaction(
   p_campaign_id uuid,
-  p_reaction text
+  p_reaction text,
+  p_watch_session_id uuid
 )
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -233,6 +328,7 @@ DECLARE
   v_count integer;
   v_task_id uuid;
   v_remaining numeric;
+  v_watch public.video_watch_sessions%ROWTYPE;
 BEGIN
   IF v_user_id IS NULL THEN
     RAISE EXCEPTION 'Tsy maintsy miditra aloha.';
@@ -251,6 +347,17 @@ BEGIN
 
   -- Serialize submissions for this member so the five-per-day cap cannot be raced.
   PERFORM pg_advisory_xact_lock(hashtextextended(v_user_id::text, 0));
+
+  SELECT * INTO v_watch
+  FROM public.video_watch_sessions ws
+  WHERE ws.id = p_watch_session_id
+    AND ws.campaign_id = p_campaign_id
+    AND ws.member_id = v_user_id
+  FOR UPDATE;
+  IF NOT FOUND OR v_watch.used_at IS NOT NULL
+     OR v_watch.started_at > now() - interval '15 seconds' THEN
+    RAISE EXCEPTION 'Tsy maintsy jerena mandritra ny 15 segondra aloha ilay vidéo.';
+  END IF;
 
   SELECT * INTO v_campaign
   FROM public.campaigns c
@@ -302,6 +409,8 @@ BEGIN
   INSERT INTO public.rewards (task_id, member_id, amount, status, created_at)
   VALUES (v_task_id, v_user_id, v_campaign.reward_per_task, 'credited', now());
 
+  UPDATE public.video_watch_sessions SET used_at = now() WHERE id = v_watch.id;
+
   v_remaining := v_campaign.budget_remaining - v_campaign.reward_per_task;
   UPDATE public.campaigns
   SET budget_remaining = v_remaining,
@@ -320,8 +429,8 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.submit_video_reaction(uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.submit_video_reaction(uuid, text) TO authenticated;
+REVOKE ALL ON FUNCTION public.submit_video_reaction(uuid, text, uuid) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.submit_video_reaction(uuid, text, uuid) TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.enforce_campaign_activation_requirements()
 RETURNS trigger
