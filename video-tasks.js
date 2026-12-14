@@ -155,7 +155,8 @@
     if (button) button.disabled = true;
     message(statusNode, t().uploading);
     const ext = file.type === "video/webm" ? "webm" : file.type === "video/quicktime" ? "mov" : "mp4";
-    const path = user.id + "/" + campaignId + "/" + crypto.randomUUID() + "." + ext;
+    const fileToken = window.crypto?.randomUUID ? window.crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2));
+    const path = user.id + "/" + campaignId + "/" + fileToken + "." + ext;
     const { error: uploadError } = await client.storage.from(bucket).upload(path, file, {
       contentType: file.type,
       cacheControl: "3600",
