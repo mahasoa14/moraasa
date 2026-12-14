@@ -26,10 +26,17 @@
   if(!taskList||!client)return;
   taskList.replaceChildren();
   taskMessage.textContent=words().tasksLoading;
-  const {data,error}=await client.from("tasks")
+  let taskQuery=await client.from("tasks")
    .select("id,title,instructions,reward_amount,status,member_id,assigned_at,video_reactions(id)")
    .or(`and(member_id.eq.${user.id},status.eq.assigned),and(status.eq.available,member_id.is.null)`)
    .order("assigned_at",{ascending:false}).limit(50);
+  if(taskQuery.error && /relationship|video_reactions/i.test(taskQuery.error.message)){
+   taskQuery=await client.from("tasks")
+    .select("id,title,instructions,reward_amount,status,member_id,assigned_at")
+    .or(`and(member_id.eq.${user.id},status.eq.assigned),and(status.eq.available,member_id.is.null)`)
+    .order("assigned_at",{ascending:false}).limit(50);
+  }
+  const {data,error}=taskQuery;
   if(error){taskMessage.textContent=words().tasksError+" "+error.message;taskMessage.classList.add("error");return}
   taskMessage.classList.remove("error");
   const visibleTasks=(data||[]).filter(task=>!task.video_reactions?.length);
@@ -134,10 +141,7 @@
    if(renderVersion!==memberRenderVersion)return;
    const advertiserSection=document.querySelector("#advertiserCampaignSection");
    if(advertiserSection)advertiserSection.hidden=!(data?.role==="advertiser"&&data?.account_status==="active");
-   if(data?.role==="advertiser"&&data?.account_status==="active"){
-    await loadAdvertiserCampaigns(user);
-    if(renderVersion!==memberRenderVersion)return;
-   }
+   // Ny video-tasks.js no mitantana ny lisitry ny campagnes Annonceur, anisan'izany ny fampidirana vidéo.
    if(data?.role==="member"&&data?.account_status==="active"){
     await loadTasks(user);
     if(renderVersion!==memberRenderVersion)return;
