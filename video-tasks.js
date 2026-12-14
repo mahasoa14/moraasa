@@ -395,11 +395,13 @@
           return;
         }
         message(choose, t().success + Number(data?.reward_amount || 0).toLocaleString() + " Ar");
-        const { data: rewardRows } = await client.from("rewards")
-          .select("amount").eq("member_id", user.id).eq("status", "credited").limit(500);
-        const total = (rewardRows || []).reduce((sum, row) => sum + Number(row.amount || 0), 0);
-        const rewardTotalNode = document.querySelector("#memberRewardTotal");
-        if (rewardTotalNode) rewardTotalNode.textContent = total.toLocaleString() + " Ar";
+        try {
+          if (typeof window.moraasaRefreshRewardTotal === "function") {
+            await window.moraasaRefreshRewardTotal(user.id);
+          }
+        } catch (totalError) {
+          message(choose, "Voaray ny valisoa, saingy tsy afaka namelombelona ny totaly: " + totalError.message, true);
+        }
         await loadMemberVideos(user);
         const panelMessage = document.querySelector("#videoTasksMessage");
         message(panelMessage, t().success + Number(data?.reward_amount || 0).toLocaleString() + " Ar");
