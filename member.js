@@ -64,25 +64,45 @@
  }
 
  async function loadRewards(user){
-  if(!rewardsList||!client)return;
-  rewardsList.replaceChildren();rewardsMessage.textContent=words().rewardsLoading;
-  const {data,error}=await client.from("rewards").select("id,task_id,amount,status,created_at").eq("member_id",user.id).eq("status","credited").order("created_at",{ascending:false}).limit(100);
-  if(error){rewardsMessage.textContent=words().rewardsError+error.message;rewardsMessage.classList.add("error");return}
-  rewardsMessage.classList.remove("error");
-  const rows=data||[];const total=rows.reduce((sum,row)=>sum+Number(row.amount||0),0);
-  if(rewardTotal)rewardTotal.textContent=total.toLocaleString()+" Ar";
-  if(!rows.length){rewardsMessage.textContent=words().rewardsNone;return}
-  rewardsMessage.textContent="";
-  rows.forEach(row=>{
-   const item=document.createElement("article");item.className="member-task-card";
-   const amount=document.createElement("strong");amount.textContent=Number(row.amount||0).toLocaleString()+" Ar";
-   const detail=document.createElement("p");detail.textContent="ID asa: "+String(row.task_id||"").slice(0,8)+"…";
-   const date=document.createElement("small");date.textContent=row.created_at?new Date(row.created_at).toLocaleDateString():"";
-   item.append(amount,detail,date);rewardsList.append(item);
-  });
- }
- 
- async function loadAdvertiserCampaigns(user){
+  window.moraasaRefreshRewardTotal=async function(memberId){
+   if(!client||!memberId)throw new Error("Kaonty tsy fantatra.");
+   let total=0,offset=0;
+   const pageSize=500;
+   while(true){
+    const {data,error}=await client.from("rewards").select("amount")
+      .eq("member_id",memberId).eq("status","credited")
+      .order("created_at",{ascending:false}).range(offset,offset+pageSize-1);
+    if(error)throw error;
+    const rows=data||[];
+    total+=rows.reduce((sum,row)=>sum+Number(row.amount||0),0);
+    if(rows.length<pageSize)break;
+    offset+=pageSize;
+   }
+   if(rewardTotal)rewardTotal.textContent=total.toLocaleString()+" Ar";
+   return total;
+  };
+   if(!rewardsList||!client)return;
+   rewardsList.replaceChildren();rewardsMessage.textContent=words().rewardsLoading;
+   const {data,error}=await client.from("rewards").select("id,task_id,amount,status,created_at")
+     .eq("member_id",user.id).eq("status","credited")
+     .order("created_at",{ascending:false}).limit(100);
+   if(error){rewardsMessage.textContent=words().rewardsError+error.message;rewardsMessage.classList.add("error");return}
+   rewardsMessage.classList.remove("error");
+   try{await window.moraasaRefreshRewardTotal(user.id);}
+   catch(totalError){rewardsMessage.textContent=words().rewardsError+totalError.message;rewardsMessage.classList.add("error");return;}
+   const rows=data||[];
+   if(!rows.length){rewardsMessage.textContent=words().rewardsNone;return}
+   rewardsMessage.textContent="";
+   rows.forEach(row=>{
+    const item=document.createElement("article");item.className="member-task-card";
+    const amount=document.createElement("strong");amount.textContent=Number(row.amount||0).toLocaleString()+" Ar";
+    const detail=document.createElement("p");detail.textContent="ID asa: "+String(row.task_id||"").slice(0,8)+"…";
+    const date=document.createElement("small");date.textContent=row.created_at?new Date(row.created_at).toLocaleDateString():"";
+    item.append(amount,detail,date);rewardsList.append(item);
+   });
+  }
+  
+async function loadAdvertiserCampaigns(user){
   const list=document.querySelector("#advertiserCampaignList"),msg=document.querySelector("#advertiserCampaignMessage");if(!list||!client)return;
   list.replaceChildren();msg.textContent=words().campaignLoading;msg.classList.remove("error");
   const {data,error}=await client.from("campaigns").select("id,title,budget_total,reward_per_task,status,created_at").eq("advertiser_id",user.id).order("created_at",{ascending:false}).limit(50);
