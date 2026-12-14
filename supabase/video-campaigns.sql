@@ -126,7 +126,7 @@ BEGIN
   IF v_user_id IS NULL THEN
     RAISE EXCEPTION 'Tsy maintsy miditra aloha.';
   END IF;
-  IF p_duration_seconds <> 15 THEN
+  IF p_duration_seconds IS DISTINCT FROM 15 THEN
     RAISE EXCEPTION 'Tokony ho 15 segondra ny vidéo.';
   END IF;
   IF p_video_path IS NULL
@@ -333,7 +333,7 @@ DECLARE
   v_confirmed numeric;
 BEGIN
   IF NEW.status = 'active' AND OLD.status IS DISTINCT FROM 'active' THEN
-    IF NEW.video_path IS NULL OR NEW.video_duration_seconds <> 15 THEN
+    IF NEW.video_path IS NULL OR NEW.video_duration_seconds IS DISTINCT FROM 15 THEN
       RAISE EXCEPTION 'Tsy azo alefa: tsy mbola misy vidéo 15 segondra voatahiry.';
     END IF;
     SELECT COALESCE(sum(cp.amount), 0) INTO v_confirmed
