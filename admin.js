@@ -375,6 +375,34 @@
 
   const taskAdminBody=document.querySelector("#adminTaskTableBody");
   const taskAdminMessage=document.querySelector("#adminTaskMessage");
+  async function loadAdminTasks(){
+    if(!client||!taskAdminBody)return;
+    const button=document.querySelector("#refreshAdminTasks");
+    if(button)button.disabled=true;
+    taskAdminMessage.textContent="Ampidirina ny lisitry ny asa...";
+    taskAdminMessage.classList.remove("error");
+    const {data,error}=await client.from("tasks")
+      .select("id,title,member_id,reward_amount,status,assigned_at")
+      .order("assigned_at",{ascending:false}).limit(100);
+    if(button)button.disabled=false;
+    if(error){
+      taskAdminBody.replaceChildren();
+      taskAdminMessage.textContent="Tsy afaka naka ny asa: "+error.message;
+      taskAdminMessage.classList.add("error");
+      return;
+    }
+    taskAdminBody.replaceChildren();
+    (data||[]).forEach(row=>{
+      const tr=document.createElement("tr");
+      const title=document.createElement("td");title.textContent=row.title||"—";tr.append(title);
+      const member=document.createElement("td");member.textContent=String(row.member_id||"").slice(0,8)+"…";member.title=row.member_id||"";tr.append(member);
+      const reward=document.createElement("td");reward.textContent=Number(row.reward_amount||0).toLocaleString()+" Ar";tr.append(reward);
+      const status=document.createElement("td");status.textContent=row.status||"—";tr.append(status);
+      const date=document.createElement("td");date.textContent=row.assigned_at?new Date(row.assigned_at).toLocaleString():"—";tr.append(date);
+      taskAdminBody.append(tr);
+    });
+    taskAdminMessage.textContent=(data||[]).length?"":"Mbola tsy misy asa voarakitra.";
+  }
   const taskAdminForm=document.querySelector("#adminTaskForm");
   const campaignForm=document.querySelector("#campaignForm");
   const campaignMessage=document.querySelector("#campaignMessage");
