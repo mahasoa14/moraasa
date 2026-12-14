@@ -457,6 +457,20 @@
       const status=document.createElement("td");
       const labels={pending:w.campaignPending,active:w.campaignActive,paused:w.campaignPaused,completed:w.campaignCompleted,rejected:w.campaignRejected};
       status.textContent=labels[row.status]||row.status;tr.append(status);
+      const videoCell=document.createElement("td");
+      if(row.video_path){
+        const preview=document.createElement("button");preview.type="button";preview.className="secondary-button";
+        preview.textContent="Jereo";
+        preview.addEventListener("click",async()=>{
+          preview.disabled=true;
+          const {data,error}=await client.storage.from("campaign-videos").createSignedUrl(row.video_path,600);
+          preview.disabled=false;
+          if(error||!data?.signedUrl){showCampaignMessage("Tsy afaka nanokatra ny vidéo: "+(error?.message||"URL tsy azo."),true);return;}
+          window.open(data.signedUrl,"_blank","noopener");
+        });
+        videoCell.append(preview);
+      }else videoCell.textContent="Tsy misy";
+      tr.append(videoCell);
       const actions=document.createElement("td");
       if(row.status==="pending"||row.status==="paused"||row.status==="active"){
         const action=document.createElement("button");action.type="button";action.className="secondary-button";
@@ -472,6 +486,9 @@
   async function changeCampaignStatus(row){
     let nextStatus=row.status==="pending"?"active":row.status==="active"?"paused":"active";
     if(nextStatus==="active"){
+      if(!row.video_path||Number(row.video_duration_seconds)!==15){
+        showCampaignMessage("Tsy azo alefa: tsy mbola misy vidéo 15 segondra voatahiry.",true);return;
+      }
       const {data:payments,error:paymentError}=await client.from("campaign_payments").select("amount").eq("campaign_id",row.id).eq("status","confirmed");
       if(paymentError){showCampaignMessage(t().campaignUpdateError+paymentError.message,true);return;}
       const confirmed=(payments||[]).reduce((sum,p)=>sum+Number(p.amount||0),0);
@@ -488,7 +505,7 @@
     if(!client)return;
     const button=document.querySelector("#refreshCampaigns");if(button)button.disabled=true;
     showCampaignMessage(t().campaignLoading);
-    const {data,error}=await client.from("campaigns").select("id,title,budget_total,budget_remaining,reward_per_task,status,created_at").order("created_at",{ascending:false}).limit(100);
+    const {data,error}=await client.from("campaigns").select("id,title,budget_total,budget_remaining,reward_per_task,status,created_at,video_path,video_duration_seconds").order("created_at",{ascending:false}).limit(100);
     if(button)button.disabled=false;
     if(error){campaignRows=[];renderCampaigns();showCampaignMessage(t().campaignError+error.message,true);return;}
     campaignRows=data||[];renderCampaigns();updateTaskCampaignOptions();
