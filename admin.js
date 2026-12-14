@@ -241,20 +241,17 @@
   }
   async function ensureProofReward(row,button){
     if(button)button.disabled=true;
-    const {data:existing,error:checkError}=await client.from("rewards").select("id")
+    const {data:existing,error}=await client.from("rewards").select("id,status,amount")
       .eq("task_id",row.task_id).eq("member_id",row.member_id).limit(1);
-    if(checkError){if(button)button.disabled=false;showProofMessage(t().proofUpdateError+checkError.message,true);return;}
-    if(existing?.length){if(button)button.disabled=false;showProofMessage(t().proofUpdated);await loadRewards();await loadProofs();return;}
-    const {data:task,error:taskError}=await client.from("tasks").select("reward_amount").eq("id",row.task_id).maybeSingle();
-    if(taskError||!task||!Number.isSafeInteger(Number(task.reward_amount))||Number(task.reward_amount)<=0){
-      if(button)button.disabled=false;showProofMessage(t().proofUpdateError+"Tsy afaka naka ny sandan'ny valisoa amin'ilay asa.",true);return;
-    }
-    const {error:rewardError}=await client.from("rewards").insert({
-      task_id:row.task_id,member_id:row.member_id,amount:Number(task.reward_amount),status:"credited"
-    });
     if(button)button.disabled=false;
-    if(rewardError){showProofMessage(t().proofUpdateError+rewardError.message,true);await loadProofs();return;}
-    showProofMessage(t().proofUpdated);await loadRewards();await loadProofs();
+    if(error){showProofMessage(t().proofUpdateError+error.message,true);return;}
+    if(existing?.some(item=>item.status==="credited")){
+      showProofMessage(t().proofUpdated);await loadRewards();await loadProofs();return;
+    }
+    // Tsy mamorona valisoa mivantana eto intsony: ny valisoa dia tsy maintsy
+    // avoakan'ny RPC mifandray amin'ny budget an'ny campagne ao anaty transaction.
+    showProofMessage("Tsy namorona valisoa: tsy hita ny valisoa efa voarakitra. Ny valisoa vaovao dia tsy maintsy avy amin'ny campagne vidéo voafatsy.",true);
+    await loadRewards();await loadProofs();
   }
   async function reviewProof(row,status){
     if(!window.confirm(t().proofConfirm))return;
@@ -366,8 +363,13 @@
       updates.paid_at=new Date().toISOString();
     }
     if(!window.confirm(t().withdrawAdminUpdated+" ?"))return;
-    const {error}=await client.from("withdrawal_requests").update(updates).eq("id",row.id).eq("status",row.status);
+    const {data:updatedRows,error}=await client.from("withdrawal_requests").update(updates)
+      .eq("id",row.id).eq("status",row.status).select("id");
     if(error){showWithdrawalAdminMessage(t().withdrawAdminUpdateError+error.message,true);return;}
+    if(!updatedRows?.length){
+      showWithdrawalAdminMessage("Tsy niova ny fangatahana: mety efa nohavaozina na tsy miandry intsony.",true);
+      await loadWithdrawalRequests();return;
+    }
     showWithdrawalAdminMessage(t().withdrawAdminUpdated);await loadWithdrawalRequests();
   }
 
