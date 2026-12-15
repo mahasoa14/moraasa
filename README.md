@@ -30,3 +30,11 @@ The frontend uses the existing Supabase schema plus the video-campaign migration
 - The video-campaign workflow is not ready until `supabase/video-campaigns.sql` has been applied successfully and the Cloudflare Pages deployment has completed.
 - Video duration is checked in the browser before upload; the server also requires at least 15 seconds between starting a watch session and submitting a reaction. This cannot prove a person paid visual attention to every frame.
 - Before opening the platform publicly, complete an end-to-end test using test accounts and small controlled amounts. Confirm that Supabase permissions allow every intended action and that withdrawal balance checks are enforced by the existing server-side RPC.
+
+
+## Optional VIP membership
+- VIP is an optional membership workflow and does not gate the existing free member tasks.
+- Apply `supabase/vip-membership.sql` once in the MoraAsa Supabase SQL Editor before enabling VIP payments. This is an additive migration; it creates separate VIP tables and a private proof bucket and does not change existing profiles, campaign payments, rewards, withdrawals, or Super Admin records.
+- The Super Admin configures each existing VIP offer and its known price in the VIP management section. All offers use the existing 90-day duration; no price is invented or preloaded.
+- Members submit the payment reference and proof. A VIP starts only after the Super Admin approves the pending payment. MVola and Airtel Money receiving details are displayed in the member form.
+- Test the upload, proof review, approval, renewal, expiry display, and RLS behavior with test accounts before public launch.
