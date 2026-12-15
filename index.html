@@ -85,8 +85,12 @@
             <label for="authEmail" data-i18n="phoneLoginLabel">Laharana finday</label>
             <input id="authEmail" type="tel" inputmode="tel" autocomplete="tel" placeholder="034 00 000 00">
           </div>
-          <label for="authPassword" data-i18n="passwordLabel">Tenimiafina (8 tarehintsoratra farafahakeliny)</label>
+          <label for="authPassword" data-i18n="passwordLabel">Kaody (8 tarehintsoratra farafahakeliny)</label>
           <input id="authPassword" type="password" autocomplete="new-password" minlength="8" required>
+          <div id="confirmCodeField">
+            <label for="authConfirmPassword" data-i18n="confirmCodeLabel">Hamarino ny kaody</label>
+            <input id="authConfirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
           <button class="primary-button auth-submit" id="authSubmit" type="submit" data-i18n="signupButton">Mamorona kaonty</button>
         </form>
         <button type="button" class="text-button" id="resetPassword" data-i18n="forgotPassword">Adino ny tenimiafina?</button>
