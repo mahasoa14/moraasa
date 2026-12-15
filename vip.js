@@ -5,9 +5,9 @@
   const makeUuid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==="x"?r:(r&3|8)).toString(16);});
   const lang = () => document.querySelector("#language")?.value || "mg";
   const words = {
-    mg: {title:"VIP MoraAsa",intro:"Safidio ny tolotra VIP 90 andro. Tsy mandeha raha tsy voamarina ny fandoavana.",active:"VIP mavitrika",none:"Tsy mbola manana VIP mavitrika ianao.",plans:"Tolotra VIP",method:"Fomba fandoavana",mvola:"MVola",airtel:"Airtel Money",sender:"Anaran’ny nandefa vola",phone:"Laharana nandefa vola",ref:"Référence de transaction",proof:"Porofo fandoavana (sary/PDF)",send:"Alefa hohamarinina",pending:"Miandry fanamarinana ny fangatahanao.",history:"Tantaran’ny fangatahana",adminTitle:"Fitantanana VIP",planName:"Anaran’ny tolotra",price:"Vidiny (Ar)",addPlan:"Ampidiro ny tolotra VIP",payments:"Fandoavana VIP miandry",approve:"Ankatoavy",reject:"Lavina",noPlans:"Mbola tsy nametraka vidin’ny VIP ny Super Admin.",noPayments:"Tsy misy fangatahana miandry.",days:"90 andro",number:"Laharana handefasana vola",owner:"Tompony",required:"Fenoy daholo ny saha ary ampidiro ny porofo.",saved:"Voaray ny fangatahana. Miandry fanamarinana.",error:"Nisy olana: ",disabled:"Atsahatra",enable:"Alefa",expiry:"Mifarana",status:"Sata"},
-    fr: {title:"VIP MoraAsa",intro:"Choisissez une offre VIP de 90 jours. L’activation attend la vérification du paiement.",active:"VIP actif",none:"Vous n’avez pas encore de VIP actif.",plans:"Offres VIP",method:"Moyen de paiement",mvola:"MVola",airtel:"Airtel Money",sender:"Nom de l’expéditeur",phone:"Téléphone de l’expéditeur",ref:"Référence de transaction",proof:"Preuve de paiement (image/PDF)",send:"Envoyer pour vérification",pending:"Votre demande attend la vérification.",history:"Historique des demandes",adminTitle:"Gestion VIP",planName:"Nom de l’offre",price:"Prix (Ar)",addPlan:"Ajouter l’offre VIP",payments:"Paiements VIP en attente",approve:"Approuver",reject:"Refuser",noPlans:"Le Super Admin n’a pas encore configuré les prix VIP.",noPayments:"Aucune demande en attente.",days:"90 jours",number:"Numéro de paiement",owner:"Titulaire",required:"Remplissez tous les champs et joignez la preuve.",saved:"Demande reçue. En attente de vérification.",error:"Erreur : ",disabled:"Désactiver",enable:"Activer",expiry:"Expire",status:"Statut"},
-    en: {title:"MoraAsa VIP",intro:"Choose a 90-day VIP offer. Activation only follows payment verification.",active:"Active VIP",none:"You do not have an active VIP yet.",plans:"VIP offers",method:"Payment method",mvola:"MVola",airtel:"Airtel Money",sender:"Sender name",phone:"Sender phone",ref:"Transaction reference",proof:"Payment proof (image/PDF)",send:"Submit for review",pending:"Your request is awaiting verification.",history:"Request history",adminTitle:"VIP management",planName:"Offer name",price:"Price (Ar)",addPlan:"Add VIP offer",payments:"Pending VIP payments",approve:"Approve",reject:"Reject",noPlans:"The Super Admin has not configured VIP prices yet.",noPayments:"No pending requests.",days:"90 days",number:"Payment number",owner:"Account holder",required:"Complete every field and attach proof.",saved:"Request received. Awaiting verification.",error:"Error: ",disabled:"Disable",enable:"Enable",expiry:"Expires",status:"Status"}
+    mg: {title:"VIP MoraAsa",intro:"Safidio ny tolotra VIP 90 andro. Tsy mandeha raha tsy voamarina ny fandoavana.",active:"VIP mavitrika",none:"Tsy mbola manana VIP mavitrika ianao.",plans:"Tolotra VIP",method:"Fomba fandoavana",mvola:"MVola",airtel:"Airtel Money",sender:"Anaran’ny nandefa vola",phone:"Laharana nandefa vola",ref:"Référence de transaction",proof:"Porofo fandoavana (sary/PDF)",send:"Alefa hohamarinina",pending:"Miandry fanamarinana ny fangatahanao.",history:"Tantaran’ny fangatahana",adminTitle:"Fitantanana VIP",planName:"Anaran’ny tolotra",price:"Vidiny (Ar)",addPlan:"Ampidiro ny tolotra VIP",payments:"Fandoavana VIP miandry",approve:"Ankatoavy",reject:"Lavina",noPlans:"Mbola tsy nametraka vidin’ny VIP ny Super Admin.",noPayments:"Tsy misy fangatahana miandry.",days:"90 andro",number:"Laharana handefasana vola",owner:"Tompony",required:"Fenoy daholo ny saha ary ampidiro ny porofo.",saved:"Voaray ny fangatahana. Miandry fanamarinana.",error:"Nisy olana: ",disabled:"Atsahatra",enable:"Alefa",expiry:"Mifarana",status:"Sata",dailyLimit:"Vidéo azo atao isan’andro"},
+    fr: {title:"VIP MoraAsa",intro:"Choisissez une offre VIP de 90 jours. L’activation attend la vérification du paiement.",active:"VIP actif",none:"Vous n’avez pas encore de VIP actif.",plans:"Offres VIP",method:"Moyen de paiement",mvola:"MVola",airtel:"Airtel Money",sender:"Nom de l’expéditeur",phone:"Téléphone de l’expéditeur",ref:"Référence de transaction",proof:"Preuve de paiement (image/PDF)",send:"Envoyer pour vérification",pending:"Votre demande attend la vérification.",history:"Historique des demandes",adminTitle:"Gestion VIP",planName:"Nom de l’offre",price:"Prix (Ar)",addPlan:"Ajouter l’offre VIP",payments:"Paiements VIP en attente",approve:"Approuver",reject:"Refuser",noPlans:"Le Super Admin n’a pas encore configuré les prix VIP.",noPayments:"Aucune demande en attente.",days:"90 jours",number:"Numéro de paiement",owner:"Titulaire",required:"Remplissez tous les champs et joignez la preuve.",saved:"Demande reçue. En attente de vérification.",error:"Erreur : ",disabled:"Désactiver",enable:"Activer",expiry:"Expire",status:"Statut",dailyLimit:"Vidéos autorisées par jour"},
+    en: {title:"MoraAsa VIP",intro:"Choose a 90-day VIP offer. Activation only follows payment verification.",active:"Active VIP",none:"You do not have an active VIP yet.",plans:"VIP offers",method:"Payment method",mvola:"MVola",airtel:"Airtel Money",sender:"Sender name",phone:"Sender phone",ref:"Transaction reference",proof:"Payment proof (image/PDF)",send:"Submit for review",pending:"Your request is awaiting verification.",history:"Request history",adminTitle:"VIP management",planName:"Offer name",price:"Price (Ar)",addPlan:"Add VIP offer",payments:"Pending VIP payments",approve:"Approve",reject:"Reject",noPlans:"The Super Admin has not configured VIP prices yet.",noPayments:"No pending requests.",days:"90 days",number:"Payment number",owner:"Account holder",required:"Complete every field and attach proof.",saved:"Request received. Awaiting verification.",error:"Error: ",disabled:"Disable",enable:"Enable",expiry:"Expires",status:"Status",dailyLimit:"Videos allowed per day"}
   };
   const t = () => words[lang()] || words.mg;
   const el = (tag, text, cls) => { const n=document.createElement(tag); if(text!==undefined)n.textContent=text; if(cls)n.className=cls; return n; };
@@ -67,7 +67,7 @@
     if(!currentUser||currentRole!=="member")return;
     const state=document.querySelector("#vipMemberState"), plansNode=document.querySelector("#vipPlans"), select=document.querySelector("#vipPlanSelect"), history=document.querySelector("#vipMemberHistory");
     const [plans,payments,subscription]=await Promise.all([
-      client.from("vip_plans").select("id,name,price_ariary,duration_days").eq("is_active",true).order("price_ariary"),
+      client.from("vip_plans").select("id,name,price_ariary,duration_days,daily_video_limit").eq("is_active",true).order("price_ariary"),
       client.from("vip_payments").select("id,amount,status,created_at,admin_notes").eq("member_id",currentUser.id).order("created_at",{ascending:false}).limit(10),
       client.from("member_vips").select("started_at,expires_at,status").eq("member_id",currentUser.id).maybeSingle()
     ]);
@@ -76,7 +76,7 @@
     if(!planCache.length){plansNode.append(el("p",t().noPlans));}
     planCache.forEach(p=>{
       const card=el("article",undefined,"vip-plan-card");
-      card.append(el("strong",p.name),el("p",Number(p.price_ariary).toLocaleString()+" Ar · "+t().days));
+      card.append(el("strong",p.name),el("p",Number(p.price_ariary).toLocaleString()+" Ar · "+t().days+" · "+Number(p.daily_video_limit||5)+" vidéo/andro"));
       plansNode.append(card);
       const option=el("option",p.name+" — "+Number(p.price_ariary).toLocaleString()+" Ar");option.value=p.id;select.append(option);
     });
@@ -95,9 +95,9 @@
     adminRoot.append(el("h3",t().adminTitle),el("p","Ny tolotra rehetra dia maharitra 90 andro. Ampidiro eto ny vidiny efa napetrakao taloha."));
     const planForm=el("form",undefined,"vip-admin-form");
     const name=el("input");name.required=true;name.maxLength=80;
-    const price=el("input");price.type="number";price.min="1";price.step="1";price.required=true;
+    const price=el("input");price.type="number";price.min="1";price.step="1";price.required=true;\n    const dailyLimit=el("input");dailyLimit.type="number";dailyLimit.min="1";dailyLimit.max="100";dailyLimit.step="1";dailyLimit.value="5";dailyLimit.required=true;
     const add=el("button",t().addPlan,"primary-button");add.type="submit";
-    planForm.append(field(t().planName,name),field(t().price,price),add);
+    planForm.append(field(t().planName,name),field(t().price,price),field(t().dailyLimit,dailyLimit),add);
     const planMessage=el("p");planMessage.id="vipAdminPlanMessage";planForm.append(planMessage);
     adminRoot.append(planForm);
     const planList=el("div");planList.id="vipAdminPlans";adminRoot.append(planList);
@@ -109,7 +109,7 @@
     dashboard.querySelector(".admin-panel")?.append(adminRoot);
     planForm.addEventListener("submit",async e=>{
       e.preventDefault();add.disabled=true;
-      const {error}=await client.from("vip_plans").insert({name:name.value.trim(),price_ariary:Number(price.value),duration_days:90,is_active:true});
+      const {error}=await client.from("vip_plans").insert({name:name.value.trim(),price_ariary:Number(price.value),duration_days:90,daily_video_limit:Number(dailyLimit.value),is_active:true});
       add.disabled=false;
       if(error){message(planMessage,t().error+error.message,true);return;}
       planForm.reset();message(planMessage,"Voatahiry ny tolotra VIP.");await loadAdmin();
@@ -120,13 +120,13 @@
     const plansNode=document.querySelector("#vipAdminPlans"),body=document.querySelector("#vipAdminPaymentRows"),payMessage=document.querySelector("#vipAdminPaymentMessage");
     if(!plansNode||!body)return;
     const [plans,payments]=await Promise.all([
-      client.from("vip_plans").select("id,name,price_ariary,is_active").order("created_at",{ascending:false}),
+      client.from("vip_plans").select("id,name,price_ariary,daily_video_limit,is_active").order("created_at",{ascending:false}),
       client.from("vip_payments").select("id,member_id,amount,payment_method,sender_name,sender_phone,transaction_reference,proof_path,status,created_at,vip_plans(name)").eq("status","pending").order("created_at")
     ]);
     plansNode.replaceChildren();
     (plans.data||[]).forEach(p=>{
       const line=el("div",undefined,"vip-admin-plan");
-      line.append(el("span",p.name+" — "+Number(p.price_ariary).toLocaleString()+" Ar / 90 andro"));
+      line.append(el("span",p.name+" — "+Number(p.price_ariary).toLocaleString()+" Ar / 90 andro · "+Number(p.daily_video_limit||5)+" vidéo/andro"));
       const toggle=el("button",p.is_active?t().disabled:t().enable,"secondary-button");toggle.type="button";
       toggle.addEventListener("click",async()=>{toggle.disabled=true;const {error}=await client.from("vip_plans").update({is_active:!p.is_active,updated_at:new Date().toISOString()}).eq("id",p.id);if(error)message(payMessage,t().error+error.message,true);await loadAdmin();});
       line.append(toggle);plansNode.append(line);
