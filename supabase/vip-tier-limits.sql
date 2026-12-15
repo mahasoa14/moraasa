@@ -341,3 +341,80 @@ CREATE TRIGGER withdrawal_requests_block_stagier
   EXECUTE FUNCTION public.block_stagier_withdrawal();
 
 REVOKE ALL ON FUNCTION public.block_stagier_withdrawal() FROM PUBLIC;
+
+-- Harden VIP proof submission: the private Storage object must really exist
+-- before a payment request can be created.
+CREATE OR REPLACE FUNCTION public.submit_vip_payment(
+  p_plan_id uuid,
+  p_payment_method text,
+  p_sender_name text,
+  p_sender_phone text,
+  p_transaction_reference text,
+  p_proof_path text
+) RETURNS uuid
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, auth, storage
+AS $$
+DECLARE
+  v_uid uuid := auth.uid();
+  v_plan public.vip_plans%rowtype;
+  v_payment_id uuid;
+BEGIN
+  IF v_uid IS NULL THEN
+    RAISE EXCEPTION 'Tsy maintsy miditra aloha.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM public.profiles
+    WHERE id = v_uid AND role = 'member' AND account_status = 'active'
+  ) THEN
+    RAISE EXCEPTION 'Kaonty mpikambana mavitrika ihany no afaka mangataka VIP.';
+  END IF;
+
+  IF p_payment_method NOT IN ('mvola','airtel_money') THEN
+    RAISE EXCEPTION 'Fomba fandoavana tsy ekena.';
+  END IF;
+
+  IF p_proof_path IS NULL
+     OR split_part(p_proof_path, '/', 1) <> v_uid::text
+     OR p_proof_path LIKE '%..%' THEN
+    RAISE EXCEPTION 'Tsy mety ny toerana misy ny porofo.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM storage.objects o
+    WHERE o.bucket_id = 'vip-payment-proofs'
+      AND o.name = p_proof_path
+  ) THEN
+    RAISE EXCEPTION 'Tsy hita ao amin’ny Storage ilay porofo fandoavana.';
+  END IF;
+
+  SELECT * INTO v_plan
+  FROM public.vip_plans
+  WHERE id = p_plan_id AND is_active = true;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Tsy hita na tsy mavitrika intsony ilay VIP.';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM public.vip_payments
+    WHERE member_id = v_uid AND status = 'pending'
+  ) THEN
+    RAISE EXCEPTION 'Efa misy fangatahana VIP miandry fanamarinana.';
+  END IF;
+
+  INSERT INTO public.vip_payments (
+    member_id, plan_id, payment_method, sender_name, sender_phone,
+    amount, transaction_reference, proof_path
+  ) VALUES (
+    v_uid, v_plan.id, p_payment_method, trim(p_sender_name), trim(p_sender_phone),
+    v_plan.price_ariary, trim(p_transaction_reference), p_proof_path
+  ) RETURNING id INTO v_payment_id;
+
+  RETURN v_payment_id;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.submit_vip_payment(uuid,text,text,text,text,text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.submit_vip_payment(uuid,text,text,text,text,text) TO authenticated;
