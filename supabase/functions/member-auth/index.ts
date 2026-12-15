@@ -13,15 +13,15 @@ function reply(status: number, body: Record<string, unknown>) {
 
 function normalizePhone(value: unknown): string {
   if (typeof value !== "string") return "";
-  let digits = value.trim().replace(/[\\s().-]/g, "").replace(/^\\+/, "");
+  let digits = value.trim().replace(/[\s().-]/g, "").replace(/^\+/, "");
   if (digits.startsWith("0")) digits = "261" + digits.slice(1);
-  if (!/^2613\\d{8}$/.test(digits)) return "";
+  if (!/^2613\d{8}$/.test(digits)) return "";
   return digits;
 }
 
 function normalizeLegacyName(value: unknown): string {
   if (typeof value !== "string") return "";
-  return value.normalize("NFKC").trim().replace(/\\s+/g, " ").toLocaleLowerCase("fr");
+  return value.normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase("fr");
 }
 
 Deno.serve(async (req: Request) => {
