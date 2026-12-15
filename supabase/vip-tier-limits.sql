@@ -297,3 +297,47 @@ $$;
 
 REVOKE ALL ON FUNCTION public.submit_video_reaction(uuid, text, uuid) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.submit_video_reaction(uuid, text, uuid) TO authenticated;
+
+-- STAGIER rule: the first five days after account creation are a free
+-- starter period and cannot withdraw. An approved, currently active VIP ends
+-- this restriction. This guard is additive and leaves the existing withdrawal
+-- RPC, balance checks, minimum amount, and admin review flow unchanged.
+CREATE OR REPLACE FUNCTION public.block_stagier_withdrawal()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, auth
+AS $$
+DECLARE
+  v_created_at timestamptz;
+  v_has_active_vip boolean := false;
+BEGIN
+  SELECT u.created_at INTO v_created_at
+  FROM auth.users u
+  WHERE u.id = NEW.member_id;
+
+  IF v_created_at IS NOT NULL AND v_created_at > now() - interval '5 days' THEN
+    SELECT EXISTS (
+      SELECT 1
+      FROM public.member_vips mv
+      WHERE mv.member_id = NEW.member_id
+        AND mv.status = 'active'
+        AND mv.expires_at > now()
+    ) INTO v_has_active_vip;
+
+    IF NOT v_has_active_vip THEN
+      RAISE EXCEPTION 'Mbola ao anatin’ny STAGIER 5 andro maimaim-poana ianao. Tsy azo atao ny misintona vola mandritra io fotoana io.';
+    END IF;
+  END IF;
+
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS withdrawal_requests_block_stagier ON public.withdrawal_requests;
+CREATE TRIGGER withdrawal_requests_block_stagier
+  BEFORE INSERT ON public.withdrawal_requests
+  FOR EACH ROW
+  EXECUTE FUNCTION public.block_stagier_withdrawal();
+
+REVOKE ALL ON FUNCTION public.block_stagier_withdrawal() FROM PUBLIC;
