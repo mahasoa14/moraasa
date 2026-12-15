@@ -34,3 +34,14 @@
 .video-reaction-wrap p{flex-basis:100%;margin:0;color:#526a62;font-size:13px}
 .video-reaction-button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:600px){.campaign-video-player{max-height:280px}.video-reaction-button{flex:1 1 calc(50% - 8px)}}
+
+/* VIP membership */
+.vip-field{display:grid;gap:6px;margin:10px 0;font-weight:600}
+.vip-field span{font-size:14px}
+.vip-field input,.vip-field select{width:100%;min-height:44px;padding:10px;border:1px solid #cbd8d2;border-radius:10px;font:inherit;background:#fff}
+.vip-receiver{padding:12px;border-radius:10px;background:#eef5f1;color:#173d2d;font-weight:700;overflow-wrap:anywhere}
+.vip-plan-card,.vip-admin-plan{padding:12px;margin:8px 0;border:1px solid #d9e5de;border-radius:12px;background:#fff}
+.vip-admin-plan{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vip-admin-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end;margin:14px 0}
+#vipMemberSection,#vipAdminSection{margin-top:20px}
+#vipMemberMessage,#vipAdminPlanMessage,#vipAdminPaymentMessage{margin:8px 0}
