@@ -98,6 +98,11 @@
       <div class="member-card">
         <div class="member-heading"><div><span class="eyebrow" data-member-i18n="memberLabel">Kaontin’ny mpikambana</span><h2 data-member-i18n="welcome">Tongasoa eto MoraAsa</h2><p id="memberEmail"></p></div><button type="button" id="signOutButton" class="secondary-button" data-member-i18n="signOut">Hivoaka</button></div>
         <div class="member-stats"><article><span data-member-i18n="accountStatus">Satan’ny kaonty</span><strong id="accountStatusValue">Mavitrika</strong></article><article><span data-member-i18n="taskStatus">Asa azo raisina</span><strong data-member-i18n="noTasks">Mbola tsy misy</strong></article><article><span data-member-i18n="rewardStatus">Valisoa voamarina</span><strong id="memberRewardTotal">0 Ar</strong></article></div>
+        <nav class="dashboard-nav" aria-label="Fizarana amin'ny kaonty">
+          <a href="#memberTasksSection">Asa sy vidéo</a>
+          <a href="#memberRewardsSection">Valisoa</a>
+          <a href="#memberWithdrawalSection">Retrait</a>
+        </nav>
         <section class="member-tasks" id="memberTasksSection" aria-labelledby="memberTasksTitle">
           <h3 id="memberTasksTitle" data-member-i18n="availableTasksTitle">Asa azonao raisina</h3>
           <p data-member-i18n="availableTasksIntro">Ireo asa natokana ho anao no hiseho eto.</p>
@@ -181,15 +186,16 @@
           <article><span data-admin-i18n="tasks">Asa</span><strong id="adminStatTasks">—</strong><small data-admin-i18n="statsLive">Isan'ny voarakitra</small></article>
           <article><span data-admin-i18n="proofs">Porofo miandry</span><strong id="adminStatProofs">—</strong><small data-admin-i18n="statsPending">Miandry fanamarinana</small></article>
         </div>
-        <h3 class="admin-modules-title" data-admin-i18n="modules">Sampana hotantanana</h3>
-        <div class="admin-modules">
-          <article><span>01</span><h3 data-admin-i18n="moduleMembers">Fitantanana mpikambana</h3></article>
-          <article><span>02</span><h3 data-admin-i18n="moduleAdvertisers">Fitantanana annonceurs</h3></article>
-          <article><span>03</span><h3 data-admin-i18n="moduleTasks">Famoronana sy fanaraha-maso asa</h3></article>
-          <article><span>04</span><h3 data-admin-i18n="moduleProofs">Fanamarinana porofo</h3></article>
-          <article><span>05</span><h3 data-admin-i18n="moduleRewards">Valisoa sy retrait</h3></article>
-        </div>
-        <section class="admin-members" aria-labelledby="memberManagementTitle">
+        <nav class="dashboard-nav admin-dashboard-nav" aria-label="Fizarana fitantanana">
+          <a href="#adminMembersSection">Mpikambana</a>
+          <a href="#campaignManagementSection">Campagnes</a>
+          <a href="#adminTaskSection">Asa sy vidéo</a>
+          <a href="#advertiserManagementSection">Annonceurs</a>
+          <a href="#proofManagementSection">Porofo</a>
+          <a href="#rewardManagementSection">Valisoa</a>
+          <a href="#withdrawAdminSection">Retrait</a>
+        </nav>
+        <section class="admin-members" id="adminMembersSection" aria-labelledby="memberManagementTitle">
           <div class="admin-members-heading">
             <div><h3 id="memberManagementTitle" data-admin-i18n="memberListTitle">Lisitry ny mpikambana</h3>
             <p data-admin-i18n="memberListIntro">Mpikambana voasoratra ao amin'ny MoraAsa.</p></div>
@@ -214,34 +220,34 @@
         </section>
 
 
-        <section class="admin-members" aria-labelledby="campaignManagementTitle">
+        <section class="admin-members" id="campaignManagementSection" aria-labelledby="campaignManagementTitle">
           <div class="admin-members-heading"><div><h3 id="campaignManagementTitle" data-admin-i18n="campaignReviewTitle">Fanamarinana fampielezan-kevitra</h3><p data-admin-i18n="campaignReviewIntro">Jereo ny vidéo sy ny fandoavana. Ny Super Admin no mankasitraka alohan’ny hampandehanana ny campagne.</p></div><button type="button" id="refreshCampaigns" class="secondary-button" data-admin-i18n="refresh">Havaozy</button></div>
           <p class="admin-list-footnote">Ny orinasa Annonceur no mamorona sy mampiditra vidéo. Ny Super Admin kosa manamarina ny fandoavana sy mankasitraka ny campagne alohan’ny hampandehanana azy.</p>
           <p id="campaignMessage" class="admin-list-message" role="status" aria-live="polite"></p>
           <div class="admin-member-table-wrap"><table class="admin-member-table"><thead><tr><th data-admin-i18n="campaignName">Campagne</th><th data-admin-i18n="campaignBudget">Tetibola</th><th data-admin-i18n="campaignReward">Valisoa</th><th data-admin-i18n="campaignStatus">Sata</th><th data-admin-i18n="campaignVideo">Vidéo</th><th data-admin-i18n="campaignAction">Hetsika</th></tr></thead><tbody id="campaignTableBody"></tbody></table></div>
         </section>
-        <section class="admin-members" aria-labelledby="adminTaskManagementTitle">
+        <section class="admin-members" id="adminTaskSection" aria-labelledby="adminTaskManagementTitle">
           <div class="admin-members-heading"><div><h3 id="adminTaskManagementTitle">Fanaraha-maso asa sy vidéo</h3><p>Ny asa dia foronin’ny rafitra rehefa mamita vidéo sy mandefa réaction ny mpikambana.</p></div><button type="button" id="refreshAdminTasks" class="secondary-button" data-admin-i18n="refresh">Havaozy</button></div>
 
           <p id="adminTaskMessage" class="admin-list-message" role="status" aria-live="polite"></p>
           <div class="admin-member-table-wrap"><table class="admin-member-table"><thead><tr><th data-admin-i18n="taskTitle">Asa</th><th data-admin-i18n="taskMember">Mpikambana</th><th data-admin-i18n="taskReward">Valisoa</th><th data-admin-i18n="campaignStatus">Sata</th><th data-admin-i18n="proofDate">Daty</th></tr></thead><tbody id="adminTaskTableBody"></tbody></table></div>
         </section>
-        <section class="admin-members" aria-labelledby="advertiserManagementTitle">
+        <section class="admin-members" id="advertiserManagementSection" aria-labelledby="advertiserManagementTitle">
           <div class="admin-members-heading"><div><h3 id="advertiserManagementTitle" data-admin-i18n="advertiserListTitle">Fangatahana ho Annonceur</h3><p data-admin-i18n="advertiserListIntro">Jereo sy diniho ny fangatahana nalefan'ny mpikambana.</p></div><button type="button" id="refreshAdvertisers" class="secondary-button" data-admin-i18n="refresh">Havaozy</button></div>
           <p id="advertiserListMessage" class="admin-list-message" role="status" aria-live="polite"></p>
           <div class="admin-member-table-wrap"><table class="admin-member-table"><thead><tr><th data-admin-i18n="business">Orinasa / activité</th><th data-admin-i18n="owner">Tompon'andraikitra</th><th data-admin-i18n="phone">Finday</th><th data-admin-i18n="appStatus">Sata</th><th>—</th></tr></thead><tbody id="advertiserTableBody"></tbody></table></div>
         </section>
-        <section class="admin-members" aria-labelledby="proofManagementTitle">
+        <section class="admin-members" id="proofManagementSection" aria-labelledby="proofManagementTitle">
           <div class="admin-members-heading"><div><h3 id="proofManagementTitle" data-admin-i18n="proofReviewTitle">Fanamarinana porofo</h3><p data-admin-i18n="proofReviewIntro">Jereo ny porofo nalefan'ny mpikambana ary ankatoavy na lavina.</p></div><button type="button" id="refreshProofs" class="secondary-button" data-admin-i18n="refresh">Havaozy</button></div>
           <p id="proofListMessage" class="admin-list-message" role="status" aria-live="polite"></p>
           <div class="admin-member-table-wrap"><table class="admin-member-table"><thead><tr><th data-admin-i18n="proofTask">ID asa</th><th data-admin-i18n="proofMember">ID mpikambana</th><th data-admin-i18n="proofContent">Porofo</th><th data-admin-i18n="proofDate">Daty</th><th data-admin-i18n="proofStatus">Sata</th><th data-admin-i18n="campaignAction">Hetsika</th></tr></thead><tbody id="proofTableBody"></tbody></table></div>
         </section>
-        <section class="admin-members" aria-labelledby="rewardManagementTitle">
+        <section class="admin-members" id="rewardManagementSection" aria-labelledby="rewardManagementTitle">
           <div class="admin-members-heading"><div><h3 id="rewardManagementTitle" data-admin-i18n="rewardTitle">Fitantanana valisoa</h3><p data-admin-i18n="rewardIntro">Jereo ny valisoa voarakitra ao amin'ny kaontin'ny mpikambana.</p></div><button type="button" id="refreshRewards" class="secondary-button" data-admin-i18n="refresh">Havaozy</button></div>
           <p id="rewardListMessage" class="admin-list-message" role="status" aria-live="polite"></p>
           <div class="admin-member-table-wrap"><table class="admin-member-table"><thead><tr><th data-admin-i18n="proofMember">ID mpikambana</th><th data-admin-i18n="proofTask">ID asa</th><th data-admin-i18n="rewardAmount">Vola (Ar)</th><th data-admin-i18n="proofStatus">Sata</th><th data-admin-i18n="proofDate">Daty</th></tr></thead><tbody id="rewardTableBody"></tbody></table></div>
         </section>
-        <section class="admin-members" aria-labelledby="withdrawAdminTitle">
+        <section class="admin-members" id="withdrawAdminSection" aria-labelledby="withdrawAdminTitle">
           <div class="admin-members-heading"><div><h3 id="withdrawAdminTitle" data-admin-i18n="withdrawAdminTitle">Fangatahana retrait</h3><p data-admin-i18n="withdrawAdminIntro">Diniho ny fangatahana ary raketo ny fandoavana rehefa vita.</p></div><button type="button" id="refreshWithdrawals" class="secondary-button" data-admin-i18n="refresh">Havaozy</button></div>
           <p id="withdrawAdminMessage" class="admin-list-message" role="status" aria-live="polite"></p>
           <div class="admin-member-table-wrap"><table class="admin-member-table"><thead><tr><th data-admin-i18n="proofMember">ID mpikambana</th><th>Fomba / Finday</th><th data-admin-i18n="rewardAmount">Vola (Ar)</th><th data-admin-i18n="withdrawAdminStatus">Sata</th><th data-admin-i18n="proofDate">Daty</th><th data-admin-i18n="campaignAction">Hetsika</th></tr></thead><tbody id="withdrawAdminBody"></tbody></table></div>
