@@ -2,6 +2,7 @@
   "use strict";
   const client = window.moraasaSupabase;
   if (!client) return;
+  const makeUuid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==="x"?r:(r&3|8)).toString(16);});
   const lang = () => document.querySelector("#language")?.value || "mg";
   const words = {
     mg: {title:"VIP MoraAsa",intro:"Safidio ny tolotra VIP 90 andro. Tsy mandeha raha tsy voamarina ny fandoavana.",active:"VIP mavitrika",none:"Tsy mbola manana VIP mavitrika ianao.",plans:"Tolotra VIP",method:"Fomba fandoavana",mvola:"MVola",airtel:"Airtel Money",sender:"Anaran’ny nandefa vola",phone:"Laharana nandefa vola",ref:"Référence de transaction",proof:"Porofo fandoavana (sary/PDF)",send:"Alefa hohamarinina",pending:"Miandry fanamarinana ny fangatahanao.",history:"Tantaran’ny fangatahana",adminTitle:"Fitantanana VIP",planName:"Anaran’ny tolotra",price:"Vidiny (Ar)",addPlan:"Ampidiro ny tolotra VIP",payments:"Fandoavana VIP miandry",approve:"Ankatoavy",reject:"Lavina",noPlans:"Mbola tsy nametraka vidin’ny VIP ny Super Admin.",noPayments:"Tsy misy fangatahana miandry.",days:"90 andro",number:"Laharana handefasana vola",owner:"Tompony",required:"Fenoy daholo ny saha ary ampidiro ny porofo.",saved:"Voaray ny fangatahana. Miandry fanamarinana.",error:"Nisy olana: ",disabled:"Atsahatra",enable:"Alefa",expiry:"Mifarana",status:"Sata"},
@@ -48,7 +49,7 @@
       if(file.size>5*1024*1024){message(note,"5 MB no fetra ambony amin’ny porofo.",true);return;}
       submit.disabled=true;message(note,"Ampidirina ny porofo...");
       const ext=(file.name.split(".").pop()||"file").toLowerCase().replace(/[^a-z0-9]/g,"");
-      const path=currentUser.id+"/"+crypto.randomUUID()+"."+ext;
+      const path=currentUser.id+"/"+makeUuid()+"."+ext;
       const uploaded=await client.storage.from("vip-payment-proofs").upload(path,file,{upsert:false,contentType:file.type});
       if(uploaded.error){submit.disabled=false;message(note,t().error+uploaded.error.message,true);return;}
       const result=await client.rpc("submit_vip_payment",{p_plan_id:chosen,p_payment_method:method.value,p_sender_name:sender.value.trim(),p_sender_phone:phone.value.trim(),p_transaction_reference:reference.value.trim(),p_proof_path:path});
