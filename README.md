@@ -38,3 +38,11 @@ The frontend uses the existing Supabase schema plus the video-campaign migration
 - The Super Admin configures each existing VIP offer and its known price in the VIP management section. All offers use the existing 90-day duration; no price is invented or preloaded.
 - Members submit the payment reference and proof. A VIP starts only after the Super Admin approves the pending payment. MVola and Airtel Money receiving details are displayed in the member form.
 - Test the upload, proof review, approval, renewal, expiry display, and RLS behavior with test accounts before public launch.
+
+
+## VIP task limits
+- STAGIER is the five-day free starter period; it cannot withdraw funds during that period.
+- Free members retain the existing five-video daily limit.
+- VIP offers last 90 days: V1 20,000 Ar / 5 videos per day; V2 30,000 Ar / 7; V3 40,000 Ar / 10; V4 50,000 Ar / 15; V5 60,000 Ar / 20.
+- The reward remains 340 Ar per completed video; VIP changes only the daily video quota.
+- Apply `supabase/vip-tier-limits.sql` after `supabase/vip-membership.sql` and the existing video-campaign migration. The migration seeds only missing tier names and does not overwrite configured plans.
