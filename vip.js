@@ -95,7 +95,8 @@
     adminRoot.append(el("h3",t().adminTitle),el("p","Ny tolotra rehetra dia maharitra 90 andro. Ampidiro eto ny vidiny efa napetrakao taloha."));
     const planForm=el("form",undefined,"vip-admin-form");
     const name=el("input");name.required=true;name.maxLength=80;
-    const price=el("input");price.type="number";price.min="1";price.step="1";price.required=true;\n    const dailyLimit=el("input");dailyLimit.type="number";dailyLimit.min="1";dailyLimit.max="100";dailyLimit.step="1";dailyLimit.value="5";dailyLimit.required=true;
+    const price=el("input");price.type="number";price.min="1";price.step="1";price.required=true;
+    const dailyLimit=el("input");dailyLimit.type="number";dailyLimit.min="1";dailyLimit.max="100";dailyLimit.step="1";dailyLimit.value="5";dailyLimit.required=true;
     const add=el("button",t().addPlan,"primary-button");add.type="submit";
     planForm.append(field(t().planName,name),field(t().price,price),field(t().dailyLimit,dailyLimit),add);
     const planMessage=el("p");planMessage.id="vipAdminPlanMessage";planForm.append(planMessage);
