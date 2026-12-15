@@ -59,7 +59,7 @@ document.querySelector("#authForm").addEventListener("submit", async (event) => 
   const password = document.querySelector("#authPassword").value;
   const phone = document.querySelector("#authPhone").value.trim();
   if (authMode === "signup" && !phone) {
-    showAuthMessage(translations[currentLanguage].fullNameRequired, true);
+    showAuthMessage(translations[currentLanguage].phoneRequired, true);
     return;
   }
   if (authMode === "login" && !identifier) {
