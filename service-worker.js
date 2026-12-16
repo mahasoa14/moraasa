@@ -1,4 +1,4 @@
-const CACHE_NAME = "moraasa-pwa-v6";
+const CACHE_NAME = "moraasa-pwa-v7";
 const APP_SHELL = [
   "/",
   "/index.html",
