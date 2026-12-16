@@ -35,7 +35,6 @@ function updateAuthMode() {
   document.querySelector("#confirmPasswordField").hidden = authMode !== "signup";
   document.querySelector("#authConfirmPassword").required = authMode === "signup";
   document.querySelector("#resetPassword").hidden = authMode !== "login";
-  document.querySelector("#passwordResetForm").hidden = true;
   document.querySelector("#authForm").hidden = false;
   document.querySelector("#authPassword").autocomplete = authMode === "signup" ? "new-password" : "current-password";
 }
@@ -132,90 +131,9 @@ document.querySelector("#authForm").addEventListener("submit", async (event) => 
   }
 });
 const resetButton = document.querySelector("#resetPassword");
-const resetForm = document.querySelector("#passwordResetForm");
-const resetCodeFields = document.querySelector("#resetCodeFields");
-let resetPhoneE164 = "";
-resetButton.addEventListener("click", () => {
+resetButton?.addEventListener("click", () => {
   if (authMode !== "login") return;
-  const enteredPhone = document.querySelector("#authLoginPhone").value.trim();
-  document.querySelector("#resetPhone").value = enteredPhone;
-  document.querySelector("#authForm").hidden = true;
-  resetForm.hidden = false;
-  resetCodeFields.hidden = true;
-  showAuthMessage("Ampidiro ny nomerao finday handefasana kaody SMS.");
-});
-document.querySelector("#cancelPasswordReset").addEventListener("click", () => {
-  resetForm.hidden = true;
-  document.querySelector("#authForm").hidden = false;
-  showAuthMessage(translations[currentLanguage].authReady);
-});
-document.querySelector("#sendResetCode").addEventListener("click", async () => {
-  const button = document.querySelector("#sendResetCode");
-  const rawPhone = document.querySelector("#resetPhone").value.trim();
-  resetPhoneE164 = normalizeMadagascarPhone(rawPhone);
-  if (!/^\+261\d{9}$/.test(resetPhoneE164)) {
-    showAuthMessage("Tsy mety ny nomerao. Ohatra: 034 00 000 00.", true);
-    return;
-  }
-  if (!supabaseClient) {
-    showAuthMessage("Tsy tafapetraka ny fifandraisana amin'ny Supabase.", true);
-    return;
-  }
-  button.disabled = true;
-  showAuthMessage("Mandefa kaody SMS. Andraso kely...");
-  try {
-    const { error } = await supabaseClient.auth.signInWithOtp({
-      phone: resetPhoneE164,
-      options: { shouldCreateUser: false, channel: "sms" }
-    });
-    if (error) throw error;
-    resetCodeFields.hidden = false;
-    showAuthMessage("Nalefa ny fangatahana kaody SMS. Jereo ny hafatra amin’ny findainao.");
-  } catch (error) {
-    showAuthMessage("Tsy afaka nandefa kaody SMS: " + (error?.message || "Hadisoana tsy fantatra."), true);
-  } finally {
-    button.disabled = false;
-  }
-});
-resetForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const token = document.querySelector("#resetOtp").value.trim();
-  const newPassword = document.querySelector("#resetNewPassword").value;
-  const confirmPassword = document.querySelector("#resetConfirmPassword").value;
-  const button = document.querySelector("#confirmPasswordReset");
-  if (!resetPhoneE164 || !token) {
-    showAuthMessage("Ampidiro aloha ny kaody SMS.", true);
-    return;
-  }
-  if (newPassword.length < 8) {
-    showAuthMessage("Tokony ho 8 tarehintsoratra farafahakeliny ny tenimiafina vaovao.", true);
-    return;
-  }
-  if (newPassword !== confirmPassword) {
-    showAuthMessage("Tsy mitovy ny tenimiafina vaovao sy ny fanamafisana azy.", true);
-    return;
-  }
-  button.disabled = true;
-  showAuthMessage("Manamarina ny kaody ary manova ny tenimiafina...");
-  try {
-    const { error: verifyError } = await supabaseClient.auth.verifyOtp({
-      phone: resetPhoneE164, token, type: "sms"
-    });
-    if (verifyError) throw verifyError;
-    const { error: updateError } = await supabaseClient.auth.updateUser({ password: newPassword });
-    if (updateError) throw updateError;
-    await supabaseClient.auth.signOut();
-    resetForm.reset();
-    resetCodeFields.hidden = true;
-    resetForm.hidden = true;
-    document.querySelector("#authForm").hidden = false;
-    document.querySelector("#authLoginPhone").value = resetPhoneE164;
-    showAuthMessage("Vita ny fanovana tenimiafina. Midira amin’ny nomerao sy ny tenimiafina vaovao.");
-  } catch (error) {
-    showAuthMessage("Tsy nahomby ny fanarenana: " + (error?.message || "Hadisoana tsy fantatra."), true);
-  } finally {
-    button.disabled = false;
-  }
+  showAuthMessage("Raha adino ny tenimiafinao dia mifandraisa amin'ny Super Admin. Izy ihany no afaka manamarina ny mombamomba anao sy mametraka tenimiafina vaovao. Tsy misy SMS na sarany.");
 });
 
 const adminLoginForm = document.querySelector("#adminLoginForm");
