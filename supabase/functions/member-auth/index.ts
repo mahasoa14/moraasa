@@ -11,9 +11,13 @@ function reply(status: number, body: Record<string, unknown>) {
   return new Response(JSON.stringify(body), { status, headers: corsHeaders });
 }
 
-function normalizeName(value: unknown): string {
+function normalizePhone(value: unknown): string {
   if (typeof value !== "string") return "";
-  return value.normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase("fr");
+  let digits = value.replace(/\\D/g, "");
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  if (digits.startsWith("0") && digits.length === 10) digits = "261" + digits.slice(1);
+  if (!digits.startsWith("261") && digits.length >= 9 && digits.length <= 12) digits = "261" + digits;
+  return /^261\\d{9}$/.test(digits) ? "+" + digits : "";
 }
 
 Deno.serve(async (req: Request) => {
@@ -27,71 +31,40 @@ Deno.serve(async (req: Request) => {
     return reply(500, { error: "Configuration serveur incomplète." });
   }
 
-  let body: { action?: string; fullName?: string; password?: string };
+  let body: { action?: string; phone?: string; password?: string };
   try { body = await req.json(); } catch { return reply(400, { error: "Requête invalide." }); }
 
   const action = body.action;
-  const fullName = typeof body.fullName === "string" ? body.fullName.trim().replace(/\s+/g, " ") : "";
-  const normalizedName = normalizeName(body.fullName);
+  const phone = normalizePhone(body.phone);
   const password = typeof body.password === "string" ? body.password : "";
-
-  if (normalizedName.length < 2 || normalizedName.length > 150 || fullName.length < 2) {
-    return reply(400, { error: "Ampidiro anarana feno manan-kery (2–150 tarehintsoratra)." });
-  }
+  if (!phone) return reply(400, { error: "Ampidiro nomerao finday Malagasy manan-kery. Ohatra: 034 00 000 00." });
   if (password.length < 8 || password.length > 72) {
     return reply(400, { error: "Ny tenimiafina dia tokony ho 8–72 tarehintsoratra." });
   }
 
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
-
   if (action === "signup") {
-    const memberCode = "MA-" + crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
-    const syntheticEmail = crypto.randomUUID() + "@members.moraasa.invalid";
     const { data: created, error: createError } = await admin.auth.admin.createUser({
-      email: syntheticEmail,
+      phone,
       password,
-      email_confirm: true,
-      user_metadata: { full_name: fullName, account_type: "member", member_code: memberCode },
+      phone_confirm: true,
+      user_metadata: { account_type: "member", phone },
     });
     if (createError || !created.user) {
-      return reply(400, { error: createError?.message || "Tsy afaka namorona kaonty." });
-    }
-
-    const { error: mapError } = await admin.from("member_login_accounts").insert({
-      user_id: created.user.id,
-      full_name: fullName,
-      normalized_name: normalizedName,
-      member_code: memberCode,
-    });
-    if (mapError) {
-      await admin.auth.admin.deleteUser(created.user.id);
-      const duplicate = mapError.code === "23505";
-      return reply(duplicate ? 409 : 500, {
-        error: duplicate
-          ? "Efa misy kaonty mampiasa io anarana io. Ampio fanampin'anarana kely azafady."
-          : "Tsy voatahiry ny kaonty. Andramo indray.",
+      const duplicate = createError?.message?.toLowerCase().includes("already") || createError?.message?.toLowerCase().includes("registered");
+      return reply(duplicate ? 409 : 400, {
+        error: duplicate ? "Efa misy kaonty mampiasa io nomerao io." : (createError?.message || "Tsy afaka namorona kaonty."),
       });
     }
-    return reply(201, { ok: true, message: "Voaforona ny kaonty. Midira amin’ny anaranao sy ny tenimiafinao." });
+    return reply(201, { ok: true, message: "Voaforona ny kaonty. Midira amin’ny nomerao sy ny tenimiafinao." });
   }
 
   if (action === "login") {
-    const { data: account, error: lookupError } = await admin
-      .from("member_login_accounts")
-      .select("user_id")
-      .eq("normalized_name", normalizedName)
-      .maybeSingle();
-    if (lookupError || !account) return reply(401, { error: "Diso ny anarana na ny tenimiafina." });
-
-    const { data: authUser, error: userError } = await admin.auth.admin.getUserById(account.user_id);
-    const email = authUser.user?.email;
-    if (userError || !email) return reply(401, { error: "Tsy hita ny kaonty. Mifandraisa amin’ny fitantanana." });
-
     const publicClient = createClient(supabaseUrl, anonKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
-    const { data: signedIn, error: signInError } = await publicClient.auth.signInWithPassword({ email, password });
-    if (signInError || !signedIn.session) return reply(401, { error: "Diso ny anarana na ny tenimiafina." });
+    const { data: signedIn, error: signInError } = await publicClient.auth.signInWithPassword({ phone, password });
+    if (signInError || !signedIn.session) return reply(401, { error: "Diso ny nomerao na ny tenimiafina." });
     return reply(200, { session: signedIn.session });
   }
 
