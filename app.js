@@ -153,7 +153,7 @@ document.querySelector("#sendResetCode").addEventListener("click", async () => {
   const button = document.querySelector("#sendResetCode");
   const rawPhone = document.querySelector("#resetPhone").value.trim();
   resetPhoneE164 = normalizeMadagascarPhone(rawPhone);
-  if (!/^\\+261\\d{9}$/.test(resetPhoneE164)) {
+  if (!/^\+261\d{9}$/.test(resetPhoneE164)) {
     showAuthMessage("Tsy mety ny nomerao. Ohatra: 034 00 000 00.", true);
     return;
   }
