@@ -60,6 +60,12 @@ Deno.serve(async (req: Request) => {
         error: duplicate ? "Efa misy kaonty mampiasa io nomerao io." : (createError?.message || "Tsy afaka namorona kaonty."),
       });
     }
+    // Keep the existing profile row's role and account status unchanged; update only its display name.
+    const { error: profileNameError } = await admin
+      .from("profiles")
+      .update({ full_name: fullName })
+      .eq("id", created.user.id);
+    if (profileNameError) console.error("MoraAsa profile full_name update failed:", profileNameError.message);
     return reply(201, { ok: true, message: "Voaforona ny kaonty. Midira amin’ny nomerao sy ny tenimiafinao." });
   }
 
