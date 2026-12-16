@@ -101,7 +101,7 @@ document.querySelector("#authForm").addEventListener("submit", async (event) => 
         authMode = "login";
         updateAuthMode();
         document.querySelector("#authLoginPhone").value = phoneInput;
-        throw new Error("Voaforona ny kaonty, saingy tsy tafiditra ho azy. Miverena amin'ny Hiditra ary ampiasao ilay nomerao sy tenimiafinao. Antsipiriany: " + loginError.message);
+        throw new Error("Voaforona ny kaonty, saingy tsy tafiditra ho azy. Miverena amin'ny Hiditra ary ampiasao ilay nomerao sy tenimiafinao. Antsipiriany: " + await getMemberAuthErrorMessage(loginError, loginData));
       }
       if (!loginData?.session) {
         authMode = "login";
@@ -116,7 +116,7 @@ document.querySelector("#authForm").addEventListener("submit", async (event) => 
       const { data, error } = await supabaseClient.functions.invoke("member-auth", {
         body: { action: "login", phone, password }
       });
-      if (error) throw new Error(data?.error || error.message);
+      if (error) throw new Error(await getMemberAuthErrorMessage(error, data));
       if (data?.error) throw new Error(data.error);
       if (!data?.session) throw new Error("Tsy nahazo session fidirana.");
       const { error: sessionError } = await supabaseClient.auth.setSession(data.session);
