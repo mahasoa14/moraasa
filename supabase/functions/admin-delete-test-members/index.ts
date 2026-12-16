@@ -18,7 +18,7 @@ Deno.serve(async (req: Request) => {
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!url || !serviceKey) return reply(500, { error: "Configuration serveur incomplète." });
 
-  const match = (req.headers.get("Authorization") || "").match(/^Bearer\\s+(.+)$/i);
+  const match = (req.headers.get("Authorization") || "").match(/^Bearer\s+(.+)$/i);
   if (!match) return reply(401, { error: "Midira amin'ny kaonty Super Admin aloha." });
 
   let body: { confirmation?: string };
