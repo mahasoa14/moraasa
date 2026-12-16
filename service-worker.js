@@ -1,8 +1,9 @@
-const CACHE_NAME = "moraasa-pwa-v8";
+const CACHE_NAME = "moraasa-pwa-v9";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/style.css",
+  "/visual-refresh.css",
   "/app.js",
   "/member.js",
   "/admin.js",
