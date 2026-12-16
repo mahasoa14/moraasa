@@ -15,6 +15,14 @@
   <title>MoraAsa — Asa mora, dingana mazava</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="visual-refresh.css">
+  <style>
+    .hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:1.5rem!important}
+    .hero-banner{width:100%;max-width:1100px;margin:0 auto;overflow:hidden;border-radius:24px;box-shadow:0 22px 55px rgba(5,48,110,.22);background:#eaf4ff}
+    .hero-banner img{display:block;width:100%;height:auto;object-fit:cover}
+    .hero-copy{max-width:900px;width:100%;margin:0 auto;text-align:center}
+    .hero-art{display:none!important}
+    @media(max-width:600px){.hero-banner{border-radius:14px}.hero-copy{text-align:left}}
+  </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="app.js" defer></script>
@@ -52,7 +60,7 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero">\n      <div class="hero-banner"><img src="/images/moraasa-home-hero.webp" alt="MoraAsa Madagasikara — sehatra asa an-tserasera" fetchpriority="high"></div>
       <div class="hero-copy">
         <span class="eyebrow" data-i18n="eyebrow">Sehatra asa an-tserasera</span>
         <h1 data-i18n="headline">Mitadiava asa madinika, mandrosoa tsikelikely.</h1>
