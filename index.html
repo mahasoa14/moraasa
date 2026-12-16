@@ -122,6 +122,23 @@
           <button class="primary-button auth-submit" id="authSubmit" type="submit" data-i18n="signupButton">Mamorona kaonty</button>
         </form>
         <button type="button" class="text-button" id="resetPassword" hidden>Adino ny tenimiafina?</button>
+        <form id="passwordResetForm" hidden>
+          <h3>Fanarenana tenimiafina</h3>
+          <p>Hahazo kaody fanamarinana SMS amin’ny nomerao finday nampiasainao nisoratana anarana ianao.</p>
+          <label for="resetPhone">Nomerao finday</label>
+          <input id="resetPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="034 00 000 00" maxlength="20" required>
+          <button type="button" class="secondary-button" id="sendResetCode">Handefa kaody SMS</button>
+          <div id="resetCodeFields" hidden>
+            <label for="resetOtp">Kaody SMS</label>
+            <input id="resetOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required>
+            <label for="resetNewPassword">Tenimiafina vaovao (8 farafahakeliny)</label>
+            <input id="resetNewPassword" type="password" autocomplete="new-password" minlength="8" required>
+            <label for="resetConfirmPassword">Hamarino ny tenimiafina vaovao</label>
+            <input id="resetConfirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+            <button type="submit" class="primary-button" id="confirmPasswordReset">Hamarino ary ovay ny tenimiafina</button>
+          </div>
+          <button type="button" class="text-button" id="cancelPasswordReset">Hiverina amin’ny fidirana</button>
+        </form>
         <p id="authMessage" class="auth-message" role="status" aria-live="polite" data-i18n="authReady">Ampidiro ny nomerao finday sy ny tenimiafinao.</p>
       </div>
     <div class="auth-card admin-login-card" id="adminLoginCard">
