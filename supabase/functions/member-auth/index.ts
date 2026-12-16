@@ -31,7 +31,7 @@ Deno.serve(async (req: Request) => {
     return reply(500, { error: "Configuration serveur incomplète." });
   }
 
-  let body: { action?: string; phone?: string; password?: string };
+  let body: { action?: string; full_name?: string; phone?: string; password?: string };
   try { body = await req.json(); } catch { return reply(400, { error: "Requête invalide." }); }
 
   const action = body.action;
@@ -44,11 +44,15 @@ Deno.serve(async (req: Request) => {
 
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
   if (action === "signup") {
+    const fullName = typeof body.full_name === "string" ? body.full_name.trim().replace(/\\s+/g, " ") : "";
+    if (fullName.length < 2 || fullName.length > 100) {
+      return reply(400, { error: "Ampidiro ny anarana feno (2–100 tarehintsoratra)." });
+    }
     const { data: created, error: createError } = await admin.auth.admin.createUser({
       phone,
       password,
       phone_confirm: true,
-      user_metadata: { full_name: phone, account_type: "member", phone },
+      user_metadata: { full_name: fullName, account_type: "member", phone },
     });
     if (createError || !created.user) {
       const duplicate = createError?.message?.toLowerCase().includes("already") || createError?.message?.toLowerCase().includes("registered");
