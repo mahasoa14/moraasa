@@ -173,6 +173,26 @@
     }
   }
 
+  async function invokeTestMemberCleanup(dryRun){
+    const {data,error}=await client.functions.invoke("admin-delete-test-members",{
+      body:{confirmation:"FAFAO_MPIKAMBANA_FITSAPANA",dry_run:dryRun}
+    });
+    if(error){
+      let detail=error.message||"Hadisoana tsy fantatra.";
+      try{
+        const response=error.context;
+        if(response&&typeof response.clone==="function"){
+          const payload=await response.clone().json();
+          detail=payload?.error||payload?.message||detail;
+          if(payload?.diagnostic)detail+=" ("+JSON.stringify(payload.diagnostic)+")";
+        }
+      }catch(_){}
+      throw new Error(detail);
+    }
+    if(data?.error)throw new Error(data.error);
+    return data;
+  }
+
   async function deleteAllTestMembers(){
     if(!client||!activeAdminId||!deleteTestMembersButton)return;
     const first=window.confirm("Hamafa ny kaonty MPikambana rehetra (role=member) ve ianao? Voafafa miaraka amin'izany ny mombamomba azy sy ny angona mifamatotra aminy. Tsy azo averina ity hetsika ity. Tsy voakitika ny Super Admin, Annonceurs, campagnes ary VIP.");
@@ -183,21 +203,21 @@
       return;
     }
     deleteTestMembersButton.disabled=true;
-    showListMessage("Fafàna ireo kaonty mpikambana fitsapana...");
+    showListMessage("Hamarinin'ny rafitra aloha ny zo Super Admin. Tsy mbola misy kaonty voafafa...");
     try{
-      const {data,error}=await client.functions.invoke("admin-delete-test-members",{
-        body:{confirmation:"FAFAO_MPIKAMBANA_FITSAPANA"}
-      });
-      if(error){
-        let detail=error.message||"Hadisoana tsy fantatra.";
-        try{const response=error.context;if(response&&typeof response.clone==="function"){const payload=await response.clone().json();detail=payload?.error||payload?.message||detail;}}catch(_){}
-        throw new Error(detail);
+      const check=await invokeTestMemberCleanup(true);
+      if(check?.dry_run!==true||check?.ok!==true)throw new Error("Tsy nahomby ny fanamarinana mialoha. Tsy nisy kaonty voafafa.");
+      const eligible=Number(check.eligible||0);
+      if(!window.confirm("Voamarina ny zo Super Admin. Kaonty mpikambana "+eligible+" no ho voafafa. Tohizana ve?")) {
+        showListMessage("Nofoanana ny famafana. Tsy nisy kaonty voafafa.");
+        return;
       }
-      if(data?.error)throw new Error(data.error);
-      showListMessage((data?.message||"Vita.")+" Isany voafafa: "+(data?.deleted??0)+".");
+      showListMessage("Voamarina ny zo. Eo am-panatanterahana ny famafana...");
+      const result=await invokeTestMemberCleanup(false);
+      showListMessage((result?.message||"Vita.")+" Isany voafafa: "+(result?.deleted??0)+".");
       await loadMembers();
     }catch(error){
-      showListMessage("Tsy nahomby ny famafana: "+(error?.message||"Hadisoana tsy fantatra."),true);
+      showListMessage("Tsy nahomby ny fanamarinana/famafana: "+(error?.message||"Hadisoana tsy fantatra.")+". Tsy nisy famafana raha tsy nandalo ny fanamarinana mialoha.",true);
     }finally{
       deleteTestMembersButton.disabled=false;
     }
