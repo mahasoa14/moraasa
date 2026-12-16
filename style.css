@@ -55,3 +55,18 @@
 .member-tasks,.admin-members{scroll-margin-top:90px}
 .admin-members{margin-top:22px;padding-top:18px}
 @media(max-width:600px){.dashboard-nav{margin-left:-4px;margin-right:-4px;padding-left:4px;padding-right:4px}.dashboard-nav a{font-size:12px;padding:9px 11px}.member-card,.admin-panel{padding:18px}}
+
+
+/* Refreshed landing hero illustration */
+.hero{min-height:540px;overflow:hidden;background:radial-gradient(circle at 78% 46%,#e0f4e8 0,#edf7f1 34%,#f8fbf9 75%)}
+.hero h1{max-width:560px;font-size:clamp(42px,5.4vw,66px);line-height:1.04;letter-spacing:-2.4px}
+.hero-copy>p:not(.notice){max-width:470px;font-size:18px;line-height:1.65;color:#45675a}
+.hero-copy .notice{display:flex;align-items:center;gap:8px;font-size:13px;color:#507565}
+.hero-copy .notice:before{content:"✓";display:grid;place-items:center;flex:0 0 21px;width:21px;height:21px;border-radius:50%;background:#dff2e6;color:#0b7659;font-weight:900}
+.hero-art{min-height:360px;isolation:isolate}
+.hero-illustration{display:block;width:min(100%,520px);height:auto;overflow:visible;filter:drop-shadow(0 22px 25px #164a3212);animation:heroFloat 7s ease-in-out infinite}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.primary-button{transition:transform .2s ease,box-shadow .2s ease}
+.primary-button:hover{transform:translateY(-2px);box-shadow:0 12px 24px #0b6b5333}
+@media(max-width:700px){.hero{padding:48px 22px 28px;gap:0;min-height:unset}.hero h1{font-size:clamp(38px,11vw,48px);letter-spacing:-1.8px;max-width:440px}.hero-copy>p:not(.notice){font-size:16px;line-height:1.55}.hero-art{min-height:280px;margin-top:8px}.hero-illustration{width:min(100%,430px);margin:auto}.hero-copy .notice{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.hero-illustration{animation:none}.primary-button{transition:none}}
