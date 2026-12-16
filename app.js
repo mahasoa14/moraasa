@@ -99,4 +99,37 @@ document.querySelector("#authForm").addEventListener("submit", async (event) => 
 });
 document.querySelector("#resetPassword").addEventListener("click", () => {});
 
+const adminLoginForm = document.querySelector("#adminLoginForm");
+adminLoginForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const message = document.querySelector("#adminLoginMessage");
+  const button = document.querySelector("#adminLoginSubmit");
+  const email = document.querySelector("#adminLoginEmail").value.trim();
+  const password = document.querySelector("#adminLoginPassword").value;
+  if (!supabaseClient) {
+    message.textContent = "Tsy tafapetraka ny fifandraisana amin'ny Supabase.";
+    message.classList.add("error");
+    return;
+  }
+  if (!email || !password) {
+    message.textContent = "Ampidiro ny mailaka sy ny tenimiafina.";
+    message.classList.add("error");
+    return;
+  }
+  button.disabled = true;
+  message.classList.remove("error");
+  message.textContent = "Andraso kely...";
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    if (!data?.user) throw new Error("Tsy nahazo kaonty voamarina.");
+    message.textContent = "Voaray ny fidirana. Hamarinin'ny rafitra ny zo Super Admin...";
+  } catch (error) {
+    message.textContent = "Tsy nahomby ny fidirana: " + (error?.message || "Hadisoana tsy fantatra.");
+    message.classList.add("error");
+  } finally {
+    button.disabled = false;
+  }
+});
+
 setLanguage("mg");
