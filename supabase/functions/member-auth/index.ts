@@ -13,11 +13,11 @@ function reply(status: number, body: Record<string, unknown>) {
 
 function normalizePhone(value: unknown): string {
   if (typeof value !== "string") return "";
-  let digits = value.replace(/\\D/g, "");
+  let digits = value.replace(/\D/g, "");
   if (digits.startsWith("00")) digits = digits.slice(2);
   if (digits.startsWith("0") && digits.length === 10) digits = "261" + digits.slice(1);
   if (!digits.startsWith("261") && digits.length >= 9 && digits.length <= 12) digits = "261" + digits;
-  return /^261\\d{9}$/.test(digits) ? "+" + digits : "";
+  return /^261\d{9}$/.test(digits) ? "+" + digits : "";
 }
 
 Deno.serve(async (req: Request) => {
@@ -48,7 +48,7 @@ Deno.serve(async (req: Request) => {
       phone,
       password,
       phone_confirm: true,
-      user_metadata: { account_type: "member", phone },
+      user_metadata: { full_name: phone, account_type: "member", phone },
     });
     if (createError || !created.user) {
       const duplicate = createError?.message?.toLowerCase().includes("already") || createError?.message?.toLowerCase().includes("registered");
