@@ -36,7 +36,7 @@ jobs:
         if: steps.token-check.outputs.configured == 'true'
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-        run: supabase functions deploy member-auth --project-ref uftsoodrguqcssjnvwuz --no-verify-jwt
+        run: supabase functions deploy member-auth --project-ref uftsoodrguqcssjnvwuz --no-verify-jwt --yes
       - name: Explain required setup
         if: steps.token-check.outputs.configured != 'true'
         run: |
