@@ -493,6 +493,30 @@
     campaignForm.reset();showCampaignMessage(t().campaignSaved);await loadCampaigns();
   });
 
+  function showAdminDashboard(user, accessNote="") {
+    if(memberDashboard) memberDashboard.hidden=true;
+    if(authSection) authSection.hidden=true;
+    if(dashboard) {
+      dashboard.hidden=false;
+      const emailNode=dashboard.querySelector("#adminEmail");
+      if(emailNode) emailNode.textContent=user.email||user.phone||"";
+      const accessMessage=dashboard.querySelector("#adminAccessMessage");
+      if(accessMessage) {
+        accessMessage.textContent=accessNote;
+        accessMessage.hidden=!accessNote;
+      }
+    }
+    activeAdminId=user.id;
+    translate();
+    loadMembers();
+    loadAdvertisers();
+    loadCampaigns();
+    loadAdminTasks();
+    loadProofs();
+    loadRewards();
+    loadWithdrawalRequests();
+  }
+
   async function render(user) {
     const currentRender = ++renderVersion;
     if(!dashboard) return;
@@ -500,37 +524,41 @@
     if(memberDashboard) memberDashboard.hidden=!user;
     if(authSection) authSection.hidden=!!user;
     if(!user||!client) return;
+
     activeAdminId=user.id;
-    const {data,error}=await client.from("profiles").select("role, account_status").eq("id",user.id).maybeSingle();
+    const {data,error}=await client.from("profiles")
+      .select("role, account_status")
+      .eq("id",user.id)
+      .maybeSingle();
     if(currentRender !== renderVersion) return;
-    if(error) {
-      // Mbola misy session: aza aseho ho toy ny nivoaka ny mpampiasa noho ny olana vetivety amin'ny profil.
-      dashboard.hidden=true;
-      if(memberDashboard) memberDashboard.hidden=false;
-      if(authSection) authSection.hidden=true;
-      const message=document.querySelector("#memberTasksMessage");
-      if(message){message.textContent=t().loadError+" ("+(error.code||"")+" "+error.message+")";message.hidden=false;message.classList.add("error");}
+
+    if(!error && data?.role==="super_admin" && data?.account_status==="active") {
+      showAdminDashboard(user);
       return;
     }
-    if(data?.role==="super_admin"&&data?.account_status==="active") {
-      if(memberDashboard) memberDashboard.hidden=true;
-      if(authSection) authSection.hidden=true;
-      dashboard.hidden=false;
-      dashboard.querySelector("#adminEmail").textContent=user.email||"";
-      dashboard.querySelector("#adminAccessMessage").hidden=true;
-      translate();
-      loadMembers();
-      loadAdvertisers();
-      loadCampaigns();
-      loadAdminTasks();
-      loadProofs();
-      loadRewards();
-      loadWithdrawalRequests();
-    } else {
-      dashboard.hidden=true;
-      if(memberDashboard) memberDashboard.hidden=false;
-      if(authSection) authSection.hidden=true;
+
+    // Fallback to the existing database authorization function if profile SELECT is blocked.
+    // This does not assign or modify roles; it only verifies the current authenticated user.
+    if(error || !data) {
+      const {data:isAdmin,error:checkError}=await client.rpc("is_admin");
+      if(currentRender !== renderVersion) return;
+      if(!checkError && isAdmin===true) {
+        showAdminDashboard(user);
+        return;
+      }
+      const message=document.querySelector("#memberTasksMessage");
+      if(message) {
+        message.textContent=checkError
+          ? t().loadError+" ("+(error?.code||checkError.code||"")+" "+(error?.message||checkError.message)+")"
+          : t().loadError+" Tsy voamarina tamin'ny profiles na is_admin() ny zo.";
+        message.hidden=false;
+        message.classList.add("error");
+      }
+      return;
     }
+
+    if(memberDashboard) memberDashboard.hidden=false;
+    if(authSection) authSection.hidden=true;
   }
   language?.addEventListener("change",translate);
   searchInput?.addEventListener("input",renderMemberRows);
