@@ -70,7 +70,7 @@
       <div class="section-heading">
         <span class="eyebrow" data-i18n="accountLabel">Kaontinao</span>
         <h2 data-i18n="accountTitle">Mamorona kaonty na midira</h2>
-        <p data-i18n="accountIntro">Ampidiro ny anaranao feno sy tenimiafinao. Tsy mila mandoa vola ianao.</p>
+        <p data-i18n="accountIntro">Ampidiro ny nomerao finday sy tenimiafinao. Tsy mila mandoa vola ianao.</p>
       </div>
       <div class="auth-card">
         <div class="auth-tabs">
@@ -78,20 +78,24 @@
           <button type="button" class="auth-tab" id="loginTab" data-i18n="loginTab">Hiditra</button>
         </div>
         <form id="authForm">
-          <div id="signupNameField">
-            <label for="authFullName" data-i18n="fullNameLabel">Anarana feno</label>
-            <input id="authFullName" type="text" autocomplete="name" maxlength="150" required>
+          <div id="signupPhoneField">
+            <label for="authPhone" data-i18n="phoneLabel">Nomerao finday</label>
+            <input id="authPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="034 00 000 00" required>
           </div>
-          <div id="loginIdentifierField" hidden>
-            <label for="authEmail" data-i18n="emailLabel">Anarana feno na mailaka</label>
-            <input id="authEmail" type="text" autocomplete="username" placeholder="Anarana feno na mailaka">
+          <div id="loginPhoneField" hidden>
+            <label for="authLoginPhone" data-i18n="phoneLabel">Nomerao finday</label>
+            <input id="authLoginPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="034 00 000 00">
           </div>
-          <label for="authPassword" data-i18n="passwordLabel">Tenimiafina (8 tarehintsoratra farafahakeliny)</label>
+          <label for="authPassword" data-i18n="passwordLabel">Mot de passe (8 caractères minimum)</label>
           <input id="authPassword" type="password" autocomplete="new-password" minlength="8" required>
+          <div id="confirmPasswordField">
+            <label for="authConfirmPassword" data-i18n="confirmPasswordLabel">Confirme mot de passe</label>
+            <input id="authConfirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
           <button class="primary-button auth-submit" id="authSubmit" type="submit" data-i18n="signupButton">Mamorona kaonty</button>
         </form>
-        <button type="button" class="text-button" id="resetPassword" data-i18n="forgotPassword">Adino ny tenimiafina?</button>
-        <p id="authMessage" class="auth-message" role="status" aria-live="polite" data-i18n="authReady">Hampiasa mailaka hanamarinana ny kaonty izahay.</p>
+        <button type="button" class="text-button" id="resetPassword" hidden>Adino ny tenimiafina?</button>
+        <p id="authMessage" class="auth-message" role="status" aria-live="polite" data-i18n="authReady">Ampidiro ny nomerao finday sy ny tenimiafinao.</p>
       </div>
     </section>
 
