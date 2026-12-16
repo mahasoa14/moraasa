@@ -28,7 +28,8 @@ Deno.serve(async (req: Request) => {
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   if (!supabaseUrl || !serviceKey || !anonKey) {
-    return reply(500, { error: "Configuration serveur incomplète." });
+    console.error("MoraAsa member-auth: required Supabase environment variable is missing.");
+    return reply(500, { error: "Configuration serveur incomplète. Contactez le support." });
   }
 
   let body: { action?: string; full_name?: string; phone?: string; password?: string };
@@ -44,7 +45,7 @@ Deno.serve(async (req: Request) => {
 
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
   if (action === "signup") {
-    const fullName = typeof body.full_name === "string" ? body.full_name.trim().replace(/\\s+/g, " ") : "";
+    const fullName = typeof body.full_name === "string" ? body.full_name.trim().replace(/\s+/g, " ") : "";
     if (fullName.length < 2 || fullName.length > 100) {
       return reply(400, { error: "Ampidiro ny anarana feno (2–100 tarehintsoratra)." });
     }
@@ -55,12 +56,15 @@ Deno.serve(async (req: Request) => {
       user_metadata: { full_name: fullName, account_type: "member", phone },
     });
     if (createError || !created.user) {
-      const duplicate = createError?.message?.toLowerCase().includes("already") || createError?.message?.toLowerCase().includes("registered");
+      const message = createError?.message || "Tsy afaka namorona kaonty.";
+      const lowerMessage = message.toLowerCase();
+      const duplicate = lowerMessage.includes("already") || lowerMessage.includes("registered") || lowerMessage.includes("exists");
+      console.error("MoraAsa member-auth signup createUser failed:", message);
       return reply(duplicate ? 409 : 400, {
-        error: duplicate ? "Efa misy kaonty mampiasa io nomerao io." : (createError?.message || "Tsy afaka namorona kaonty."),
+        error: duplicate ? "Efa misy kaonty mampiasa io nomerao io." : message,
       });
     }
-    // Keep the existing profile row's role and account status unchanged; update only its display name.
+    // Update only full_name; preserve the existing role and account_status.
     const { error: profileNameError } = await admin
       .from("profiles")
       .update({ full_name: fullName })
@@ -74,7 +78,10 @@ Deno.serve(async (req: Request) => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const { data: signedIn, error: signInError } = await publicClient.auth.signInWithPassword({ phone, password });
-    if (signInError || !signedIn.session) return reply(401, { error: "Diso ny nomerao na ny tenimiafina." });
+    if (signInError || !signedIn.session) {
+      console.error("MoraAsa member-auth login failed:", signInError?.message || "No session returned");
+      return reply(401, { error: "Diso ny nomerao na ny tenimiafina." });
+    }
     return reply(200, { session: signedIn.session });
   }
 
