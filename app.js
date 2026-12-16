@@ -43,7 +43,7 @@ const supabaseReady = Boolean(window.supabase && window.MORAASA_SUPABASE_URL && 
 const supabaseClient = supabaseReady ? window.supabase.createClient(window.MORAASA_SUPABASE_URL, window.MORAASA_SUPABASE_PUBLISHABLE_KEY) : null;
 window.moraasaSupabase = supabaseClient;
 function normalizeMadagascarPhone(value) {
-  let digits = String(value || "").replace(/\\D/g, "");
+  let digits = String(value || "").replace(/\D/g, "");
   if (digits.startsWith("00")) digits = digits.slice(2);
   if (digits.startsWith("0") && digits.length === 10) digits = "261" + digits.slice(1);
   if (!digits.startsWith("261") && digits.length >= 9 && digits.length <= 12) digits = "261" + digits;
@@ -59,7 +59,7 @@ document.querySelector("#authForm").addEventListener("submit", async (event) => 
   const confirmPassword = document.querySelector("#authConfirmPassword").value;
   const t = translations[currentLanguage];
   if (!phoneInput.trim()) { showAuthMessage(t.phoneRequired, true); return; }
-  if (!/^\\+[1-9]\\d{7,14}$/.test(phone)) { showAuthMessage("Tsy mety ny endriky ny nomerao finday. Ohatra: 034 00 000 00.", true); return; }
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) { showAuthMessage("Tsy mety ny endriky ny nomerao finday. Ohatra: 034 00 000 00.", true); return; }
   if (authMode === "signup" && password !== confirmPassword) { showAuthMessage(t.passwordMismatch, true); return; }
   if (password.length < 8) { showAuthMessage(t.passwordLabel, true); return; }
   const button = document.querySelector("#authSubmit");
