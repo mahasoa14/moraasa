@@ -1,37 +1,48 @@
-/* MoraAsa visual refresh: lightweight, responsive vector artwork */
-.hero{overflow:hidden;position:relative;background:radial-gradient(circle at 78% 40%,#dff2e6 0,transparent 34%),linear-gradient(120deg,#edf7f1,#f8fbf9)}
-.hero-art{min-height:390px;position:relative;display:grid;place-items:center;isolation:isolate}
+/* MoraAsa 3D-inspired visual upgrade — lightweight and mobile-first */
+:root{--ma-blue:#0758d5;--ma-blue2:#168bff;--ma-orange:#ff8a00;--ma-ink:#102d62;--ma-sky:#eaf5ff}
+body{background:#f5f9ff;color:var(--ma-ink)}
+.topbar{background:rgba(255,255,255,.94);border-bottom:1px solid #dceaff;box-shadow:0 8px 28px #073c8510;backdrop-filter:blur(14px)}
+.brand{color:var(--ma-blue);font-weight:900}
+.brand-mark{background:linear-gradient(145deg,#ffb21c,#ff6a00);color:#fff;box-shadow:0 5px 0 #c95400,0 9px 18px #f80a35}
+.nav a{font-weight:750}
+.language select{border:1px solid #c9dcff;border-radius:999px;background:#fff;color:#17417d}
+.hero{overflow:hidden;position:relative;background:radial-gradient(ellipse at 78% 28%,#fff 0,transparent 24%),radial-gradient(ellipse at 14% 85%,#ffedcf 0,transparent 25%),linear-gradient(135deg,#d9edff 0%,#f5faff 48%,#fff2df 100%);border-bottom:1px solid #d7e9ff}
+.hero:before{content:"";position:absolute;inset:auto -8% -115px;height:210px;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#168bff,#0758d5);box-shadow:0 -12px 35px #167bdf25;opacity:.12;pointer-events:none}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#0758c8;font-weight:900;letter-spacing:.04em}
+.eyebrow:before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(145deg,#ffc33d,#ff7800);box-shadow:0 2px 5px #e9780080}
+.hero h1{color:#073d9b;text-shadow:0 2px 0 #fff,0 7px 18px #1d70c51c}
+.hero-copy>p{color:#27466f}
+.hero-art{min-height:410px;position:relative;display:grid;place-items:center;isolation:isolate}
 .hero-glow{position:absolute;border-radius:50%;z-index:-1}
-.hero-glow-one{width:330px;height:330px;background:#d7eee2;right:7%;top:7%;filter:blur(1px)}
-.hero-glow-two{width:210px;height:210px;border:1px solid #9fcfb2;right:21%;top:21%;opacity:.8}
-.hero-illustration{display:block;width:min(100%,560px);height:auto;overflow:visible;filter:drop-shadow(0 22px 24px #174a3318);animation:moraasa-float 6s ease-in-out infinite}
-.hero-floating-card,.hero-brand-chip{position:absolute;display:flex;align-items:center;gap:11px;padding:13px 16px;background:#fff;border:1px solid #e2eee6;border-radius:15px;box-shadow:0 15px 38px #174a3320}
-.hero-floating-card{right:0;top:12%;animation:moraasa-float 5s ease-in-out infinite}
-.hero-check{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e2f4e9;color:#0b7659;font-size:19px;font-weight:900}
-.hero-floating-card strong,.hero-floating-card small,.hero-brand-chip strong,.hero-brand-chip small{display:block}
-.hero-floating-card strong,.hero-brand-chip strong{font-size:13px;color:#173e32}
-.hero-floating-card small,.hero-brand-chip small{margin-top:3px;font-size:10px;color:#7b8d86}
-.hero-brand-chip{left:0;bottom:9%;padding:11px 15px}
+.hero-glow-one{width:355px;height:355px;background:radial-gradient(circle at 32% 25%,#fff 0,#9bd2ff 42%,#3289e7 72%,#0758d5 100%);right:7%;top:5%;box-shadow:inset -18px -22px 35px #06439a44,0 25px 50px #1265bd28}
+.hero-glow-two{width:235px;height:235px;border:2px solid #fff;right:20%;top:20%;box-shadow:0 0 0 12px #fff5,0 15px 30px #1766aa20}
+.hero-illustration{display:block;width:min(100%,560px);height:auto;overflow:visible;filter:drop-shadow(0 24px 20px #073c8540);animation:moraasa-float 6s ease-in-out infinite}
+.hero-floating-card,.hero-brand-chip{position:absolute;display:flex;align-items:center;gap:11px;padding:14px 17px;background:linear-gradient(145deg,#fff,#edf6ff);border:1px solid #fff;border-radius:18px;box-shadow:0 8px 0 #d3e5fa,0 17px 34px #073c8526}
+.hero-floating-card{right:0;top:9%;animation:moraasa-float 5s ease-in-out infinite}
+.hero-check{display:grid;place-items:center;width:36px;height:36px;border-radius:13px;background:linear-gradient(145deg,#28d17c,#078a50);color:#fff;font-size:20px;font-weight:900;box-shadow:0 4px 0 #087344}
+.hero-floating-card strong,.hero-brand-chip strong{font-size:13px;color:#123e82}
+.hero-floating-card small,.hero-brand-chip small{margin-top:3px;font-size:10px;color:#607c9f}
+.hero-brand-chip{left:0;bottom:8%;padding:11px 15px}
 .hero-brand-chip .brand-mark{width:34px;height:34px}
+.primary-button{background:linear-gradient(180deg,#ffb32d 0%,#ff8200 65%,#ed6500 100%);border:1px solid #ffca64;color:#fff;text-shadow:0 1px 2px #a34b00;box-shadow:0 5px 0 #bd5200,0 12px 24px #f58a0040;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.primary-button:hover{filter:brightness(1.05);transform:translateY(-2px);box-shadow:0 7px 0 #bd5200,0 16px 28px #f58a0048}
+.primary-button:active{transform:translateY(3px);box-shadow:0 2px 0 #bd5200}
+.secondary-button,.auth-tab{border-radius:13px}
+.auth-section{background:linear-gradient(180deg,#f1f7ff,#fff)}
+.auth-card{border:1px solid #d6e7ff;border-radius:24px;background:linear-gradient(145deg,#fff,#f2f8ff);box-shadow:0 8px 0 #dceaff,0 22px 48px #124d9420}
+.auth-tabs{background:#e7f1ff;border-radius:15px;padding:5px}
+.auth-tab.active{background:linear-gradient(180deg,#238cff,#0758d5);color:#fff;box-shadow:0 4px 0 #06449f,0 8px 16px #0758d533}
+.auth-card input,.auth-card select{border:1px solid #c8dcf8;border-radius:12px;background:#fff;box-shadow:inset 0 2px 4px #164b8b0b}
+.auth-card input:focus,.auth-card select:focus{outline:3px solid #168bff30;border-color:#168bff}
 .steps{align-items:stretch}
-.step{position:relative;min-height:250px;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
-.step:hover{transform:translateY(-5px);box-shadow:0 16px 34px #174a3312}
-.step>span{display:inline-grid;place-items:center;width:35px;height:30px;border-radius:9px;background:#e5f3eb;color:#0b7659}
-.step-illustration{display:block;width:112px;height:84px;margin:10px auto 14px}
-.step h3{margin:8px 0}
-.auth-card{border-radius:20px;box-shadow:0 18px 48px #174a3314}
-.auth-tab{cursor:pointer;transition:background .18s ease,border-color .18s ease}
-.auth-tab:focus-visible,.primary-button:focus-visible,.text-button:focus-visible{outline:3px solid #f0c66e;outline-offset:3px}
-@keyframes moraasa-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@media(max-width:700px){
- .hero{overflow:hidden}
- .hero-art{min-height:300px;margin:0 -8px}
- .hero-illustration{width:min(100%,430px)}
- .hero-glow-one{width:260px;height:260px;right:8%}
- .hero-glow-two{width:170px;height:170px;right:23%}
- .hero-floating-card{right:0;top:3%;padding:10px 12px}
- .hero-brand-chip{left:0;bottom:1%;padding:9px 12px}
- .step{min-height:0}
- .step-illustration{margin:8px auto 10px}
-}
-@media(prefers-reduced-motion:reduce){.hero-illustration,.hero-floating-card,.step{animation:none;transition:none}.step:hover{transform:none}}
+.step{position:relative;min-height:250px;overflow:hidden;border:1px solid #d8e8fb;border-radius:20px;background:linear-gradient(145deg,#fff,#f0f7ff);box-shadow:0 6px 0 #dceaff,0 15px 30px #164b8b12;transition:transform .2s ease,box-shadow .2s ease}
+.step:hover{transform:translateY(-5px);box-shadow:0 9px 0 #d4e5fa,0 22px 38px #164b8b20}
+.step>span{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#238cff,#0758d5);color:#fff;box-shadow:0 4px 0 #06449f}
+.step-illustration{display:block;width:112px;height:84px;margin:10px auto 14px;filter:drop-shadow(0 8px 5px #164b8b20)}
+.notice{border:1px solid #d4e6fb;border-radius:14px;background:#ffffffd9;box-shadow:0 8px 22px #124d9414;padding:12px 15px}
+#memberDashboard .member-card,.advertiser-application{border:1px solid #d6e7ff;border-radius:22px;box-shadow:0 8px 0 #dceaff,0 20px 40px #124d9414}
+footer{background:linear-gradient(120deg,#0649b5,#087be8);color:#fff}
+@keyframes moraasa-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:700px){.hero{overflow:hidden}.hero-art{min-height:300px;margin:0 -8px}.hero-illustration{width:min(100%,430px)}.hero-glow-one{width:260px;height:260px;right:8%}.hero-glow-two{width:170px;height:170px;right:23%}.hero-floating-card{right:0;top:2%;padding:10px 12px}.hero-brand-chip{left:0;bottom:1%;padding:9px 12px}.step{min-height:0}.step-illustration{margin:8px auto 10px}.auth-card{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.hero-illustration,.hero-floating-card,.step,.primary-button{animation:none;transition:none}.step:hover,.primary-button:hover{transform:none}}
