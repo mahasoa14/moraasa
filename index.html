@@ -14,6 +14,7 @@
   <meta name="description" content="MoraAsa — sehatra mampifandray olona amin'ny asa an-tserasera eto Madagasikara.">
   <title>MoraAsa — Asa mora, dingana mazava</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="visual-refresh.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="app.js" defer></script>
@@ -60,9 +61,23 @@
         <p class="notice" data-i18n="notice">Ny vidéo dia miseho rehefa voamarina ny fandoavana sy nankatoavin’ny Super Admin ny campagne.</p>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="circle circle-one"></div><div class="circle circle-two"></div>
-        <div class="task-card"><span class="task-check">✓</span><div><strong data-i18n="sampleTask">Asa vita</strong><small data-i18n="sampleDesc">Dingana iray isaky ny mandeha</small></div></div>
-        <div class="phone-card"><span>✦</span><strong>MoraAsa</strong><small>Madagasikara</small></div>
+        <div class="hero-glow hero-glow-one"></div><div class="hero-glow hero-glow-two"></div>
+        <svg class="hero-illustration" viewBox="0 0 560 430" focusable="false">
+          <defs><linearGradient id="heroScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f7ed"/><stop offset="1" stop-color="#b9e5cf"/></linearGradient><linearGradient id="heroPhone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#116c55"/><stop offset="1" stop-color="#064735"/></linearGradient></defs>
+          <ellipse cx="286" cy="374" rx="205" ry="25" fill="#0b6b53" opacity=".10"/>
+          <rect x="66" y="70" width="360" height="245" rx="25" fill="#fff" stroke="#d8eae0" stroke-width="3" transform="rotate(-5 246 192)"/>
+          <rect x="87" y="91" width="318" height="199" rx="15" fill="url(#heroScreen)" transform="rotate(-5 246 192)"/>
+          <path d="M93 255 Q165 190 224 236 T405 210 L405 286 L93 286Z" fill="#8bcba7"/><path d="M93 270 Q165 225 226 257 T405 239 L405 290 L93 290Z" fill="#4b9c78"/>
+          <circle cx="332" cy="139" r="25" fill="#f4c66b"/><rect x="205" y="156" width="74" height="74" rx="24" fill="#fff" opacity=".95"/><path d="M235 177 L235 210 L260 193Z" fill="#0b7659"/>
+          <path d="M42 319 L450 283 L479 308 Q482 316 470 320 L62 356 Q49 358 42 347Z" fill="#d8e7de"/>
+          <rect x="300" y="40" width="170" height="315" rx="29" fill="url(#heroPhone)" stroke="#fff" stroke-width="8"/><rect x="314" y="68" width="142" height="257" rx="17" fill="#f8fcf9"/><rect x="361" y="51" width="48" height="5" rx="3" fill="#a8d9bf"/>
+          <circle cx="385" cy="122" r="36" fill="#d8f0e1"/><path d="M370 126 Q385 96 400 126 Q396 147 385 149 Q374 146 370 126Z" fill="#398d68"/><path d="M356 181 Q385 153 414 181 L414 204 L356 204Z" fill="#8bcba7"/>
+          <rect x="333" y="220" width="104" height="10" rx="5" fill="#d7e8dd"/><rect x="333" y="239" width="79" height="8" rx="4" fill="#e5eee8"/><rect x="333" y="266" width="104" height="34" rx="10" fill="#0b6b53"/><path d="M352 282 L361 291 L378 274" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="110" cy="91" r="26" fill="#f4c66b" stroke="#fff" stroke-width="6"/><path d="M103 91 L109 98 L120 83" fill="none" stroke="#6b4b13" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="474" cy="366" r="24" fill="#f4c66b"/><path d="M474 351 L478 361 L489 362 L481 370 L483 381 L474 375 L464 381 L466 370 L458 362 L469 361Z" fill="#fff"/>
+        </svg>
+        <div class="hero-floating-card"><span class="hero-check">✓</span><span><strong data-i18n="sampleTask">Asa vita</strong><small data-i18n="sampleDesc">Dingana iray isaky ny mandeha</small></span></div>
+        <div class="hero-brand-chip"><span class="brand-mark">M</span><span><strong>MoraAsa</strong><small>Madagasikara</small></span></div>
       </div>
     </section>
 
@@ -259,9 +274,9 @@
         <h2 data-i18n="stepsTitle">Ahoana no fiasany?</h2>
       </div>
       <div class="steps">
-        <article class="step"><span>01</span><h3 data-i18n="step1Title">Mamorona kaonty</h3><p data-i18n="step1Text">Misoratra amin’ny anaranao sy tenimiafinao, tsy mila mandoa vola.</p></article>
-        <article class="step"><span>02</span><h3 data-i18n="step2Title">Mijery vidéo</h3><p data-i18n="step2Text">Mijery vidéo 15 segondra ary misafidy réaction iray.</p></article>
-        <article class="step"><span>03</span><h3 data-i18n="step3Title">Mahazo valisoa</h3><p data-i18n="step3Text">Voarakitra ho azy ny valisoa ary afaka mangataka retrait amin’ny MVola na Airtel Money.</p></article>
+        <article class="step"><span>01</span><svg class="step-illustration" viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="39" fill="#e2f4e9"/><circle cx="60" cy="31" r="14" fill="#8bcba7"/><path d="M32 72 Q34 48 60 48 Q86 48 88 72Z" fill="#27845f"/><rect x="78" y="10" width="29" height="29" rx="9" fill="#f5c96d"/><path d="M85 24 L91 30 L101 18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 data-i18n="step1Title">Mamorona kaonty</h3><p data-i18n="step1Text">Misoratra amin’ny nomerao finday sy tenimiafinao.</p></article>
+        <article class="step"><span>02</span><svg class="step-illustration" viewBox="0 0 120 90" aria-hidden="true"><rect x="13" y="8" width="94" height="72" rx="17" fill="#e2f4e9"/><rect x="23" y="17" width="74" height="54" rx="10" fill="#27845f"/><path d="M51 30 L51 59 L76 44Z" fill="#fff"/><circle cx="91" cy="17" r="10" fill="#f5c96d"/></svg><h3 data-i18n="step2Title">Mijery vidéo</h3><p data-i18n="step2Text">Mijery vidéo 15 segondra ary misafidy réaction iray.</p></article>
+        <article class="step"><span>03</span><svg class="step-illustration" viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="39" fill="#e2f4e9"/><circle cx="60" cy="45" r="25" fill="#f5c96d"/><path d="M67 28 Q48 23 47 39 Q46 49 61 51 Q76 53 73 65 Q69 77 49 68" fill="none" stroke="#8a641e" stroke-width="5" stroke-linecap="round"/><path d="M60 16 L60 74" stroke="#8a641e" stroke-width="3" stroke-linecap="round"/><path d="M91 15 L95 25 L106 26 L98 34 L100 45 L91 39 L81 45 L83 34 L75 26 L86 25Z" fill="#27845f"/></svg><h3 data-i18n="step3Title">Mahazo valisoa</h3><p data-i18n="step3Text">Voarakitra ho azy ny valisoa ary afaka mangataka retrait amin’ny MVola na Airtel Money.</p></article>
       </div>
     </section>
 
