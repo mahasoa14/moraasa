@@ -45,3 +45,13 @@
 .vip-admin-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end;margin:14px 0}
 #vipMemberSection,#vipAdminSection{margin-top:20px}
 #vipMemberMessage,#vipAdminPlanMessage,#vipAdminPaymentMessage{margin:8px 0}
+
+
+/* Compact dashboard navigation */
+.dashboard-nav{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:10px 0 14px;margin:0 0 8px;border-bottom:1px solid #e6eee9;scrollbar-width:thin}
+.dashboard-nav a{flex:0 0 auto;padding:9px 13px;border:1px solid #dce8e2;border-radius:999px;background:#f8fbf9;color:#31564a;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.dashboard-nav a:hover,.dashboard-nav a:focus-visible{background:#e5f3eb;border-color:#9acbb0;color:#0b6b53;outline:none}
+.admin-dashboard-nav{margin-top:22px}
+.member-tasks,.admin-members{scroll-margin-top:90px}
+.admin-members{margin-top:22px;padding-top:18px}
+@media(max-width:600px){.dashboard-nav{margin-left:-4px;margin-right:-4px;padding-left:4px;padding-right:4px}.dashboard-nav a{font-size:12px;padding:9px 11px}.member-card,.admin-panel{padding:18px}}
