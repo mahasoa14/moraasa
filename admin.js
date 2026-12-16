@@ -124,12 +124,54 @@
       const active=row.account_status==="active";
       pill.className="admin-status"+(active?"":" inactive");
       pill.textContent=row.account_status==="active"?words.active:row.account_status==="inactive"?words.inactive:words.unknown;
-      state.append(pill);tr.append(name,id,state);tableBody.append(tr);
+      state.append(pill);
+      const actions=document.createElement("td");
+      const reset=document.createElement("button");
+      reset.type="button";reset.className="secondary-button";
+      reset.textContent="Hanova tenimiafina";
+      reset.addEventListener("click",()=>resetMemberPassword(row,reset));
+      actions.append(reset);
+      tr.append(name,id,state,actions);tableBody.append(tr);
     });
     if(memberRows.length===0) showListMessage(words.noMembers);
     else if(filtered.length===0) showListMessage(words.noMatch);
     else { listMessage.hidden=true; listMessage.classList.remove("error"); }
   }
+  async function resetMemberPassword(row,button){
+    if(!client||!activeAdminId)return;
+    const label=row.full_name||"ity mpikambana ity";
+    if(!window.confirm("Hanova ny tenimiafin'i "+label+" ve ianao? Hamarino aloha fa io olona io no nangataka fanampiana."))return;
+    let newPassword=window.prompt("Ampidiro ny tenimiafina vonjimaika vaovao (8–72 tarehintsoratra). Aza ampiasaina amin'ny kaonty hafa.");
+    if(newPassword===null)return;
+    if(newPassword.length<8||newPassword.length>72){
+      showListMessage("Tokony ho 8–72 tarehintsoratra ny tenimiafina vaovao.",true);return;
+    }
+    const confirmation=window.prompt("Ampidiro fanindroany ilay tenimiafina vaovao hanamarinana azy.");
+    if(confirmation===null)return;
+    if(newPassword!==confirmation){
+      newPassword="";showListMessage("Tsy mitovy ny tenimiafina roa nampidirina.",true);return;
+    }
+    button.disabled=true;
+    showListMessage("Ovaina ny tenimiafin'i "+label+"...");
+    try{
+      const {data,error}=await client.functions.invoke("admin-reset-member-password",{
+        body:{user_id:row.id,new_password:newPassword}
+      });
+      if(error){
+        let detail=error.message||"Hadisoana tsy fantatra.";
+        try{const response=error.context;if(response&&typeof response.clone==="function"){const payload=await response.clone().json();detail=payload?.error||payload?.message||detail;}}catch(_){}
+        throw new Error(detail);
+      }
+      if(data?.error)throw new Error(data.error);
+      showListMessage("Vita ny fanovana tenimiafin'i "+label+". Ampitao aminy amin'ny fomba azo antoka ilay tenimiafina vonjimaika, ary asao izy hanova izany rehefa tafiditra.");
+    }catch(error){
+      showListMessage("Tsy nahomby ny fanovana tenimiafina: "+(error?.message||"Hadisoana tsy fantatra."),true);
+    }finally{
+      newPassword="";
+      button.disabled=false;
+    }
+  }
+
   async function loadMembers() {
     if(!client||!listMessage) return;
     if(refreshButton) refreshButton.disabled=true;

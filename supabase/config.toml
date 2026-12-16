@@ -1,2 +1,5 @@
 [functions.member-auth]
 verify_jwt = false
+
+[functions.admin-reset-member-password]
+verify_jwt = true
