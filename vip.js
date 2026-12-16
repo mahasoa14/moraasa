@@ -125,7 +125,13 @@
       client.from("vip_payments").select("id,member_id,amount,payment_method,sender_name,sender_phone,transaction_reference,proof_path,status,created_at,vip_plans(name)").eq("status","pending").order("created_at")
     ]);
     plansNode.replaceChildren();
-    (plans.data||[]).slice().sort((a,b)=>{\n      const tierA=Number((String(a.name).match(/^V(\\d+)/i)||[])[1]||0);\n      const tierB=Number((String(b.name).match(/^V(\\d+)/i)||[])[1]||0);\n      if(tierA&&tierB&&tierA!==tierB)return tierA-tierB;\n      if(tierA!==tierB)return tierB-tierA;\n      return Number(a.price_ariary)-Number(b.price_ariary);\n    }).forEach(p=>{
+    (plans.data||[]).slice().sort((a,b)=>{
+      const tierA=Number((String(a.name).match(/^V(\d+)/i)||[])[1]||0);
+      const tierB=Number((String(b.name).match(/^V(\d+)/i)||[])[1]||0);
+      if(tierA&&tierB&&tierA!==tierB)return tierA-tierB;
+      if(tierA!==tierB)return tierB-tierA;
+      return Number(a.price_ariary)-Number(b.price_ariary);
+    }).forEach(p=>{
       const line=el("div",undefined,"vip-admin-plan");
       line.append(el("span",p.name+" — "+Number(p.price_ariary).toLocaleString()+" Ar / 90 andro · "+Number(p.daily_video_limit||5)+" vidéo/andro"));
       const toggle=el("button",p.is_active?t().disabled:t().enable,"secondary-button");toggle.type="button";
