@@ -163,7 +163,7 @@
         throw new Error(detail);
       }
       if(data?.error)throw new Error(data.error);
-      showListMessage("Vita ny fanovana tenimiafin'i "+label+". Ampitao aminy amin'ny fomba azo antoka ilay tenimiafina vonjimaika, ary asao izy hanova izany rehefa tafiditra.");
+      showListMessage("Vita ny fanovana tenimiafin'i "+label+". Ampitao amin'ny tompony amin'ny fomba azo antoka ilay tenimiafina vaovao; aza alefa amin'olona hafa.");
     }catch(error){
       showListMessage("Tsy nahomby ny fanovana tenimiafina: "+(error?.message||"Hadisoana tsy fantatra."),true);
     }finally{
