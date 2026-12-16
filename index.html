@@ -124,6 +124,18 @@
         <button type="button" class="text-button" id="resetPassword" hidden>Adino ny tenimiafina?</button>
         <p id="authMessage" class="auth-message" role="status" aria-live="polite" data-i18n="authReady">Ampidiro ny nomerao finday sy ny tenimiafinao.</p>
       </div>
+    <div class="auth-card admin-login-card" id="adminLoginCard">
+        <h3>Fidirana Super Admin</h3>
+        <p>Ho an'ny mpitantana ihany: ampiasao ny mailaka sy ny tenimiafinao.</p>
+        <form id="adminLoginForm">
+          <label for="adminLoginEmail">Adiresy mailaka</label>
+          <input id="adminLoginEmail" type="email" autocomplete="username" required>
+          <label for="adminLoginPassword">Mot de passe</label>
+          <input id="adminLoginPassword" type="password" autocomplete="current-password" required>
+          <button class="primary-button auth-submit" id="adminLoginSubmit" type="submit">Hiditra amin'ny Super Admin</button>
+        </form>
+        <p id="adminLoginMessage" class="auth-message" role="status" aria-live="polite">Fidirana manokana ho an'ny Super Admin.</p>
+      </div>
     </section>
 
     <section class="member-section" id="memberDashboard" hidden>
