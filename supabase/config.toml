@@ -3,3 +3,6 @@ verify_jwt = false
 
 [functions.admin-reset-member-password]
 verify_jwt = true
+
+[functions.admin-delete-test-members]
+verify_jwt = true
