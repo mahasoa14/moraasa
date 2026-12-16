@@ -10,6 +10,7 @@
   const searchInput = document.querySelector("#memberSearch");
   const statusFilter = document.querySelector("#memberStatusFilter");
   const refreshButton = document.querySelector("#refreshMembers");
+  const deleteTestMembersButton = document.querySelector("#deleteTestMembers");
   let memberRows = [];
   let renderVersion = 0;
   let advertiserRows = [];
@@ -169,6 +170,36 @@
     }finally{
       newPassword="";
       button.disabled=false;
+    }
+  }
+
+  async function deleteAllTestMembers(){
+    if(!client||!activeAdminId||!deleteTestMembersButton)return;
+    const first=window.confirm("Hamafa ny kaonty MPikambana rehetra (role=member) ve ianao? Voafafa miaraka amin'izany ny mombamomba azy sy ny angona mifamatotra aminy. Tsy azo averina ity hetsika ity. Tsy voakitika ny Super Admin, Annonceurs, campagnes ary VIP.");
+    if(!first)return;
+    const phrase=window.prompt("Mba hanamafisana, soraty marina ity teny ity: FAFAO_MPIKAMBANA_FITSAPANA");
+    if(phrase!=="FAFAO_MPIKAMBANA_FITSAPANA") {
+      showListMessage("Nofoanana ny famafana: tsy nifanaraka ny fanamafisana.",true);
+      return;
+    }
+    deleteTestMembersButton.disabled=true;
+    showListMessage("Fafàna ireo kaonty mpikambana fitsapana...");
+    try{
+      const {data,error}=await client.functions.invoke("admin-delete-test-members",{
+        body:{confirmation:"FAFAO_MPIKAMBANA_FITSAPANA"}
+      });
+      if(error){
+        let detail=error.message||"Hadisoana tsy fantatra.";
+        try{const response=error.context;if(response&&typeof response.clone==="function"){const payload=await response.clone().json();detail=payload?.error||payload?.message||detail;}}catch(_){}
+        throw new Error(detail);
+      }
+      if(data?.error)throw new Error(data.error);
+      showListMessage((data?.message||"Vita.")+" Isany voafafa: "+(data?.deleted??0)+".");
+      await loadMembers();
+    }catch(error){
+      showListMessage("Tsy nahomby ny famafana: "+(error?.message||"Hadisoana tsy fantatra."),true);
+    }finally{
+      deleteTestMembersButton.disabled=false;
     }
   }
 
@@ -606,6 +637,7 @@
   searchInput?.addEventListener("input",renderMemberRows);
   statusFilter?.addEventListener("change",renderMemberRows);
   refreshButton?.addEventListener("click",loadMembers);
+  deleteTestMembersButton?.addEventListener("click",deleteAllTestMembers);
   document.querySelector("#refreshAdvertisers")?.addEventListener("click",loadAdvertisers);
   document.querySelector("#refreshCampaigns")?.addEventListener("click",loadCampaigns);
   document.querySelector("#refreshAdminTasks")?.addEventListener("click",loadAdminTasks);
