@@ -1,0 +1,36 @@
+name: Deploy MoraAsa member authentication
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "supabase/functions/member-auth/**"
+      - "supabase/config.toml"
+      - ".github/workflows/deploy-member-auth.yml"
+
+jobs:
+  deploy:
+    if: ${{ secrets.SUPABASE_ACCESS_TOKEN != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Deploy member-auth Edge Function
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy member-auth --project-ref uftsoodrguqcssjnvwuz --no-verify-jwt
+
+  missing-secret:
+    if: ${{ secrets.SUPABASE_ACCESS_TOKEN == '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain required setup
+        run: |
+          echo "::warning::Supabase function was not deployed because the GitHub Actions secret SUPABASE_ACCESS_TOKEN is missing."
+          echo "Add SUPABASE_ACCESS_TOKEN under GitHub repository Settings > Secrets and variables > Actions, then run this workflow again."
