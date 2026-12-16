@@ -52,6 +52,22 @@ function normalizeMadagascarPhone(value) {
   return "+" + digits;
 }
 
+async function getMemberAuthErrorMessage(error, data) {
+  if (data?.error) return data.error;
+  // Supabase FunctionsHttpError keeps the actual HTTP response in error.context.
+  try {
+    const response = error?.context;
+    if (response && typeof response.clone === "function") {
+      const payload = await response.clone().json();
+      if (payload?.error) return payload.error;
+      if (payload?.message) return payload.message;
+    }
+  } catch (_) {
+    // Fall back to the SDK message when the response has no JSON body.
+  }
+  return error?.message || "Hadisoana tsy fantatra.";
+}
+
 document.querySelector("#authForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!supabaseClient) { showAuthMessage("Tsy tafapetraka ny fifandraisana amin'ny Supabase. Hamarino ny internet sy ny config.", true); return; }
@@ -74,7 +90,7 @@ document.querySelector("#authForm").addEventListener("submit", async (event) => 
       const { data, error } = await supabaseClient.functions.invoke("member-auth", {
         body: { action: "signup", full_name: fullName, phone, password }
       });
-      if (error) throw new Error(data?.error || error.message);
+      if (error) throw new Error(await getMemberAuthErrorMessage(error, data));
       if (data?.error) throw new Error(data.error);
       // Rehefa voaforona ny kaonty dia andramana avy hatrany ny fidirana,
       // mba tsy hijanona eo amin'ny pejy fisoratana anarana ny mpikambana.
