@@ -34,7 +34,9 @@ function updateAuthMode() {
   document.querySelector("#authLoginPhone").required = authMode === "login";
   document.querySelector("#confirmPasswordField").hidden = authMode !== "signup";
   document.querySelector("#authConfirmPassword").required = authMode === "signup";
-  document.querySelector("#resetPassword").hidden = true;
+  document.querySelector("#resetPassword").hidden = authMode !== "login";
+  document.querySelector("#passwordResetForm").hidden = true;
+  document.querySelector("#authForm").hidden = false;
   document.querySelector("#authPassword").autocomplete = authMode === "signup" ? "new-password" : "current-password";
 }
 
@@ -50,6 +52,22 @@ function normalizeMadagascarPhone(value) {
   if (digits.startsWith("0") && digits.length === 10) digits = "261" + digits.slice(1);
   if (!digits.startsWith("261") && digits.length >= 9 && digits.length <= 12) digits = "261" + digits;
   return "+" + digits;
+}
+
+async function getMemberAuthErrorMessage(error, data) {
+  if (data?.error) return data.error;
+  // Supabase FunctionsHttpError keeps the actual HTTP response in error.context.
+  try {
+    const response = error?.context;
+    if (response && typeof response.clone === "function") {
+      const payload = await response.clone().json();
+      if (payload?.error) return payload.error;
+      if (payload?.message) return payload.message;
+    }
+  } catch (_) {
+    // Fall back to the SDK message when the response has no JSON body.
+  }
+  return error?.message || "Hadisoana tsy fantatra.";
 }
 
 document.querySelector("#authForm").addEventListener("submit", async (event) => {
@@ -74,7 +92,7 @@ document.querySelector("#authForm").addEventListener("submit", async (event) => 
       const { data, error } = await supabaseClient.functions.invoke("member-auth", {
         body: { action: "signup", full_name: fullName, phone, password }
       });
-      if (error) throw new Error(data?.error || error.message);
+      if (error) throw new Error(await getMemberAuthErrorMessage(error, data));
       if (data?.error) throw new Error(data.error);
       // Rehefa voaforona ny kaonty dia andramana avy hatrany ny fidirana,
       // mba tsy hijanona eo amin'ny pejy fisoratana anarana ny mpikambana.
@@ -85,7 +103,7 @@ document.querySelector("#authForm").addEventListener("submit", async (event) => 
         authMode = "login";
         updateAuthMode();
         document.querySelector("#authLoginPhone").value = phoneInput;
-        throw new Error("Voaforona ny kaonty, saingy tsy tafiditra ho azy. Miverena amin'ny Hiditra ary ampiasao ilay nomerao sy tenimiafinao. Antsipiriany: " + loginError.message);
+        throw new Error("Voaforona ny kaonty, saingy tsy tafiditra ho azy. Miverena amin'ny Hiditra ary ampiasao ilay nomerao sy tenimiafinao. Antsipiriany: " + await getMemberAuthErrorMessage(loginError, loginData));
       }
       if (!loginData?.session) {
         authMode = "login";
@@ -100,7 +118,7 @@ document.querySelector("#authForm").addEventListener("submit", async (event) => 
       const { data, error } = await supabaseClient.functions.invoke("member-auth", {
         body: { action: "login", phone, password }
       });
-      if (error) throw new Error(data?.error || error.message);
+      if (error) throw new Error(await getMemberAuthErrorMessage(error, data));
       if (data?.error) throw new Error(data.error);
       if (!data?.session) throw new Error("Tsy nahazo session fidirana.");
       const { error: sessionError } = await supabaseClient.auth.setSession(data.session);
@@ -113,7 +131,92 @@ document.querySelector("#authForm").addEventListener("submit", async (event) => 
     button.disabled = false;
   }
 });
-document.querySelector("#resetPassword").addEventListener("click", () => {});
+const resetButton = document.querySelector("#resetPassword");
+const resetForm = document.querySelector("#passwordResetForm");
+const resetCodeFields = document.querySelector("#resetCodeFields");
+let resetPhoneE164 = "";
+resetButton.addEventListener("click", () => {
+  if (authMode !== "login") return;
+  const enteredPhone = document.querySelector("#authLoginPhone").value.trim();
+  document.querySelector("#resetPhone").value = enteredPhone;
+  document.querySelector("#authForm").hidden = true;
+  resetForm.hidden = false;
+  resetCodeFields.hidden = true;
+  showAuthMessage("Ampidiro ny nomerao finday handefasana kaody SMS.");
+});
+document.querySelector("#cancelPasswordReset").addEventListener("click", () => {
+  resetForm.hidden = true;
+  document.querySelector("#authForm").hidden = false;
+  showAuthMessage(translations[currentLanguage].authReady);
+});
+document.querySelector("#sendResetCode").addEventListener("click", async () => {
+  const button = document.querySelector("#sendResetCode");
+  const rawPhone = document.querySelector("#resetPhone").value.trim();
+  resetPhoneE164 = normalizeMadagascarPhone(rawPhone);
+  if (!/^\\+261\\d{9}$/.test(resetPhoneE164)) {
+    showAuthMessage("Tsy mety ny nomerao. Ohatra: 034 00 000 00.", true);
+    return;
+  }
+  if (!supabaseClient) {
+    showAuthMessage("Tsy tafapetraka ny fifandraisana amin'ny Supabase.", true);
+    return;
+  }
+  button.disabled = true;
+  showAuthMessage("Mandefa kaody SMS. Andraso kely...");
+  try {
+    const { error } = await supabaseClient.auth.signInWithOtp({
+      phone: resetPhoneE164,
+      options: { shouldCreateUser: false, channel: "sms" }
+    });
+    if (error) throw error;
+    resetCodeFields.hidden = false;
+    showAuthMessage("Nalefa ny fangatahana kaody SMS. Jereo ny hafatra amin’ny findainao.");
+  } catch (error) {
+    showAuthMessage("Tsy afaka nandefa kaody SMS: " + (error?.message || "Hadisoana tsy fantatra."), true);
+  } finally {
+    button.disabled = false;
+  }
+});
+resetForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const token = document.querySelector("#resetOtp").value.trim();
+  const newPassword = document.querySelector("#resetNewPassword").value;
+  const confirmPassword = document.querySelector("#resetConfirmPassword").value;
+  const button = document.querySelector("#confirmPasswordReset");
+  if (!resetPhoneE164 || !token) {
+    showAuthMessage("Ampidiro aloha ny kaody SMS.", true);
+    return;
+  }
+  if (newPassword.length < 8) {
+    showAuthMessage("Tokony ho 8 tarehintsoratra farafahakeliny ny tenimiafina vaovao.", true);
+    return;
+  }
+  if (newPassword !== confirmPassword) {
+    showAuthMessage("Tsy mitovy ny tenimiafina vaovao sy ny fanamafisana azy.", true);
+    return;
+  }
+  button.disabled = true;
+  showAuthMessage("Manamarina ny kaody ary manova ny tenimiafina...");
+  try {
+    const { error: verifyError } = await supabaseClient.auth.verifyOtp({
+      phone: resetPhoneE164, token, type: "sms"
+    });
+    if (verifyError) throw verifyError;
+    const { error: updateError } = await supabaseClient.auth.updateUser({ password: newPassword });
+    if (updateError) throw updateError;
+    await supabaseClient.auth.signOut();
+    resetForm.reset();
+    resetCodeFields.hidden = true;
+    resetForm.hidden = true;
+    document.querySelector("#authForm").hidden = false;
+    document.querySelector("#authLoginPhone").value = resetPhoneE164;
+    showAuthMessage("Vita ny fanovana tenimiafina. Midira amin’ny nomerao sy ny tenimiafina vaovao.");
+  } catch (error) {
+    showAuthMessage("Tsy nahomby ny fanarenana: " + (error?.message || "Hadisoana tsy fantatra."), true);
+  } finally {
+    button.disabled = false;
+  }
+});
 
 const adminLoginForm = document.querySelector("#adminLoginForm");
 adminLoginForm?.addEventListener("submit", async (event) => {
