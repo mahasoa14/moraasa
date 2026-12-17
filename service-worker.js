@@ -1,9 +1,12 @@
-const CACHE_NAME = "moraasa-pwa-v15";
+const CACHE_NAME = "moraasa-pwa-v16";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/style.css",
   "/visual-refresh.css",
+  "/moraasa-blue-rewards.css",
+  "/moraasa-3d-depth.css",
+  "/moraasa-vip-fintech.css",
   "/images/moraasa-home-hero.webp",
   "/app.js",
   "/member.js",
@@ -50,6 +53,21 @@ self.addEventListener("fetch", (event) => {
         }
         return response;
       }).catch(() => caches.match("/index.html"))
+    );
+    return;
+  }
+
+  // Alaina avy amin'ny tambajotra aloha ny CSS sy JavaScript mba tsy hampisehoana
+  // endrika na kaody tranainy rehefa misy fanavaozana vaovao.
+  if (url.pathname.endsWith(".css") || url.pathname.endsWith(".js")) {
+    event.respondWith(
+      fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      }).catch(() => caches.match(request))
     );
     return;
   }
