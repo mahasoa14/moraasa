@@ -19,7 +19,7 @@ Deno.serve(async (req: Request) => {
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!url || !serviceKey) return reply(500, { error: "Configuration serveur incomplète." });
 
-  const match = (req.headers.get("Authorization") || "").match(/^Bearer\\s+(.+)$/i);
+  const match = (req.headers.get("Authorization") || "").match(/^Bearer\s+(.+)$/i);
   if (!match) return reply(401, { error: "Midira amin'ny kaonty Super Admin aloha." });
 
   let body: { confirmation?: string; dry_run?: boolean };
@@ -78,37 +78,51 @@ Deno.serve(async (req: Request) => {
     });
   }
 
-  const { data: members, error: membersError } = await admin
+  // Strict allowlist: delete only the three test accounts identified by the
+  // visible UUID prefixes. Never delete every member account.
+  const targetPrefixes = ["43fdf663", "e680b76c", "a253c686"];
+  const { data: allMembers, error: membersError } = await admin
     .from("profiles")
     .select("id, full_name, role")
     .eq("role", "member")
-    .limit(21);
+    .limit(1000);
   if (membersError) {
     console.error("MoraAsa cleanup member lookup failed:", membersError.message);
     return reply(500, { error: "Tsy afaka namaky ny lisitry ny mpikambana." });
   }
-  if ((members || []).length > 20) {
+
+  const targets = targetPrefixes.map((prefix) => {
+    const matches = (allMembers || []).filter((member) =>
+      member.role === "member" && member.id.startsWith(prefix)
+    );
+    return { prefix, member: matches.length === 1 ? matches[0] : null, matches: matches.length };
+  });
+  const unresolved = targets.filter((target) => target.matches !== 1);
+  if (unresolved.length) {
     return reply(409, {
-      error: "Mihoatra ny 20 ny kaonty mpikambana. Natsahatra ny famafana mba hisorohana fahadisoana.",
+      error: "Tsy voamarina mazava ireo kaonty fitsapana telo. Tsy nisy kaonty voafafa.",
+      diagnostic: { stage: "test_member_allowlist", unresolved: unresolved.map(({ prefix, matches }) => ({ prefix, matches })) },
     });
+  }
+
+  const members = targets.map((target) => target.member!).filter((member) =>
+    member.role === "member" && member.id !== caller.user.id
+  );
+  if (members.length !== 3) {
+    return reply(409, { error: "Tsy mifanaraka amin'ireo kaonty fitsapana telo ny lisitra. Tsy nisy kaonty voafafa." });
   }
 
   if (body.dry_run === true) {
     return reply(200, {
       ok: true,
       dry_run: true,
-      eligible: (members || []).filter((member) => member.role === "member" && member.id !== caller.user.id).length,
-      message: "Voamarina ny zo Super Admin. Tsy nisy kaonty voafafa.",
+      eligible: members.length,
+      message: "Voamarina ireo kaonty fitsapana telo. Tsy nisy kaonty voafafa.",
     });
-  }
-
-  if (!members?.length) {
-    return reply(200, { ok: true, deleted: 0, message: "Tsy misy kaonty mpikambana hofafana." });
   }
 
   const deleted: string[] = [];
   for (const member of members) {
-    if (member.role !== "member" || member.id === caller.user.id) continue;
     const { error } = await admin.auth.admin.deleteUser(member.id);
     if (error) {
       console.error("MoraAsa test-member cleanup stopped:", member.id, error.message);
@@ -125,6 +139,6 @@ Deno.serve(async (req: Request) => {
   return reply(200, {
     ok: true,
     deleted: deleted.length,
-    message: "Voafafa ny kaonty mpikambana fitsapana.",
+    message: "Voafafa ireo kaonty fitsapana telo.",
   });
 });
