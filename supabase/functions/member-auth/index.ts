@@ -20,6 +20,23 @@ function normalizePhone(value: unknown): string {
   return /^261\d{9}$/.test(digits) ? "+" + digits : "";
 }
 
+// Internal, non-deliverable email identity. Members still use their phone number in the UI.
+// The reserved .invalid domain prevents messages from being sent to a real mailbox.
+function memberLoginEmail(phone: string): string {
+  return phone.replace(/\D/g, "") + "@members.moraasa.invalid";
+}
+
+async function findUserByPhone(admin: ReturnType<typeof createClient>, phone: string) {
+  for (let page = 1; page <= 10; page++) {
+    const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 1000 });
+    if (error) throw error;
+    const match = data.users.find((user) => user.phone === phone);
+    if (match) return match;
+    if (data.users.length < 1000) break;
+  }
+  return null;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return reply(405, { error: "Méthode non autorisée." });
@@ -49,7 +66,10 @@ Deno.serve(async (req: Request) => {
     if (fullName.length < 2 || fullName.length > 100) {
       return reply(400, { error: "Ampidiro ny anarana feno (2–100 tarehintsoratra)." });
     }
+    const email = memberLoginEmail(phone);
     const { data: created, error: createError } = await admin.auth.admin.createUser({
+      email,
+      email_confirm: true,
       phone,
       password,
       phone_confirm: true,
@@ -58,10 +78,10 @@ Deno.serve(async (req: Request) => {
     if (createError || !created.user) {
       const message = createError?.message || "Tsy afaka namorona kaonty.";
       const lowerMessage = message.toLowerCase();
-      const duplicate = lowerMessage.includes("already") || lowerMessage.includes("registered") || lowerMessage.includes("exists");
+      const duplicate = lowerMessage.includes("already") || lowerMessage.includes("registered") || lowerMessage.includes("exists") || lowerMessage.includes("unique");
       console.error("MoraAsa member-auth signup createUser failed:", message);
       return reply(duplicate ? 409 : 400, {
-        error: duplicate ? "Efa misy kaonty mampiasa io nomerao io." : message,
+        error: duplicate ? "Efa misy kaonty mampiasa io nomerao io." : "Tsy afaka namorona kaonty. Hamarino ny angona ary andramo indray.",
       });
     }
     // Update only full_name; preserve the existing role and account_status.
@@ -74,10 +94,65 @@ Deno.serve(async (req: Request) => {
   }
 
   if (action === "login") {
+    const email = memberLoginEmail(phone);
     const publicClient = createClient(supabaseUrl, anonKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
-    const { data: signedIn, error: signInError } = await publicClient.auth.signInWithPassword({ phone, password });
+
+    // Normal path: authenticate with the internal email identity while the member
+    // continues to enter their phone number in MoraAsa. No SMS provider is needed.
+    let { data: signedIn, error: signInError } = await publicClient.auth.signInWithPassword({ email, password });
+
+    // One-time compatibility path for accounts created before this change:
+    // attach the internal email identity to an existing phone-only MEMBER account.
+    if (signInError || !signedIn.session) {
+      try {
+        const existing = await findUserByPhone(admin, phone);
+        if (!existing) {
+          console.error("MoraAsa member-auth login failed:", signInError?.message || "Member not found");
+          return reply(401, { error: "Diso ny nomerao na ny tenimiafina." });
+        }
+
+        const { data: profile, error: profileError } = await admin
+          .from("profiles")
+          .select("role")
+          .eq("id", existing.id)
+          .maybeSingle();
+
+        if (profileError) {
+          console.error("MoraAsa member-auth profile lookup failed:", profileError.message);
+          return reply(500, { error: "Tsy afaka nanamarina ny kaonty. Andramo indray afaka kelikely." });
+        }
+        if (profile?.role !== "member") {
+          return reply(401, { error: "Diso ny nomerao na ny tenimiafina." });
+        }
+
+        // Never overwrite a real email address or alter a non-member account.
+        if (existing.email && existing.email.toLowerCase() !== email.toLowerCase()) {
+          console.error("MoraAsa member-auth migration skipped: member already has a separate email identity.");
+          return reply(401, { error: "Mifandraisa amin'ny Super Admin hanampy anao hiditra amin'ity kaonty ity." });
+        }
+
+        if (!existing.email) {
+          const { error: updateError } = await admin.auth.admin.updateUserById(existing.id, {
+            email,
+            email_confirm: true,
+          });
+          if (updateError) {
+            console.error("MoraAsa member-auth email identity setup failed:", updateError.message);
+            return reply(500, { error: "Tsy afaka nanomana ny fidirana. Andramo indray afaka kelikely." });
+          }
+        }
+
+        const retry = await publicClient.auth.signInWithPassword({ email, password });
+        signedIn = retry.data;
+        signInError = retry.error;
+      } catch (migrationError) {
+        console.error("MoraAsa member-auth compatibility login failed:", migrationError instanceof Error ? migrationError.message : "Unknown error");
+        return reply(500, { error: "Nisy olana tamin'ny fanomanana ny fidirana. Andramo indray afaka kelikely." });
+      }
+    }
+
     if (signInError || !signedIn.session) {
       console.error("MoraAsa member-auth login failed:", signInError?.message || "No session returned");
       return reply(401, { error: "Diso ny nomerao na ny tenimiafina." });
