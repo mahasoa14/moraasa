@@ -1,0 +1,66 @@
+/* VIP member experience: bright fintech cards; existing VIP logic and Supabase data remain unchanged. */
+#vipMemberSection,
+#vipAdminSection{
+  color:#173b72!important;
+  background:linear-gradient(145deg,#fafdff 0%,#edf5ff 58%,#f5f1ff 100%)!important;
+  border:1px solid #a9ccff!important;
+  border-radius:22px!important;
+  padding:clamp(16px,3vw,26px)!important;
+  box-shadow:inset 0 1px 0 #fff,0 7px 0 #c8dcfb,0 16px 32px #062b681f!important;
+}
+#vipMemberSection>h3,
+#vipAdminSection>h3{color:#0b4db3!important;font-size:clamp(21px,3vw,27px)!important;margin:0 0 8px!important}
+#vipMemberSection>p,
+#vipAdminSection>p{color:#4d6790!important;line-height:1.65}
+#vipMemberSection>h4,
+#vipAdminSection>h4{color:#164a98!important;font-size:16px!important;margin:20px 0 10px!important}
+#vipPlans{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(138px,1fr))!important;gap:12px!important;margin:12px 0 20px!important}
+#vipMemberSection .vip-plan-card{
+  position:relative!important;overflow:hidden!important;min-width:0!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  gap:7px!important;min-height:112px!important;margin:0!important;padding:17px 14px!important;
+  border:1px solid #8dc5ff!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#168bff 0%,#0758d5 62%,#5144d5 100%)!important;
+  color:#fff!important;text-align:left!important;
+  box-shadow:inset 0 1px 0 #ffffff80,0 5px 0 #06449f,0 12px 20px #0758d52b!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#vipMemberSection .vip-plan-card:before{content:"";position:absolute;right:-25px;top:-35px;width:95px;height:95px;border-radius:50%;background:#ffffff20}
+#vipMemberSection .vip-plan-card strong{position:relative;color:#fff!important;font-size:21px!important;font-weight:900!important;letter-spacing:.02em}
+#vipMemberSection .vip-plan-card p{position:relative;margin:0!important;color:#eff7ff!important;font-size:13px!important;font-weight:750!important;line-height:1.55!important}
+#vipMemberSection .vip-plan-card:hover{transform:translateY(-3px)!important;box-shadow:inset 0 1px 0 #ffffff90,0 7px 0 #06449f,0 17px 25px #0758d53b!important}
+#vipPaymentForm{
+  display:grid!important;gap:10px!important;margin-top:12px!important;padding:17px!important;
+  border:1px solid #c6dcff!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#fff,#f2f7ff)!important;
+  box-shadow:inset 0 1px 0 #fff,0 5px 14px #164b8b12!important;color:#173b72!important;
+}
+#vipPaymentForm .vip-field{gap:7px!important;margin:2px 0!important;color:#244a82!important}
+#vipPaymentForm .vip-field span{font-size:13px!important;font-weight:800!important;color:#244a82!important}
+#vipPaymentForm input,#vipPaymentForm select{
+  width:100%!important;min-height:44px!important;padding:11px 12px!important;
+  border:1px solid #bfd5f6!important;border-radius:11px!important;
+  background:#fff!important;color:#17345f!important;font:inherit!important;
+}
+#vipPaymentForm input:focus,#vipPaymentForm select:focus{outline:3px solid #168bff30!important;border-color:#168bff!important}
+#vipPaymentForm .vip-receiver{margin:2px 0!important;border:1px solid #b9d7ff!important;border-radius:12px!important;background:#eaf3ff!important;color:#17427f!important;line-height:1.6!important}
+#vipPaymentForm .primary-button{justify-self:start!important;color:#17305e!important}
+#vipMemberState,#vipMemberMessage,#vipAdminPlanMessage,#vipAdminPaymentMessage{
+  padding:11px 13px!important;border:1px solid #c9ddfb!important;border-radius:11px!important;
+  background:#eaf3ff!important;color:#244b83!important;line-height:1.6!important;
+}
+#vipMemberSection #vipMemberHistory{display:grid;gap:8px}
+#vipMemberHistory>p{margin:0;padding:11px 13px;border:1px solid #d7e5fa;border-radius:11px;background:#fff;color:#315681;font-size:13px;line-height:1.6}
+#vipAdminSection .vip-admin-plan{border:1px solid #c7dcfb!important;border-radius:12px!important;background:#fff!important;color:#234a80!important}
+#vipAdminSection .vip-admin-form .vip-field span{color:#244a82!important}
+#vipAdminSection .vip-admin-form input{min-height:42px;padding:10px;border:1px solid #bfd5f6;border-radius:10px;background:#fff;color:#17345f}
+#vipAdminSection .admin-member-table th{background:#eaf3ff;color:#244a82}
+#vipAdminSection .admin-member-table td{color:#234a80}
+@media(max-width:520px){
+  #vipPlans{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  #vipMemberSection .vip-plan-card{min-height:104px!important;padding:13px 11px!important}
+  #vipMemberSection .vip-plan-card strong{font-size:19px!important}
+  #vipMemberSection .vip-plan-card p{font-size:11px!important}
+  #vipPaymentForm{padding:13px!important}
+}
+@media(prefers-reduced-motion:reduce){#vipMemberSection .vip-plan-card{transition:none!important}#vipMemberSection .vip-plan-card:hover{transform:none!important}}
