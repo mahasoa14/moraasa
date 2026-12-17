@@ -30,7 +30,9 @@ async function findUserByPhone(admin: ReturnType<typeof createClient>, phone: st
   for (let page = 1; page <= 10; page++) {
     const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 1000 });
     if (error) throw error;
-    const match = data.users.find((user) => user.phone === phone);
+    // Supabase may store Madagascar phone values with or without the leading "+".
+    // Normalize both sides so legacy accounts such as "261344650227" are found.
+    const match = data.users.find((user) => normalizePhone(user.phone) === phone);
     if (match) return match;
     if (data.users.length < 1000) break;
   }
