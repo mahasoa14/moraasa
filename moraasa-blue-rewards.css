@@ -65,3 +65,20 @@ footer p{color:#e3efff}
  #memberDashboard .member-card{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.step,.primary-button{transition:none}.step:hover,.primary-button:hover{transform:none}}
+
+
+/* Member dashboard: five clear account areas, retaining existing data hooks. */
+#memberDashboard .member-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;margin-bottom:18px;border:1px solid #70c5ff;border-radius:18px;background:linear-gradient(145deg,#1e67b5,#123d82 62%,#302678);box-shadow:inset 0 2px 2px #ffffff45,0 6px 0 #04183f,0 13px 22px #020d2b70}
+#memberDashboard .member-heading .eyebrow{color:#9fe7ff;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+#memberDashboard .member-heading p{color:#e7f4ff;margin:6px 0 0}
+#memberDashboard .member-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 20px}
+#memberDashboard .member-stats article{min-width:0;padding:18px;border-radius:17px;text-align:left}
+#memberDashboard .member-stats article span{display:block;color:#e2f2ff;font-size:.9rem;font-weight:750}
+#memberDashboard .member-stats article strong{display:block;margin-top:8px;font-size:clamp(19px,3vw,27px);overflow-wrap:anywhere}
+#memberDashboard .member-tasks{margin:16px 0;padding:20px;border-radius:18px}
+#memberDashboard .member-tasks h3{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;font-size:1.2rem}
+#memberDashboard .member-count{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:30px;padding:0 9px;border-radius:999px;background:linear-gradient(145deg,#ffe18a,#ff9b24);color:#17305e;font-size:.9rem;font-weight:900;box-shadow:0 3px 0 #9e4c08}
+#memberDashboard .member-tasks>p{color:#e3f2ff;line-height:1.65}
+#memberDashboard .member-tasks[hidden]{display:none!important}
+@media(max-width:620px){#memberDashboard .member-heading{align-items:flex-start;padding:16px}#memberDashboard .member-stats{grid-template-columns:1fr 1fr;gap:10px}#memberDashboard .member-stats article{padding:14px}#memberDashboard .member-tasks{padding:15px;margin:12px 0}#memberDashboard .member-heading h2{font-size:1.35rem}}
+@media(max-width:380px){#memberDashboard .member-stats{grid-template-columns:1fr}}

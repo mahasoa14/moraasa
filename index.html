@@ -142,17 +142,17 @@
 
     <section class="member-section" id="memberDashboard" hidden>
       <div class="member-card">
-        <div class="member-heading"><div><span class="eyebrow" data-member-i18n="memberLabel">Kaontin’ny mpikambana</span><h2 data-member-i18n="welcome">Tongasoa eto MoraAsa</h2><p id="memberEmail"></p></div><button type="button" id="signOutButton" class="secondary-button" data-member-i18n="signOut">Hivoaka</button></div>
-        <div class="member-stats"><article><span data-member-i18n="accountStatus">Satan’ny kaonty</span><strong id="accountStatusValue">Mavitrika</strong></article><article><span data-member-i18n="taskStatus">Asa azo raisina</span><strong data-member-i18n="noTasks">Mbola tsy misy</strong></article><article><span data-member-i18n="rewardStatus">Valisoa voamarina</span><strong id="memberRewardTotal">0 Ar</strong></article></div>
-        <nav class="dashboard-nav" aria-label="Fizarana amin’ny kaonty"><a href="#memberTasksSection">Asa sy vidéo</a><a href="#memberRewardsSection">Valisoa</a><a href="#memberWithdrawalSection">Retrait</a></nav>
+        <div class="member-heading"><div><span class="eyebrow" data-member-i18n="profileTitle">Profil</span><h2 data-member-i18n="welcome">Tongasoa eto MoraAsa</h2><p id="memberEmail"></p></div><button type="button" id="signOutButton" class="secondary-button" data-member-i18n="signOut">Hivoaka</button></div>
+        <div class="member-stats"><article><span data-member-i18n="accountStatus">Satan’ny kaonty</span><strong id="accountStatusValue">Mavitrika</strong></article><article><span data-member-i18n="taskStatus">Asa azo raisina</span><strong id="memberPendingTaskCount">0</strong></article><article><span data-member-i18n="rewardStatus">Valisoa voamarina</span><strong id="memberRewardTotal">0 Ar</strong></article></div>
+        
         <section class="member-tasks" id="memberTasksSection" aria-labelledby="memberTasksTitle">
-          <h3 id="memberTasksTitle" data-member-i18n="availableTasksTitle">Asa azonao raisina</h3>
+          <h3 id="memberTasksTitle" data-member-i18n="pendingTasksTitle">Asa mbola tsy vita</h3>
           <p data-member-i18n="availableTasksIntro">Ireo asa natokana ho anao no hiseho eto.</p>
           <p id="memberTasksMessage" class="application-message" role="status" aria-live="polite"></p>
           <div id="memberTasksList"></div>
         </section>
         <section class="member-tasks" id="memberRewardsSection" aria-labelledby="myRewardsTitle">
-          <h3 id="myRewardsTitle" data-member-i18n="myRewardsTitle">Ny valisoako</h3>
+          <h3 id="myRewardsTitle" data-member-i18n="completedTasksTitle">Asa vita <span class="member-count" id="memberCompletedTaskCount">0</span></h3>
           <p id="memberRewardsMessage" class="application-message" role="status" aria-live="polite"></p>
           <div id="memberRewardsList"></div>
         </section>
