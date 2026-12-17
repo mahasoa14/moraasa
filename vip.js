@@ -24,6 +24,7 @@
     memberRoot=el("section",undefined,"member-tasks"); memberRoot.id="vipMemberSection";
     memberRoot.append(el("h3",t().title),el("p",t().intro));
     const state=el("p","", "application-message");state.id="vipMemberState";memberRoot.append(state);
+    const stagePanel=el("div",undefined,"member-stage-status");stagePanel.id="memberStageStatus";stagePanel.setAttribute("role","status");stagePanel.setAttribute("aria-live","polite");memberRoot.append(stagePanel);
     const plans=el("div");plans.id="vipPlans";memberRoot.append(el("h4",t().plans),plans);
     const form=el("form",undefined,"member-proof-form");form.id="vipPaymentForm";
     const planSelect=el("select");planSelect.required=true;planSelect.id="vipPlanSelect";
@@ -41,6 +42,7 @@
     const history=el("div");history.id="vipMemberHistory";memberRoot.append(history);
     const tasks=document.querySelector("#memberTasksSection");
     if(tasks?.parentNode)tasks.parentNode.insertBefore(memberRoot,tasks);else dashboard.append(memberRoot);
+    document.dispatchEvent(new CustomEvent("moraasa:vip-ready"));
     method.addEventListener("change",()=>renderReceiver());
     form.addEventListener("submit",async e=>{
       e.preventDefault();if(!currentUser)return;
