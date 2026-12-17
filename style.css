@@ -55,3 +55,6 @@
 .member-tasks,.admin-members{scroll-margin-top:90px}
 .admin-members{margin-top:22px;padding-top:18px}
 @media(max-width:600px){.dashboard-nav{margin-left:-4px;margin-right:-4px;padding-left:4px;padding-right:4px}.dashboard-nav a{font-size:12px;padding:9px 11px}.member-card,.admin-panel{padding:18px}}
+
+
+.member-stage-status{margin:22px 0 8px;padding:16px 18px;border:1px solid #c9dff8;border-radius:14px;background:linear-gradient(120deg,#eff6ff,#f8fbff);color:#24476f;font-size:13px;line-height:1.65}.member-stage-status[hidden]{display:none}.member-stage-status strong{display:block;color:#17477c;font-size:15px;margin-bottom:6px}.member-stage-status p{margin:5px 0}.stage-vip-link{display:inline-block;margin-top:8px;padding:9px 13px;border-radius:9px;background:#1769aa;color:#fff;text-decoration:none;font-weight:700}.member-proof-form button:disabled{opacity:.55;cursor:not-allowed}
