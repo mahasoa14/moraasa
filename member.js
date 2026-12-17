@@ -272,6 +272,13 @@ async function loadAdvertiserCampaigns(user){
   if(error){taskMessage.textContent=words().error+error.message;taskMessage.classList.add("error");return}
   taskMessage.textContent=words().proofSent;proofForm.remove();
  });
+ document.addEventListener("moraasa:vip-ready",async()=>{
+  if(!client)return;
+  const {data:{user}}=await client.auth.getUser();
+  if(!user)return;
+  const {data:profile,error}=await client.from("profiles").select("role,account_status,created_at").eq("id",user.id).maybeSingle();
+  if(!error&&profile?.role==="member"&&profile?.account_status==="active")await updateStageVipStatus(user,profile);
+ });
  lang?.addEventListener("change",()=>{translate();client.auth.getUser().then(({data})=>{if(data?.user)updateStageVipStatus(data.user,memberAccessState.profile);});});
  out?.addEventListener("click",async()=>{if(!client)return;out.disabled=true;const {error}=await client.auth.signOut();out.disabled=false;if(error)alert(error.message)});
  form?.addEventListener("submit",async(event)=>{
