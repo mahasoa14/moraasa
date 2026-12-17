@@ -5,7 +5,7 @@
   const lang = () => document.querySelector("#language")?.value || "mg";
   const text = {
     mg: {
-      heading:"Famatsiam-bola ny campagne", intro:"Alefaso amin'ny iray amin'ireto laharana ofisialin'ny MoraAsa ireto ny vola. Tsy mandeha ho azy ny fanamarinana.",
+      heading:"Famatsiam-bola ny campagne", intro:"Alefaso amin'ny iray amin'ireto laharana ofisialin'ny MoraAsa ireto ny vola. Tsy mandeha ho azy ny fanamarinana.", walletOwner:"Tompony: Hanitriniaina Mialisoa", copyNumber:"Adikao ny laharana", copied:"Voadika ny laharana!",
       mvola:"MVola", airtel:"Airtel Money", campaign:"Campagne miandry fandoavana", sender:"Anaran'ny nandefa vola", phone:"Laharana nandefa vola",
       amount:"Vola nalefa (Ar)", reference:"Référence / laharan'ny transaction", proof:"Rohy porofo (tsy voatery)", send:"Handefa porofo fandoavana",
       history:"Tantaran'ny fandoavana", loading:"Ampidirina...", none:"Mbola tsy misy fandoavana voarakitra.", sent:"Voaray ny porofo. Miandry fanamarinana ny Super Admin.",
@@ -16,7 +16,7 @@
       headers:["Campagne","Mpandefa / finday","Fomba","Vola","Référence","Porofo","Sata","Hetsika"],refresh:"Havaozy",methodLabel:"Fomba fandoavana"
     },
     fr: {
-      heading:"Financement de campagne", intro:"Effectuez le transfert vers l'un des numéros officiels MoraAsa. La vérification n'est pas automatique.",
+      heading:"Financement de campagne", intro:"Effectuez le transfert vers l'un des numéros officiels MoraAsa. La vérification n'est pas automatique.", walletOwner:"Titulaire : Hanitriniaina Mialisoa", copyNumber:"Copier le numéro", copied:"Numéro copié !",
       mvola:"MVola", airtel:"Airtel Money", campaign:"Campagne en attente de paiement", sender:"Nom de l'expéditeur", phone:"Téléphone de l'expéditeur",
       amount:"Montant envoyé (Ar)", reference:"Référence / numéro de transaction", proof:"Lien de preuve (facultatif)", send:"Envoyer la preuve de paiement",
       history:"Historique des paiements", loading:"Chargement...", none:"Aucun paiement enregistré.", sent:"Preuve reçue. En attente de vérification du Super Admin.",
@@ -27,7 +27,7 @@
       headers:["Campagne","Expéditeur / téléphone","Moyen","Montant","Référence","Preuve","Statut","Action"],refresh:"Actualiser",methodLabel:"Moyen de paiement"
     },
     en: {
-      heading:"Campaign funding", intro:"Transfer funds to one of these official MoraAsa numbers. Verification is manual, not automatic.",
+      heading:"Campaign funding", intro:"Transfer funds to one of these official MoraAsa numbers. Verification is manual, not automatic.", walletOwner:"Account holder: Hanitriniaina Mialisoa", copyNumber:"Copy number", copied:"Number copied!",
       mvola:"MVola", airtel:"Airtel Money", campaign:"Campaign awaiting payment", sender:"Sender name", phone:"Sender phone number",
       amount:"Amount sent (Ar)", reference:"Transaction reference", proof:"Proof link (optional)", send:"Submit payment proof",
       history:"Payment history", loading:"Loading...", none:"No payments recorded yet.", sent:"Proof received. Awaiting Super Admin verification.",
@@ -54,7 +54,16 @@
     const panel=el("section",undefined,"member-tasks"); panel.id="campaignPaymentPanel";
     panel.append(el("h3",tr().heading),el("p",tr().intro));
     const wallets=el("div",""); wallets.className="member-task-card";
-    wallets.append(el("strong",tr().wallet),el("p","MVola : 034 190 0182"),el("p","Airtel Money : 033 793 8449"),el("p",tr().warning));
+    wallets.append(el("strong",tr().wallet),el("p","MVola : 0341900182"),el("p",tr().walletOwner),el("button",tr().copyNumber,"secondary-button"),el("p","Airtel Money : 033 793 8449"),el("p",tr().warning));
+    const copyButton=wallets.querySelector("button");copyButton.type="button";
+    copyButton.addEventListener("click",async()=>{
+      const number="0341900182";
+      try {
+        if(navigator.clipboard?.writeText) await navigator.clipboard.writeText(number);
+        else { const input=el("textarea");input.value=number;input.setAttribute("readonly","");input.style.position="fixed";input.style.opacity="0";document.body.append(input);input.select();const ok=document.execCommand("copy");input.remove();if(!ok)throw new Error("copy"); }
+        copyButton.textContent=tr().copied;
+      } catch(_error) { copyButton.textContent=tr().copyNumber; }
+    });
     panel.append(wallets);
     const paymentForm=el("form",undefined,"member-proof-form"); paymentForm.id="campaignPaymentForm";
     const campaignSelect=el("select");campaignSelect.name="campaign_id";campaignSelect.required=true;
@@ -106,7 +115,9 @@
     const wallet=panel.querySelector(".member-task-card");
     if(wallet){
       if(wallet.children[0])wallet.children[0].textContent=w.wallet;
-      if(wallet.children[3])wallet.children[3].textContent=w.warning;
+      if(wallet.children[2])wallet.children[2].textContent=w.walletOwner;
+      if(wallet.children[3])wallet.children[3].textContent=w.copyNumber;
+      if(wallet.children[5])wallet.children[5].textContent=w.warning;
     }
     const labels=[w.campaign,w.methodLabel,w.sender,w.phone,w.amount,w.reference,w.proof];
     panel.querySelectorAll("#campaignPaymentForm label").forEach((n,i)=>{if(labels[i])n.textContent=labels[i]});
