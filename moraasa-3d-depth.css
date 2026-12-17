@@ -53,3 +53,28 @@ footer{background:linear-gradient(145deg,#041334,#071d4d 55%,#21165d)!important;
 footer p{color:#cde6ff!important}
 @media(max-width:700px){.hero-copy,.auth-card,#memberDashboard .member-card{border-radius:19px!important}.hero-banner{transform:none}.step{transform:none}}
 @media(prefers-reduced-motion:reduce){.step{transition:none;transform:none}}
+
+
+/* Campaign payment form: restore clear text contrast on deep-blue 3D panels. */
+#campaignPaymentPanel,
+#campaignPaymentPanel.member-tasks{color:#f7fbff!important}
+#campaignPaymentPanel>h3,
+#campaignPaymentPanel>h4{color:#fff!important;text-shadow:0 2px 0 #041b4a,0 4px 12px #020d2b!important}
+#campaignPaymentPanel>p{color:#e5f3ff!important}
+#campaignPaymentPanel .member-task-card{color:#f7fbff!important}
+#campaignPaymentPanel .member-task-card>strong{color:#ffe08a!important;text-shadow:0 2px 4px #061b49!important}
+#campaignPaymentPanel .member-task-card p{color:#f1f7ff!important;text-shadow:0 1px 2px #061b49}
+#campaignPaymentPanel .member-proof-form label{color:#ffffff!important;font-weight:800!important;text-shadow:0 2px 4px #031638!important}
+#campaignPaymentPanel .member-proof-form input,
+#campaignPaymentPanel .member-proof-form select,
+#campaignPaymentPanel .member-proof-form textarea{background:#fff!important;color:#102b52!important;border:1px solid #9bdcff!important}
+#campaignPaymentPanel .member-proof-form input::placeholder,
+#campaignPaymentPanel .member-proof-form textarea::placeholder{color:#64748b!important;opacity:1}
+#campaignPaymentPanel .application-message{background:#e8f4ff!important;color:#12345f!important;border:1px solid #8acfff!important}
+#campaignPaymentPanel #campaignPaymentHistory,
+#campaignPaymentPanel #campaignPaymentHistory p{color:#f1f7ff!important}
+#campaignPaymentPanel .secondary-button{color:#10356b!important}
+@media(max-width:700px){
+ #campaignPaymentPanel .member-proof-form label{font-size:14px!important}
+ #campaignPaymentPanel .member-task-card p{line-height:1.75!important}
+}
