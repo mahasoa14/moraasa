@@ -1,0 +1,67 @@
+/* MoraAsa blue rewards visual layer — presentation only; no app logic changes */
+:root{--ma2026-blue:#0758d5;--ma2026-blue2:#168bff;--ma2026-violet:#7250e8;--ma2026-ink:#102d62;--ma2026-muted:#536b91;--ma2026-line:#d8e7ff}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#edf5ff 0%,#f8faff 42%,#eef4ff 100%);color:var(--ma2026-ink)}
+.topbar{position:sticky;top:0;z-index:20;min-height:72px;padding:10px clamp(16px,5vw,64px);background:rgba(255,255,255,.94);border-bottom:1px solid #dce9ff;box-shadow:0 8px 28px #124b9412;backdrop-filter:blur(16px)}
+.brand{font-size:clamp(20px,2.5vw,27px);font-weight:900;letter-spacing:-.8px;color:#0758d5}
+.brand-mark{background:linear-gradient(145deg,#20a7ff,#0758d5);box-shadow:0 4px 0 #06449f,0 9px 18px #0758d533}
+.nav a{padding:10px 13px;border-radius:999px;color:#173b79;font-weight:750}
+.nav a:hover,.nav a:focus-visible{background:#eaf3ff;color:#0758d5}
+.language select{padding:9px 13px;border:1px solid #cbdcff;border-radius:999px;background:#fff;color:#17417d}
+.hero{position:relative;isolation:isolate;gap:20px!important;padding:clamp(22px,4vw,48px) clamp(16px,5vw,64px) 42px!important;background:radial-gradient(ellipse at 8% 5%,#d6eaff 0,transparent 34%),radial-gradient(ellipse at 92% 10%,#e5ddff 0,transparent 32%),linear-gradient(135deg,#f8fbff,#eaf3ff 55%,#f1edff);border-bottom:1px solid #dce8ff}
+.hero:after{content:"";position:absolute;z-index:-1;left:-8%;right:-8%;bottom:-95px;height:180px;border-radius:50%;background:linear-gradient(100deg,#168bff,#0758d5 55%,#7250e8);opacity:.11}
+.hero-banner{max-width:1240px!important;border:1px solid #fff;border-radius:26px!important;background:linear-gradient(120deg,#0758d5,#168bff 58%,#7250e8)!important;box-shadow:0 12px 0 #d7e6ff,0 28px 60px #164b9428!important}
+.hero-banner img{width:100%;height:auto;max-height:490px;object-fit:cover}
+.hero-copy{max-width:1000px!important;padding:clamp(18px,3vw,30px);border:1px solid #fff;border-radius:24px;background:rgba(255,255,255,.82);box-shadow:0 8px 0 #dce9ff,0 20px 44px #164b9415;backdrop-filter:blur(12px)}
+.hero-copy .eyebrow{color:#0758d5}
+.hero h1{color:#073d9b;font-size:clamp(30px,4.3vw,52px);line-height:1.12;letter-spacing:-1.4px}
+.hero-copy>p{color:#38577f;line-height:1.75}
+.primary-button{border:1px solid #ffca64;border-radius:14px;background:linear-gradient(180deg,#ffc83e,#ff9415 72%,#ed7100);color:#17305e;text-shadow:none;box-shadow:0 5px 0 #c85d00,0 13px 26px #f58a0040}
+.primary-button:hover{filter:brightness(1.04);transform:translateY(-2px)}
+.auth-section{position:relative;padding:clamp(42px,6vw,76px) 18px;background:linear-gradient(180deg,#eaf3ff,#f8faff 70%,#f0f4ff)}
+.auth-section .section-heading h2,.section h2,.about h2{color:#123d82}
+.auth-section .section-heading p{color:#536b91}
+.auth-card{border:1px solid #d6e7ff;border-radius:24px;background:linear-gradient(145deg,#fff,#f1f7ff);box-shadow:0 7px 0 #dceaff,0 22px 48px #124d9420}
+.auth-tabs{padding:5px;border-radius:15px;background:#e7f1ff}
+.auth-tab{border:1px solid transparent;border-radius:11px;color:#31558b}
+.auth-tab.active{background:linear-gradient(180deg,#238cff,#0758d5);color:#fff;box-shadow:0 4px 0 #06449f,0 8px 16px #0758d533}
+.auth-card label{color:#244a82}
+.auth-card input{border:1px solid #c8dcf8;border-radius:12px;background:#fff}
+.auth-card input:focus{outline:3px solid #168bff30;border-color:#168bff}
+.auth-submit{width:100%;color:#17305e}
+.auth-message{background:#edf5ff;color:#31558b}
+.section{background:transparent}
+.section-heading p,.step p,.about p{color:#536b91}
+.steps{gap:18px}
+.step{position:relative;overflow:hidden;border:1px solid #d8e8fb;border-radius:20px;background:linear-gradient(145deg,#fff,#f0f7ff);box-shadow:0 6px 0 #dceaff,0 15px 30px #164b8b12;transition:transform .2s ease,box-shadow .2s ease}
+.step:hover{transform:translateY(-4px);box-shadow:0 9px 0 #d4e5fa,0 22px 38px #164b8b20}
+.step>span{background:linear-gradient(145deg,#238cff,#0758d5);color:#fff;box-shadow:0 4px 0 #06449f}
+.about{background:linear-gradient(120deg,#e4f0ff,#f1edff);border-top:1px solid #dce8ff;border-bottom:1px solid #dce8ff}
+#memberDashboard.member-section{padding:clamp(22px,4vw,48px) 16px;background:linear-gradient(145deg,#e8f3ff,#f4f0ff)}
+#memberDashboard .member-card{max-width:1120px;border:1px solid #d6e7ff;border-radius:24px;background:linear-gradient(145deg,#fff,#f6f9ff);box-shadow:0 8px 0 #dceaff,0 22px 48px #124d9418}
+#memberDashboard .member-heading h2{color:#123d82}
+#memberDashboard .member-stats article{border:1px solid #dce9ff;border-radius:16px;background:linear-gradient(145deg,#fff,#edf5ff);box-shadow:0 5px 15px #164b8b0b}
+#memberDashboard .member-stats strong{color:#0758d5}
+#memberDashboard .dashboard-nav{border-color:#dce8ff}
+#memberDashboard .dashboard-nav a{border-color:#cbdcff;background:#f4f8ff;color:#17417d}
+#memberDashboard .dashboard-nav a:hover,#memberDashboard .dashboard-nav a:focus-visible{background:#e4efff;border-color:#82b8ff;color:#0758d5}
+#memberDashboard .member-tasks{border-color:#e0eaff}
+#memberDashboard .member-task-card{border:1px solid #dce8ff;border-radius:16px;background:linear-gradient(145deg,#fff,#f5f9ff);box-shadow:0 8px 20px #164b8b0b}
+#memberDashboard .member-task-card h4,#memberDashboard .member-tasks h3{color:#123d82}
+#memberDashboard .member-task-card>strong{color:#0758d5}
+#memberDashboard .member-note{background:#edf5ff;color:#31558b;border:1px solid #dce9ff}
+#memberDashboard .advertiser-application{border-color:#dce8ff}
+footer{background:linear-gradient(110deg,#0649b5,#087be8 60%,#7250e8);color:#fff}
+footer p{color:#e3efff}
+@media(max-width:700px){
+ .topbar{min-height:64px;padding:8px 14px}
+ .hero{padding:18px 12px 32px!important}
+ .hero-banner{border-radius:16px!important}
+ .hero-copy{padding:18px;border-radius:18px;text-align:left}
+ .hero h1{font-size:clamp(28px,8vw,38px)}
+ .auth-section{padding:42px 14px}
+ .auth-card{padding:20px}
+ .step{min-height:0}
+ #memberDashboard .member-card{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.step,.primary-button{transition:none}.step:hover,.primary-button:hover{transform:none}}
