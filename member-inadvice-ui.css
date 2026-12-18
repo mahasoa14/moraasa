@@ -114,3 +114,12 @@
   color:#68412f!important;background:#fff0e6!important;
   border:1px solid #f3c3a6!important;border-radius:12px!important;padding:11px!important;
 }
+
+/* Dedicated member menu and advertiser destination. */
+.inadvice-brandbar{position:relative!important}
+.inadvice-menu-toggle{min-height:38px;padding:7px 12px;border:1px solid #f2b69f;border-radius:12px;background:#fff7f1;color:#b93812;font-weight:850;font-size:13px}
+.inadvice-menu-panel{position:absolute;z-index:60;top:calc(100% + 8px);right:12px;width:min(245px,calc(100vw - 32px));padding:9px;border:1px solid #f1c5ad;border-radius:17px;background:#fff;box-shadow:0 12px 30px #5b2b181f}
+.inadvice-menu-panel[hidden]{display:none!important}
+.inadvice-menu-link{display:block;width:100%;min-height:45px;margin:2px 0;padding:10px 13px;border:0;border-radius:11px;background:#fff;color:#49352d;text-align:left;font-size:14px;font-weight:750}
+.inadvice-menu-link:active,.inadvice-menu-link:hover{background:#fff0e6;color:#c33f16}
+.inadvice-page[data-member-page="Annonceur"] .advertiser-application,.inadvice-page[data-member-page="Annonceur"] #advertiserCampaignSection{margin-bottom:18px}
