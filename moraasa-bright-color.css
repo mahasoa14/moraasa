@@ -1,0 +1,50 @@
+/* MoraAsa bright multicolor 3D refresh — presentation only; no app logic changes. */
+:root{--ma-bright-blue:#1677f8;--ma-bright-cyan:#20c9e8;--ma-bright-purple:#8055e8;--ma-bright-green:#18b879;--ma-bright-orange:#ff9b35}
+body{background:#f3f8ff!important;color:#17345d!important}
+.topbar{background:linear-gradient(100deg,#fff 0%,#eef7ff 55%,#fff4e8 100%)!important;border-bottom:1px solid #d7e8ff!important;box-shadow:0 7px 24px #2766a51a!important}
+.brand{color:#1262ce!important;text-shadow:none!important}
+.brand-mark{background:linear-gradient(145deg,#20c9e8,#1677f8 60%,#8055e8)!important;box-shadow:inset 0 2px 2px #ffffffa0,0 4px 0 #174da7,0 9px 18px #1677f844!important}
+.nav a{color:#28527f!important;text-shadow:none!important}
+.language select{background:#fff!important;color:#244c7d!important;border:1px solid #bcd8ff!important;box-shadow:0 3px 0 #d8e8fb!important}
+.hero{background:radial-gradient(ellipse at 5% 5%,#b9efff 0,transparent 38%),radial-gradient(ellipse at 95% 10%,#e6d7ff 0,transparent 38%),linear-gradient(135deg,#e8f5ff 0%,#fff 52%,#fff0dc 100%)!important;color:#17345d!important;border:0!important;box-shadow:inset 0 -3px 0 #d3e8ff!important}
+.hero-banner{border:1px solid #b8dcff!important;background:#eaf5ff!important;box-shadow:0 7px 0 #c9e2ff,0 17px 32px #2367a526!important;transform:none!important}
+.hero-copy{background:linear-gradient(135deg,#fff 0%,#f0f8ff 55%,#fff4e8 100%)!important;border:1px solid #d5e8ff!important;color:#17345d!important;box-shadow:0 7px 0 #d7e8fb,0 17px 34px #2367a51c!important}
+.hero h1,.hero-copy h1{color:#1256b5!important;text-shadow:0 2px #fff,0 5px 14px #1677f822!important}
+.hero-copy>p{color:#466487!important}.hero .eyebrow{color:#1670d7!important}
+.auth-section{background:linear-gradient(135deg,#e9f5ff,#fff 48%,#fff3e5)!important;color:#17345d!important}
+.section-heading h2,.auth-section .section-heading h2{color:#174f9c!important;text-shadow:none!important}
+.section-heading p,.auth-section .section-heading p{color:#56718f!important}
+.auth-card{background:linear-gradient(145deg,#fff,#f1f8ff)!important;border:1px solid #cfe3ff!important;color:#17345d!important;box-shadow:0 6px 0 #d8e8fb,0 17px 34px #2467a51c!important}
+.auth-card label{color:#315b86!important}
+.auth-card input{background:#fff!important;color:#17345d!important;border:1px solid #c5dcfa!important;box-shadow:inset 0 2px 5px #1a5aa012,0 2px 0 #e4effc!important}
+.auth-tabs{background:#e5f1ff!important;border:1px solid #d1e5ff!important;box-shadow:none!important}
+.auth-tab{color:#315b86!important}
+.auth-tab.active{background:linear-gradient(135deg,#23bfe7,#1677f8 60%,#8055e8)!important;color:#fff!important;box-shadow:0 4px 0 #2456ad,0 8px 14px #1677f833!important}
+.auth-message{background:#eaf8ff!important;color:#28537b!important;border:1px solid #c5eaff!important}
+.primary-button{background:linear-gradient(135deg,#ffbd45,#ff8c35 55%,#f36c52)!important;color:#fff!important;border:1px solid #ffd18a!important;box-shadow:inset 0 2px 2px #ffffff90,0 4px 0 #c75a24,0 10px 20px #f58a3540!important;text-shadow:0 1px 2px #934014!important}
+.member-section,#memberDashboard.member-section{background:radial-gradient(ellipse at 0% 0%,#d7f5ff 0,transparent 36%),radial-gradient(ellipse at 100% 5%,#eee2ff 0,transparent 36%),linear-gradient(135deg,#f1f8ff,#fff 55%,#fff5e8)!important;color:#24466e!important}
+#memberDashboard .member-card{background:linear-gradient(145deg,#fff 0%,#f3f9ff 62%,#fff 100%)!important;border:1px solid #cfe3ff!important;color:#24466e!important;box-shadow:0 7px 0 #d8e8fb,0 18px 38px #235f9e20!important}
+#memberDashboard .member-heading h2,#memberDashboard .member-card h3,#memberDashboard .member-card h4{color:#174f9c!important;text-shadow:none!important}
+#memberDashboard .member-heading p{color:#617b99!important}
+#memberDashboard .member-stats article{background:linear-gradient(145deg,#e5f7ff,#f2f1ff)!important;border:1px solid #c5e2ff!important;color:#24466e!important;box-shadow:0 4px 0 #d1e5fa,0 9px 18px #2766a51a!important}
+#memberDashboard .member-stats article:nth-child(2){background:linear-gradient(145deg,#e2fff1,#f1fff7)!important;border-color:#b9efd5!important}
+#memberDashboard .member-stats article:nth-child(3){background:linear-gradient(145deg,#fff0d9,#fff9ec)!important;border-color:#ffdfb0!important}
+#memberDashboard .member-stats span{color:#526f90!important}
+#memberDashboard .member-stats strong{color:#1768cf!important;text-shadow:none!important}
+#memberDashboard .dashboard-nav{border-color:#d4e6fb!important}
+#memberDashboard .dashboard-nav a{background:linear-gradient(145deg,#fff,#eaf5ff)!important;color:#20558e!important;border:1px solid #c6defb!important;box-shadow:0 3px 0 #d1e4f8,0 6px 12px #2367a51a!important}
+#memberDashboard .dashboard-nav a:nth-child(3n+2){background:linear-gradient(145deg,#f2eaff,#fff)!important;border-color:#dfd0ff!important;color:#6947b8!important}
+#memberDashboard .dashboard-nav a:nth-child(3n){background:linear-gradient(145deg,#e5fff2,#fff)!important;border-color:#c1efd8!important;color:#168457!important}
+#memberDashboard .member-tasks,#memberDashboard .member-proof-form{background:linear-gradient(145deg,#fff,#f2f8ff)!important;border:1px solid #cfe3ff!important;border-radius:18px!important;box-shadow:0 5px 0 #d8e8fb,0 12px 24px #235f9e15!important;color:#315679!important}
+#memberDashboard .member-tasks h3{color:#175bb0!important}
+#memberDashboard .member-tasks>p{color:#5d7897!important}
+#memberDashboard .member-task-card{background:linear-gradient(145deg,#e8f6ff,#fff 72%)!important;border:1px solid #bfe0ff!important;color:#315679!important;box-shadow:0 4px 0 #cfe5fb,0 9px 18px #2367a51a!important}
+#memberDashboard .member-task-card:nth-child(3n+2){background:linear-gradient(145deg,#f0eaff,#fff 72%)!important;border-color:#dfd0ff!important}
+#memberDashboard .member-task-card:nth-child(3n){background:linear-gradient(145deg,#e6fff1,#fff 72%)!important;border-color:#c3efd7!important}
+#memberDashboard .member-task-card h4{color:#174f9c!important}
+#memberDashboard .member-task-card p{color:#4d6b8d!important}
+#memberDashboard .member-task-card>strong{color:#16865b!important;text-shadow:none!important}
+#memberDashboard .member-note{background:linear-gradient(110deg,#e5f7ff,#f0eaff,#e7fff2)!important;color:#315679!important;border:1px solid #c9e2ff!important}
+#memberDashboard input,#memberDashboard select,#memberDashboard textarea{background:#fff!important;color:#24466e!important;border-color:#c6dcf7!important}
+#memberDashboard .member-proof-form label{color:#315b86!important}
+@media(max-width:700px){#memberDashboard .member-card{border-radius:18px!important}#memberDashboard .member-tasks{padding:16px!important}}
