@@ -139,3 +139,62 @@
 }
 .inadvice-advertiser-exit{background:#5b514c}
 .inadvice-advertiser-panel[hidden],.inadvice-advertiser-message[hidden]{display:none!important}
+
+
+/* MoraAsa blue member dashboard — replaces the previous orange mobile look. */
+#memberDashboard {padding:0!important;margin:0 auto!important;background:linear-gradient(180deg,#f2f7ff,#eaf2ff)!important}
+#memberDashboard .inadvice-member-shell{display:grid!important;grid-template-columns:230px minmax(0,1fr)!important;grid-template-rows:auto 1fr!important;gap:0!important;max-width:1500px!important;margin:0 auto!important;background:#f4f7fd!important;border:1px solid #dce7f8!important;border-radius:20px!important;overflow:hidden!important;box-shadow:0 12px 36px #123d8212!important}
+#memberDashboard .inadvice-brandbar{grid-column:1/-1!important;grid-row:1!important;position:sticky!important;top:0!important;z-index:50!important;min-height:70px!important;padding:10px 24px!important;background:#fff!important;border-bottom:1px solid #dce7f8!important}
+#memberDashboard .inadvice-mark{width:48px!important;height:48px!important;border-radius:14px!important;background:linear-gradient(145deg,#168bff,#0758d5)!important;color:#fff!important}
+#memberDashboard .inadvice-brand-copy strong{color:#0758d5!important;font-size:22px!important}
+#memberDashboard .inadvice-brand-copy small{color:#63799b!important;letter-spacing:.5px!important}
+#memberDashboard .inadvice-bell,#memberDashboard .inadvice-avatar{background:#eaf3ff!important;color:#0758d5!important}
+#memberDashboard .inadvice-avatar{background:linear-gradient(145deg,#168bff,#0758d5)!important;color:#fff!important}
+#memberDashboard .inadvice-side-nav{grid-column:1!important;grid-row:2!important;display:flex!important;flex-direction:column!important;gap:7px!important;padding:18px 12px!important;background:#edf4ff!important;border-right:1px solid #dce7f8!important}
+#memberDashboard .inadvice-side-link{min-height:46px!important;padding:10px 13px!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#263d62!important;text-align:left!important;font-weight:800!important}
+#memberDashboard .inadvice-side-link:hover,#memberDashboard .inadvice-side-link:focus-visible{background:#dceaff!important;color:#0758d5!important}
+#memberDashboard .inadvice-pages{grid-column:2!important;grid-row:2!important;width:100%!important;max-width:none!important;min-width:0!important;padding:22px!important}
+#memberDashboard .inadvice-page{gap:16px!important}
+#memberDashboard .inadvice-hero{min-height:142px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:7px!important;padding:24px!important;border-radius:18px!important;background:linear-gradient(110deg,#0758d5,#168bff 58%,#77baff)!important;color:#fff!important;box-shadow:0 8px 20px #0758d526!important}
+#memberDashboard .inadvice-hero-copy{font-size:clamp(27px,4vw,42px)!important;font-weight:950!important;letter-spacing:-1px!important}
+#memberDashboard .inadvice-hero p{margin:0!important;color:#eff7ff!important;font-size:16px!important;font-weight:700!important}
+#memberDashboard .inadvice-welcome{padding:8px 2px 12px!important}
+#memberDashboard .inadvice-welcome h2{color:#102d62!important;font-size:24px!important}
+#memberDashboard .inadvice-welcome p{color:#476184!important}
+#memberDashboard .inadvice-welcome .eyebrow{color:#0758d5!important}
+#memberDashboard .inadvice-balance{padding:22px!important;border-radius:18px!important;background:linear-gradient(110deg,#0758d5,#168bff)!important;box-shadow:0 8px 20px #0758d526!important}
+#memberDashboard .inadvice-balance span{color:#eaf4ff!important;font-weight:750!important}
+#memberDashboard .inadvice-balance strong{font-size:32px!important}
+#memberDashboard .inadvice-balance-action{background:#fff!important;color:#0758d5!important;border-radius:10px!important}
+#memberDashboard .inadvice-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+#memberDashboard .inadvice-stats article{border:1px solid #dce7f8!important;border-radius:15px!important;background:#fff!important;box-shadow:0 3px 12px #173b7310!important}
+#memberDashboard .inadvice-stats article span{color:#63799b!important}
+#memberDashboard .inadvice-stats article strong{color:#0758d5!important}
+#memberDashboard .inadvice-home-links{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+#memberDashboard .inadvice-shortcut{min-height:60px!important;border:1px solid #d5e4fa!important;border-radius:13px!important;background:#fff!important;color:#17417d!important;box-shadow:0 3px 10px #173b730b!important}
+#memberDashboard .inadvice-shortcut:hover{border-color:#83baff!important;background:#f1f7ff!important}
+#memberDashboard .inadvice-content-card,#memberDashboard .inadvice-page .member-tasks,#memberDashboard .inadvice-page .advertiser-application{border:1px solid #dce7f8!important;border-radius:16px!important;background:#fff!important;box-shadow:0 4px 15px #173b730b!important}
+#memberDashboard .inadvice-page h3{color:#102d62!important}
+#memberDashboard .inadvice-page p{color:#536b91!important}
+#memberDashboard .primary-button,#memberDashboard .inadvice-buy-button{background:linear-gradient(110deg,#0758d5,#168bff)!important;color:#fff!important;border:0!important;box-shadow:0 4px 12px #0758d52b!important}
+#memberDashboard .inadvice-menu-toggle{border:1px solid #d5e4fa!important;background:#f3f8ff!important;color:#0758d5!important}
+#memberDashboard .inadvice-menu-panel{border-color:#d5e4fa!important;box-shadow:0 12px 30px #123d8220!important}
+#memberDashboard .inadvice-menu-link{color:#17417d!important}
+#memberDashboard .inadvice-menu-link:hover{background:#eaf3ff!important;color:#0758d5!important}
+#memberDashboard .inadvice-bottom-nav{display:none!important}
+#memberDashboard .inadvice-page[hidden]{display:none!important}
+@media(max-width:760px){
+ #memberDashboard .inadvice-member-shell{display:flex!important;flex-direction:column!important;border-radius:0!important;border:0!important}
+ #memberDashboard .inadvice-brandbar{position:sticky!important;top:0!important;padding:9px 13px!important;min-height:62px!important}
+ #memberDashboard .inadvice-side-nav{display:none!important}
+ #memberDashboard .inadvice-pages{padding:14px 12px 92px!important}
+ #memberDashboard .inadvice-bottom-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ #memberDashboard .inadvice-nav-item{color:#617493!important}
+ #memberDashboard .inadvice-nav-item.active{color:#0758d5!important}
+ #memberDashboard .inadvice-nav-item.active .inadvice-nav-icon{background:#0758d5!important;color:#fff!important}
+ #memberDashboard .inadvice-nav-icon{font-size:22px!important}
+ #memberDashboard .inadvice-nav-label{font-size:10px!important}
+ #memberDashboard .inadvice-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #memberDashboard .inadvice-home-links{grid-template-columns:1fr!important}
+ #memberDashboard .inadvice-hero{min-height:112px!important;padding:18px!important}
+}
