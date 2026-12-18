@@ -41,6 +41,8 @@
     const rewardSection = card.querySelector("#memberRewardsSection");
     const withdrawalSection = card.querySelector("#memberWithdrawalSection");
     const note = card.querySelector(".member-note");
+    // Keep the VIP section before replacing the original dashboard contents.
+    const existingVipSection = card.querySelector("#vipMemberSection") || document.querySelector("#vipMemberSection");
 
     const brand = make("div","inadvice-brandbar");
     const mark = make("span","inadvice-mark","M");
@@ -91,6 +93,7 @@
     if (taskSection) { taskSection.classList.add("inadvice-content-card"); tasks.append(taskSection); }
     if (rewardSection) { rewardSection.classList.add("inadvice-content-card"); gains.append(rewardSection); }
     if (withdrawalSection) { withdrawalSection.classList.add("inadvice-content-card"); gains.append(withdrawalSection); }
+    if (existingVipSection) { vip.append(existingVipSection); decorateVip(existingVipSection); }
     if (note) profile.append(note);
     const advertiserCampaign = card.querySelector("#advertiserCampaignSection");
     const advertiserApplication = card.querySelector("#advertiserApplication");
@@ -123,8 +126,8 @@
       if(target) target.textContent=value;
     });
     if (originalStats) rewardObserver.observe(originalStats,{childList:true,subtree:true,characterData:true});
-    const existingVip = document.querySelector("#vipMemberSection");
-    if (existingVip) { vip.append(existingVip); decorateVip(existingVip); }
+    const existingVip = dashboard.querySelector("#vipMemberSection");
+    if (existingVip && existingVip.parentElement !== vip) { vip.append(existingVip); decorateVip(existingVip); }
   }
   function decorateVip(section) {
     const firstSetup = section.dataset.inadviceReady !== "yes";
