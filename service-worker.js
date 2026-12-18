@@ -1,4 +1,4 @@
-const CACHE_NAME = "moraasa-pwa-v16";
+const CACHE_NAME = "moraasa-pwa-v17";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -7,6 +7,7 @@ const APP_SHELL = [
   "/moraasa-blue-rewards.css",
   "/moraasa-3d-depth.css",
   "/moraasa-vip-fintech.css",
+  "/member-inadvice-ui.css",
   "/images/moraasa-home-hero.webp",
   "/app.js",
   "/member.js",
@@ -15,6 +16,7 @@ const APP_SHELL = [
   "/campaign-payments.js",
   "/video-tasks.js",
   "/vip.js",
+  "/member-inadvice-ui.js",
   "/supabase-config.js",
   "/manifest.webmanifest",
   "/icons/moraasa-192.svg",
