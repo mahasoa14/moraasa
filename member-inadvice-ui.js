@@ -207,7 +207,7 @@
       if (vipSection.parentElement !== vipPage) vipPage.append(vipSection);
       vipSection.hidden = false;
       decorateVip(vipSection);
-      if (active === "VIP") vipSection.style.display = "grid";
+      if (active === "VIP MoraAsa") vipSection.style.display = "grid";
     };
     const vipObserver = new MutationObserver(mountVipSection);
     vipObserver.observe(document.body,{childList:true,subtree:true});
