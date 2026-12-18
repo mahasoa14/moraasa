@@ -56,7 +56,7 @@
       await loadMessages(messages,isAdmin);
     });
     panel._mcc={messages,status,isAdmin,unread};
-    messages.addEventListener("scroll",()=>{if(messages.scrollHeight-messages.scrollTop-messages.clientHeight<36)markChatRead();});
+    messages.addEventListener("click",markChatRead);
     loadMessages(messages,isAdmin);
   }
   function readKey(){return "moraasa-chat-read-"+(currentUser?.id||"guest");}
@@ -107,6 +107,7 @@
     currentUser=user||null;
     currentRole=null;
     if(!user)return;
+    if(!localStorage.getItem(readKey()))localStorage.setItem(readKey(),new Date().toISOString());
     const {data,error}=await client.from("profiles").select("role,account_status").eq("id",user.id).maybeSingle();
     if(error||!data)return;
     currentRole=data.role;
