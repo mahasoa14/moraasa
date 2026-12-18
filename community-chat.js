@@ -19,7 +19,9 @@
     if (!host || host.querySelector(".moraasa-community-chat")) return;
     const panel=make("section","moraasa-community-chat");
     panel.dataset.admin=isAdmin?"yes":"no";
-    panel.append(make("div","mcc-heading",isAdmin?"Chat iombonan'ny mpikambana":"Chat iombonana"));
+    const heading=make("div","mcc-heading",isAdmin?"Chat iombonan'ny mpikambana":"Chat iombonana");
+    const unread=make("span","mcc-unread",""); unread.hidden=true; unread.setAttribute("aria-live","polite");
+    heading.append(unread); panel.append(heading);
     panel.append(make("p","mcc-intro","Asehoy eto ny hevitra, fanontaniana ary fitarainana. Hitan'ny mpikambana sy ny fitantanana ny hafatra rehetra."));
     const messages=make("div","mcc-messages");
     messages.setAttribute("aria-live","polite");
@@ -53,9 +55,12 @@
       input.value=""; count.textContent="0 / 2000"; status.textContent="Voaray ny hafatrao.";
       await loadMessages(messages,isAdmin);
     });
-    panel._mcc={messages,status,isAdmin};
+    panel._mcc={messages,status,isAdmin,unread};
+    messages.addEventListener("click",markChatRead);
     loadMessages(messages,isAdmin);
   }
+  function readKey(){return "moraasa-chat-read-"+(currentUser?.id||"guest");}
+  function markChatRead(){if(!currentUser)return;localStorage.setItem(readKey(),new Date().toISOString());document.querySelectorAll(".mcc-unread").forEach(node=>{node.hidden=true;node.textContent="";});document.querySelectorAll(".inadvice-bell").forEach(node=>node.classList.remove("has-unread"));}
   async function loadMessages(target,isAdmin) {
     if(!target||loading)return;
     loading=true;
@@ -65,6 +70,11 @@
     loading=false;
     target.replaceChildren();
     if(error){target.append(make("p","mcc-error","Tsy afaka naka hafatra. Hamarino raha efa napetraka ny Chat ao amin'ny Supabase."));return;}
+    const lastRead=localStorage.getItem(readKey());
+    const unreadCount=(data||[]).filter(row=>row.user_id!==currentUser?.id&&row.created_at&&(!lastRead||row.created_at>lastRead)).length;
+    const badge=target.closest(".moraasa-community-chat")?.querySelector(".mcc-unread");
+    if(badge){badge.textContent=unreadCount>99?"99+":String(unreadCount);badge.hidden=unreadCount===0;}
+    document.querySelectorAll(".inadvice-bell").forEach(node=>node.classList.toggle("has-unread",unreadCount>0));
     if(!data?.length){target.append(make("p","mcc-empty","Mbola tsy misy hafatra. Afaka manoratra voalohany ianao."));return;}
     data.forEach(row=>{
       const item=make("article","mcc-message");
@@ -97,6 +107,7 @@
     currentUser=user||null;
     currentRole=null;
     if(!user)return;
+    if(!localStorage.getItem(readKey()))localStorage.setItem(readKey(),new Date().toISOString());
     const {data,error}=await client.from("profiles").select("role,account_status").eq("id",user.id).maybeSingle();
     if(error||!data)return;
     currentRole=data.role;
@@ -110,23 +121,13 @@
         buildPanel(host,true);
       }
     } else {
-      const pages=document.querySelector("#memberDashboard .inadvice-pages");
-      if(pages){
-        let page=pages.querySelector('[data-member-page="Chat"]');
-        if(!page){page=make("section","inadvice-page");page.dataset.memberPage="Chat";pages.append(page);}
-        const menu=document.querySelector("#memberDashboard .inadvice-menu-panel");
-        if(menu&&!menu.querySelector('[data-community-chat-link]')){
-          const item=make("button","inadvice-menu-link","▤  Chat iombonana");
-          item.type="button";item.dataset.communityChatLink="yes";
-          item.addEventListener("click",()=>{
-            menu.hidden=true;
-            document.querySelector("#memberDashboard .inadvice-menu-toggle")?.setAttribute("aria-expanded","false");
-            document.querySelectorAll("#memberDashboard [data-member-page]").forEach(p=>p.hidden=p!==page);
-            document.querySelectorAll("#memberDashboard [data-member-nav]").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-current","false");});
-          });
-          menu.append(item);
-        }
-        buildPanel(page,false);
+      const home=document.querySelector('#memberDashboard [data-member-page="Accueil"]');
+      if(home){
+        let host=home.querySelector("#memberCommunityChat");
+        if(!host){host=make("div","member-community-chat");host.id="memberCommunityChat";home.append(host);}
+        buildPanel(host,false);
+        const bell=document.querySelector("#memberDashboard .inadvice-bell");
+        if(bell&&!bell.dataset.chatBound){bell.dataset.chatBound="yes";bell.setAttribute("role","button");bell.setAttribute("tabindex","0");bell.setAttribute("title","Hafatra vaovao");bell.addEventListener("click",()=>host.scrollIntoView({behavior:"smooth",block:"start"}));}
       }
     }
     if(channel){await client.removeChannel(channel);channel=null;}
@@ -148,8 +149,8 @@
       const dash=document.querySelector("#adminDashboard");
       if(dash&&!dash.hidden&&!dash.querySelector("#adminCommunityChat"))setupForUser(currentUser);
     } else {
-      const pages=document.querySelector("#memberDashboard .inadvice-pages");
-      if(pages&&!pages.querySelector('[data-member-page="Chat"]'))setupForUser(currentUser);
+      const home=document.querySelector('#memberDashboard [data-member-page="Accueil"]');
+      if(home&&!home.querySelector("#memberCommunityChat"))setupForUser(currentUser);
     }
   });
   observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
