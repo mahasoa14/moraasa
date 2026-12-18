@@ -57,8 +57,21 @@
     const actions = make("div","inadvice-brand-actions");
     const bell = make("span","inadvice-bell","♧");
     const avatar = make("span","inadvice-avatar","M");
-    actions.append(bell,avatar);
-    brand.append(mark,brandText,actions);
+    const menuButton = make("button","inadvice-menu-toggle","☰ Menu");
+    menuButton.type = "button";
+    menuButton.setAttribute("aria-expanded","false");
+    const menuPanel = make("div","inadvice-menu-panel");
+    menuPanel.hidden = true;
+    menuPanel.setAttribute("aria-label","Menu espace membre");
+    [["Accueil","⌂"],["Tâches","▣"],["VIP","◇"],["Gains","▤"],["Profil","♙"],["Annonceur","▣"]].forEach(([name,glyph])=>{
+      const item=make("button","inadvice-menu-link",glyph+"  "+name);
+      item.type="button";
+      item.addEventListener("click",()=>{menuPanel.hidden=true;menuButton.setAttribute("aria-expanded","false");setPage(name);});
+      menuPanel.append(item);
+    });
+    menuButton.addEventListener("click",()=>{menuPanel.hidden=!menuPanel.hidden;menuButton.setAttribute("aria-expanded",menuPanel.hidden?"false":"true");});
+    actions.append(menuButton,bell,avatar);
+    brand.append(mark,brandText,actions,menuPanel);
 
     const pages = make("div","inadvice-pages");
     const home = make("section","inadvice-page"); home.dataset.memberPage = "Accueil";
@@ -66,6 +79,7 @@
     const vip = make("section","inadvice-page"); vip.dataset.memberPage = "VIP";
     const gains = make("section","inadvice-page"); gains.dataset.memberPage = "Gains";
     const profile = make("section","inadvice-page"); profile.dataset.memberPage = "Profil";
+    const advertiser = make("section","inadvice-page"); advertiser.dataset.memberPage = "Annonceur";
 
     if (originalHeading) {
       originalHeading.classList.add("inadvice-welcome");
@@ -103,8 +117,8 @@
     if (note) profile.append(note);
     const advertiserCampaign = card.querySelector("#advertiserCampaignSection");
     const advertiserApplication = card.querySelector("#advertiserApplication");
-    if (advertiserCampaign) profile.append(advertiserCampaign);
-    if (advertiserApplication) profile.append(advertiserApplication);
+    if (advertiserCampaign) advertiser.append(advertiserCampaign);
+    if (advertiserApplication) advertiser.append(advertiserApplication);
 
     const nav = make("nav","inadvice-bottom-nav");
     nav.setAttribute("aria-label","Navigation espace membre");
@@ -115,7 +129,7 @@
       b.addEventListener("click",()=>setPage(name));
       nav.append(b);
     });
-    pages.append(home,tasks,vip,gains,profile);
+    pages.append(home,tasks,vip,gains,profile,advertiser);
     card.replaceChildren(brand,pages,nav);
     setPage("Accueil");
     // VIP can be created asynchronously by vip.js after the member dashboard.
