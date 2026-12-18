@@ -4,6 +4,7 @@
   if (!dashboard) return;
   let built = false;
   let active = "Accueil";
+  let advertiserActive = false;
   const navItems = [
     ["Accueil","⌂"],["Tâches","▣"],["VIP","◇"],["Gains","▤"],["Profil","♙"]
   ];
@@ -115,10 +116,61 @@
     if (withdrawalSection) { withdrawalSection.classList.add("inadvice-content-card"); gains.append(withdrawalSection); }
     if (existingVipSection) { vip.append(existingVipSection); decorateVip(existingVipSection); }
     if (note) profile.append(note);
+    const advertiserChoices = make("section","inadvice-advertiser-choices");
+    advertiserChoices.append(
+      make("h3","","Espace Annonceur"),
+      make("p","","Safidio izay tianao hatao. Tsy miova ny fidirana sy fisoratana anarana efa misy ao MoraAsa.")
+    );
+    const registerButton = make("button","inadvice-advertiser-choice","Misoratra anarana");
+    registerButton.type = "button";
+    const accessButton = make("button","inadvice-advertiser-choice","Hiditra");
+    accessButton.type = "button";
+    const accessMessage = make("p","inadvice-advertiser-message","");
+    accessMessage.hidden = true;
+    advertiserChoices.append(registerButton,accessButton,accessMessage);
+    const registrationPanel = make("div","inadvice-advertiser-panel");
+    registrationPanel.hidden = true;
+    const accountPanel = make("div","inadvice-advertiser-panel");
+    accountPanel.hidden = true;
+    const exitButton = make("button","inadvice-advertiser-exit","Hivoaka");
+    exitButton.type = "button";
+    accountPanel.append(exitButton);
     const advertiserCampaign = card.querySelector("#advertiserCampaignSection");
     const advertiserApplication = card.querySelector("#advertiserApplication");
-    if (advertiserCampaign) advertiser.append(advertiserCampaign);
-    if (advertiserApplication) advertiser.append(advertiserApplication);
+    if (advertiserApplication) registrationPanel.append(advertiserApplication);
+    if (advertiserCampaign) accountPanel.append(advertiserCampaign);
+    advertiser.append(advertiserChoices,registrationPanel,accountPanel);
+    registerButton.addEventListener("click",()=>{
+      accessMessage.hidden=true;
+      accountPanel.hidden=true;
+      if (advertiserActive) {
+        accessMessage.textContent="Efa manana kaonty Annonceur ianao. Tsindrio ny Hiditra raha hampiasa azy.";
+        accessMessage.hidden=false;
+        return;
+      }
+      registrationPanel.hidden=false;
+      if (advertiserApplication?.hidden) {
+        accessMessage.textContent="Tsy afaka misoratra ho Annonceur amin'izao kaonty izao. Midira amin'ny kaonty mpikambana mavitrika efa misy.";
+        accessMessage.hidden=false;
+      }
+    });
+    accessButton.addEventListener("click",()=>{
+      accessMessage.hidden=true;
+      registrationPanel.hidden=true;
+      if (!advertiserActive) {
+        accessMessage.textContent="Mbola tsy nankatoavina ho Annonceur ity kaonty ity. Safidio ny Misoratra anarana aloha.";
+        accessMessage.hidden=false;
+        return;
+      }
+      accountPanel.hidden=false;
+      if (advertiserCampaign) advertiserCampaign.hidden=false;
+    });
+    exitButton.addEventListener("click",()=>{
+      accountPanel.hidden=true;
+      if (advertiserCampaign) advertiserCampaign.hidden=true;
+      accessMessage.textContent="Nivoaka ny Espace Annonceur ianao. Mbola tafiditra ao amin'ny kaonty MoraAsa ihany.";
+      accessMessage.hidden=false;
+    });
 
     const nav = make("nav","inadvice-bottom-nav");
     nav.setAttribute("aria-label","Navigation espace membre");
@@ -187,6 +239,11 @@
   const observer = new MutationObserver(build);
   observer.observe(dashboard,{attributes:true,attributeFilter:["hidden"]});
   if (!dashboard.hidden) build();
+  document.addEventListener("moraasa:profile-ready",(event)=>{
+    advertiserActive = event.detail?.role === "advertiser" && event.detail?.accountStatus === "active";
+    const campaign = document.querySelector("#advertiserCampaignSection");
+    if (campaign && !advertiserActive) campaign.hidden = true;
+  });
   document.addEventListener("moraasa:vip-ready",()=>{
     const vip=document.querySelector("#vipMemberSection");
     if(vip){const target=dashboard.querySelector('[data-member-page="VIP"]');if(target)target.append(vip);decorateVip(vip);}
