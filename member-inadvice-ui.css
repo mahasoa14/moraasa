@@ -1,0 +1,61 @@
+/* MoraAsa member area — INADVICE-inspired mobile refresh. Admin styles are untouched. */
+#memberDashboard { padding:0!important; margin:0 auto!important; max-width:100%!important; background:#fff!important; }
+#memberDashboard .member-card.inadvice-member-shell { padding:0!important; margin:0!important; border:0!important; border-radius:0!important; background:#fff!important; box-shadow:none!important; overflow:hidden!important; }
+.inadvice-brandbar { position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1px solid #eee; }
+.inadvice-mark { width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#f4511e;color:#fff;font-size:22px;font-weight:900; }
+.inadvice-brand-copy { display:flex;flex-direction:column;gap:2px;color:#151515; }
+.inadvice-brand-copy strong { font-size:19px;font-weight:900; }
+.inadvice-brand-copy small { color:#858585;font-size:11px;letter-spacing:1.4px; }
+.inadvice-brand-actions { margin-left:auto;display:flex;align-items:center;gap:12px; }
+.inadvice-bell,.inadvice-avatar { width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f7f7f7;color:#171717;font-size:20px;font-weight:800; }
+.inadvice-avatar { background:#f4511e;color:#fff; }
+.inadvice-pages { padding:22px 16px 92px;max-width:760px;margin:0 auto; }
+.inadvice-page[hidden],#vipPaymentForm[hidden] { display:none!important; }
+.inadvice-page { display:grid;gap:18px; }
+.inadvice-welcome { display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0!important;padding:0 0 8px!important;border:0!important; }
+.inadvice-welcome h2 { margin:0!important;font-size:25px!important;color:#171717!important; }
+.inadvice-welcome p { margin:5px 0 0!important;color:#777!important; }
+.inadvice-welcome .eyebrow { color:#f4511e!important; }
+.inadvice-balance { display:grid;gap:8px;padding:25px 22px;border-radius:27px;background:linear-gradient(110deg,#ff6427,#f13b1c);color:#fff;box-shadow:0 12px 24px #f4511e24; }
+.inadvice-balance span { font-size:16px;color:#ffe9df; }
+.inadvice-balance strong { font-size:36px;line-height:1.2;font-weight:900; }
+.inadvice-balance-action { justify-self:start;margin-top:4px;border:0;border-radius:20px;padding:8px 14px;background:#fff;color:#e94a20;font-weight:800; }
+.inadvice-stats { display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin:0!important; }
+.inadvice-stats article { min-width:0;padding:17px 15px!important;border:1px solid #e8e5e5!important;border-radius:21px!important;background:#fff!important;box-shadow:0 2px 5px #00000008!important; }
+.inadvice-stats article span { display:block;color:#777!important;font-size:13px!important; }
+.inadvice-stats article strong { display:block;margin-top:5px;color:#171717!important;font-size:20px!important;font-weight:900!important; }
+.inadvice-home-links { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
+.inadvice-shortcut { min-height:66px;padding:10px 8px;border:1px solid #eee;border-radius:15px;background:#fff;color:#292929;font-size:12px;font-weight:800; }
+.inadvice-content-card,.inadvice-page .member-tasks,.inadvice-page .advertiser-application { margin:0!important;padding:18px!important;border:1px solid #ece9e9!important;border-radius:20px!important;background:#fff!important;box-shadow:0 2px 7px #00000008!important; }
+.inadvice-page h3 { margin:0 0 8px!important;color:#171717!important;font-size:20px!important; }
+#vipMemberSection { display:grid;gap:14px; }
+#vipPlans { display:grid!important;grid-template-columns:1fr!important;gap:14px!important; }
+#vipMemberSection .vip-plan-card { display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;min-height:0!important;padding:22px!important;border:1px solid #cbd6e1!important;border-radius:25px!important;background:linear-gradient(135deg,#f1f3f8,#e4e8f1)!important;color:#111!important;box-shadow:none!important; }
+#vipMemberSection .vip-plan-card:nth-child(2) { background:linear-gradient(135deg,#dff3ff,#bfe5fb)!important;border-color:#8bd3ec!important; }
+#vipMemberSection .vip-plan-card:nth-child(3) { background:linear-gradient(135deg,#f0eaff,#ddd2fa)!important;border-color:#c5b5ed!important; }
+#vipMemberSection .vip-plan-card strong { color:#101010!important;font-size:27px!important;font-weight:900!important; }
+#vipMemberSection .vip-plan-card p { color:#222!important;font-size:15px!important;line-height:1.55!important; }
+#vipMemberSection .inadvice-buy-button { width:100%;min-height:52px;border:0;border-radius:16px;background:#10172d;color:#fff;font-size:16px;font-weight:900; }
+#vipPaymentForm { display:grid!important;gap:11px!important;padding:18px!important;border:1px solid #f2b69f!important;border-radius:20px!important;background:#fff8f4!important; }
+#vipPaymentForm .vip-receiver { padding:12px!important;border-radius:13px!important;background:#fff0e8!important;color:#8d3518!important; }
+#vipMemberState,#vipMemberMessage { border-radius:12px!important; }
+.inadvice-bottom-nav { position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:7px 5px max(7px,env(safe-area-inset-bottom));border-top:1px solid #e8e8e8;background:#fff;box-shadow:0 -4px 16px #00000008; }
+.inadvice-nav-item { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:56px;border:0;border-radius:16px;background:transparent;color:#777;font-weight:700; }
+.inadvice-nav-icon { display:grid;place-items:center;width:43px;height:34px;border-radius:22px;font-size:25px;line-height:1; }
+.inadvice-nav-label { font-size:11px; }
+.inadvice-nav-item.active { color:#f4511e; }
+.inadvice-nav-item.active .inadvice-nav-icon { background:#f4511e;color:#fff; }
+#memberDashboard .member-proof-form input,#memberDashboard .member-proof-form select,#memberDashboard .member-proof-form textarea { border-radius:12px!important; }
+#memberDashboard .primary-button { border-radius:14px!important; }
+@media(min-width:760px) {
+ .inadvice-pages { max-width:1100px;padding:28px 28px 110px; }
+ #vipPlans { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+ .inadvice-home-links { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:390px) {
+ .inadvice-pages { padding-left:12px;padding-right:12px; }
+ .inadvice-stats article { padding:14px 12px!important; }
+ .inadvice-stats article strong { font-size:17px!important; }
+ .inadvice-home-links { grid-template-columns:1fr; }
+ .inadvice-balance strong { font-size:31px; }
+}

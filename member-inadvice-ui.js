@@ -1,0 +1,165 @@
+(() => {
+  "use strict";
+  const dashboard = document.querySelector("#memberDashboard");
+  if (!dashboard) return;
+  let built = false;
+  let active = "Accueil";
+  const navItems = [
+    ["Accueil","⌂"],["Tâches","▣"],["VIP","◇"],["Gains","▤"],["Profil","♙"]
+  ];
+  const make = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  };
+  function setPage(name) {
+    active = name;
+    dashboard.querySelectorAll("[data-member-page]").forEach(page => {
+      page.hidden = page.dataset.memberPage !== name;
+    });
+    dashboard.querySelectorAll("[data-member-nav]").forEach(button => {
+      const selected = button.dataset.memberNav === name;
+      button.classList.toggle("active", selected);
+      button.setAttribute("aria-current", selected ? "page" : "false");
+    });
+    if (name === "VIP") {
+      const vip = document.querySelector("#vipMemberSection");
+      if (vip) vip.hidden = false;
+    }
+  }
+  function build() {
+    if (built || dashboard.hidden) return;
+    const card = dashboard.querySelector(".member-card");
+    if (!card) return;
+    built = true;
+    card.classList.add("inadvice-member-shell");
+
+    const originalHeading = card.querySelector(".member-heading");
+    const originalStats = card.querySelector(".member-stats");
+    const taskSection = card.querySelector("#memberTasksSection");
+    const rewardSection = card.querySelector("#memberRewardsSection");
+    const withdrawalSection = card.querySelector("#memberWithdrawalSection");
+    const note = card.querySelector(".member-note");
+
+    const brand = make("div","inadvice-brandbar");
+    const mark = make("span","inadvice-mark","M");
+    const brandText = make("div","inadvice-brand-copy");
+    brandText.append(make("strong","","MoraAsa"),make("small","","WATCH · REVIEW · EARN"));
+    const actions = make("div","inadvice-brand-actions");
+    const bell = make("span","inadvice-bell","♧");
+    const avatar = make("span","inadvice-avatar","M");
+    actions.append(bell,avatar);
+    brand.append(mark,brandText,actions);
+
+    const pages = make("div","inadvice-pages");
+    const home = make("section","inadvice-page"); home.dataset.memberPage = "Accueil";
+    const tasks = make("section","inadvice-page"); tasks.dataset.memberPage = "Tâches";
+    const vip = make("section","inadvice-page"); vip.dataset.memberPage = "VIP";
+    const gains = make("section","inadvice-page"); gains.dataset.memberPage = "Gains";
+    const profile = make("section","inadvice-page"); profile.dataset.memberPage = "Profil";
+
+    if (originalHeading) {
+      originalHeading.classList.add("inadvice-welcome");
+      home.append(originalHeading);
+      profile.append(originalHeading.cloneNode(true));
+      profile.lastChild.querySelector("#memberEmail")?.removeAttribute("id");
+      profile.lastChild.querySelector("#signOutButton")?.removeAttribute("id");
+    }
+    if (originalStats) {
+      originalStats.classList.add("inadvice-stats");
+      home.append(originalStats);
+    }
+    const balance = make("div","inadvice-balance");
+    balance.append(make("span","","Solde disponible"));
+    const balanceValue = make("strong","",document.querySelector("#memberRewardTotal")?.textContent || "0 Ar");
+    balanceValue.id = "inadviceBalanceValue";
+    balance.append(balanceValue);
+    const gainsShortcut = make("button","inadvice-balance-action","Voir mes gains");
+    gainsShortcut.type = "button";
+    gainsShortcut.addEventListener("click",() => setPage("Gains"));
+    balance.append(gainsShortcut);
+    home.insertBefore(balance, originalStats || null);
+
+    const homeLinks = make("div","inadvice-home-links");
+    [["Tâches","Voir les tâches"],["VIP","Voir les offres VIP"],["Gains","Historique des gains"]].forEach(([target,label]) => {
+      const b=make("button","inadvice-shortcut",label); b.type="button"; b.addEventListener("click",()=>setPage(target)); homeLinks.append(b);
+    });
+    home.append(homeLinks);
+
+    if (taskSection) { taskSection.classList.add("inadvice-content-card"); tasks.append(taskSection); }
+    if (rewardSection) { rewardSection.classList.add("inadvice-content-card"); gains.append(rewardSection); }
+    if (withdrawalSection) { withdrawalSection.classList.add("inadvice-content-card"); gains.append(withdrawalSection); }
+    if (note) profile.append(note);
+    const advertiserCampaign = card.querySelector("#advertiserCampaignSection");
+    const advertiserApplication = card.querySelector("#advertiserApplication");
+    if (advertiserCampaign) profile.append(advertiserCampaign);
+    if (advertiserApplication) profile.append(advertiserApplication);
+
+    const nav = make("nav","inadvice-bottom-nav");
+    nav.setAttribute("aria-label","Navigation espace membre");
+    navItems.forEach(([name,glyph]) => {
+      const b=make("button","inadvice-nav-item");
+      b.type="button"; b.dataset.memberNav=name;
+      b.append(make("span","inadvice-nav-icon",glyph),make("span","inadvice-nav-label",name));
+      b.addEventListener("click",()=>setPage(name));
+      nav.append(b);
+    });
+    pages.append(home,tasks,vip,gains,profile);
+    card.replaceChildren(brand,pages,nav);
+    setPage("Accueil");
+    const vipObserver = new MutationObserver(() => {
+      const vipSection = document.querySelector("#vipMemberSection");
+      if (vipSection && vipSection.parentElement !== vip) {
+        vip.append(vipSection);
+        decorateVip(vipSection);
+      }
+    });
+    vipObserver.observe(card,{childList:true,subtree:true});
+    const rewardObserver = new MutationObserver(() => {
+      const value=document.querySelector("#memberRewardTotal")?.textContent || "0 Ar";
+      const target=document.querySelector("#inadviceBalanceValue");
+      if(target) target.textContent=value;
+    });
+    if (originalStats) rewardObserver.observe(originalStats,{childList:true,subtree:true,characterData:true});
+    const existingVip = document.querySelector("#vipMemberSection");
+    if (existingVip) { vip.append(existingVip); decorateVip(existingVip); }
+  }
+  function decorateVip(section) {
+    if (section.dataset.inadviceReady === "yes") return;
+    section.dataset.inadviceReady = "yes";
+    const paymentForm=section.querySelector("#vipPaymentForm");
+    if (paymentForm) paymentForm.hidden=true;
+    const cards=section.querySelectorAll(".vip-plan-card");
+    cards.forEach(card => {
+      const button=make("button","inadvice-buy-button","ACHETER");
+      button.type="button";
+      button.addEventListener("click",()=>{
+        const cards=[...section.querySelectorAll(".vip-plan-card")];
+        const index=cards.indexOf(card);
+        const select=section.querySelector("#vipPlanSelect");
+        if(select && select.options[index]) select.value=select.options[index].value;
+        if(paymentForm) {
+          paymentForm.hidden=false;
+          paymentForm.scrollIntoView({behavior:"smooth",block:"start"});
+        }
+      });
+      card.append(button);
+    });
+    const heading=section.querySelector("h3");
+    if(heading) heading.textContent="Niveaux VIP";
+    const plans=section.querySelector("#vipPlans");
+    if(plans) plans.setAttribute("aria-label","Offres VIP disponibles");
+  }
+  const observer = new MutationObserver(build);
+  observer.observe(dashboard,{attributes:true,attributeFilter:["hidden"]});
+  if (!dashboard.hidden) build();
+  document.addEventListener("moraasa:vip-ready",()=>{
+    const vip=document.querySelector("#vipMemberSection");
+    if(vip){const target=dashboard.querySelector('[data-member-page="VIP"]');if(target)target.append(vip);decorateVip(vip);}
+  });
+  dashboard.addEventListener("click",event=>{
+    const signout=event.target.closest("#signOutButton");
+    if(signout) return;
+  });
+})();
