@@ -62,9 +62,10 @@
     if (originalHeading) {
       originalHeading.classList.add("inadvice-welcome");
       home.append(originalHeading);
-      profile.append(originalHeading.cloneNode(true));
-      profile.lastChild.querySelector("#memberEmail")?.removeAttribute("id");
-      profile.lastChild.querySelector("#signOutButton")?.removeAttribute("id");
+      const profileHeading = originalHeading.cloneNode(true);
+      profileHeading.querySelector("#memberEmail")?.removeAttribute("id");
+      profileHeading.querySelector("#signOutButton")?.remove();
+      profile.append(profileHeading);
     }
     if (originalStats) {
       originalStats.classList.add("inadvice-stats");
@@ -126,12 +127,13 @@
     if (existingVip) { vip.append(existingVip); decorateVip(existingVip); }
   }
   function decorateVip(section) {
-    if (section.dataset.inadviceReady === "yes") return;
+    const firstSetup = section.dataset.inadviceReady !== "yes";
     section.dataset.inadviceReady = "yes";
     const paymentForm=section.querySelector("#vipPaymentForm");
-    if (paymentForm) paymentForm.hidden=true;
+    if (paymentForm && firstSetup) paymentForm.hidden=true;
     const cards=section.querySelectorAll(".vip-plan-card");
     cards.forEach(card => {
+      if (card.querySelector(".inadvice-buy-button")) return;
       const button=make("button","inadvice-buy-button","ACHETER");
       button.type="button";
       button.addEventListener("click",()=>{
@@ -146,10 +148,12 @@
       });
       card.append(button);
     });
-    const heading=section.querySelector("h3");
-    if(heading) heading.textContent="Niveaux VIP";
-    const plans=section.querySelector("#vipPlans");
-    if(plans) plans.setAttribute("aria-label","Offres VIP disponibles");
+    if (firstSetup) {
+      const heading=section.querySelector("h3");
+      if(heading) heading.textContent="Niveaux VIP";
+      const plans=section.querySelector("#vipPlans");
+      if(plans) plans.setAttribute("aria-label","Offres VIP disponibles");
+    }
   }
   const observer = new MutationObserver(build);
   observer.observe(dashboard,{attributes:true,attributeFilter:["hidden"]});
