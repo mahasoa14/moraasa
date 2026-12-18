@@ -22,14 +22,3 @@
 .mcc-error,.mcc-status.error{color:#b42318}
 .mcc-empty{margin:auto;padding:24px 10px;text-align:center;color:#81736c}
 .admin-community-chat{margin:16px 0}
-
-/* Chat public visible directly on the member home screen */
-.member-community-chat{margin:18px 0 8px;scroll-margin-top:18px}
-.member-community-chat .moraasa-community-chat{border:1px solid rgba(76,116,255,.18);background:linear-gradient(145deg,#f5f8ff,#ffffff);box-shadow:0 14px 35px rgba(31,70,150,.09)}
-.member-community-chat .mcc-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#174ea6}
-.mcc-unread{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;padding:0 7px;border-radius:99px;background:#e32636;color:#fff;font-size:12px;font-weight:900;box-shadow:0 0 0 4px rgba(227,38,54,.12);animation:mcc-pulse 1.6s infinite}
-.mcc-unread[hidden]{display:none}
-.inadvice-bell{position:relative;cursor:pointer}
-.inadvice-bell.has-unread::after{content:"";position:absolute;top:0;right:0;width:10px;height:10px;border-radius:50%;background:#ed2939;border:2px solid #fff;box-shadow:0 0 0 3px rgba(237,41,57,.14);animation:mcc-pulse 1.6s infinite}
-@keyframes mcc-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.78}}
-@media(max-width:600px){.member-community-chat{margin:14px -2px 6px}.member-community-chat .moraasa-community-chat{padding:13px;border-radius:17px}.member-community-chat .mcc-messages{max-height:48vh;min-height:160px}}
