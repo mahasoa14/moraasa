@@ -6,8 +6,8 @@ ALTER TABLE public.vip_plans
   ADD COLUMN IF NOT EXISTS daily_video_limit integer NOT NULL DEFAULT 5
   CHECK (daily_video_limit BETWEEN 1 AND 100);
 
--- Securely resolve the current, unexpired VIP quota. No VIP = existing free
--- allowance of five completed videos per Madagascar calendar day.
+-- Resolve only the member's current, unexpired VIP quota. Members without an
+-- active VIP cannot receive or complete video tasks.
 CREATE OR REPLACE FUNCTION public.start_video_watch(p_campaign_id uuid)
 RETURNS uuid
 LANGUAGE plpgsql
