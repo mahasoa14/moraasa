@@ -210,7 +210,9 @@ async function loadAdvertiserCampaigns(user){
     const section=document.querySelector(selector);if(section)section.hidden=!isActiveMember;
    });
    const advertiserSection=document.querySelector("#advertiserCampaignSection");
-   if(advertiserSection)advertiserSection.hidden=!(data?.role==="advertiser"&&data?.account_status==="active");
+   const advertiserActive=data?.role==="advertiser"&&data?.account_status==="active";
+   if(advertiserSection)advertiserSection.hidden=!advertiserActive;
+   document.dispatchEvent(new CustomEvent("moraasa:profile-ready",{detail:{role:data?.role||null,accountStatus:data?.account_status||null}}));
    // Ny video-tasks.js no mitantana ny lisitry ny campagnes Annonceur, anisan'izany ny fampidirana vidéo.
    if(isActiveMember){
     await loadTasks(user);
