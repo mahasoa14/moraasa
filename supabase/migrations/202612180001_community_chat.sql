@@ -13,6 +13,7 @@ create index if not exists community_chat_messages_created_at_idx
   on public.community_chat_messages(created_at);
 
 alter table public.community_chat_messages enable row level security;
+grant select, insert, delete on table public.community_chat_messages to authenticated;
 
 drop policy if exists "community chat read authenticated" on public.community_chat_messages;
 create policy "community chat read authenticated"
