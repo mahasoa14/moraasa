@@ -1,0 +1,24 @@
+/* Public member/admin community chat */
+.moraasa-community-chat{display:grid;gap:12px;padding:16px;border:1px solid #f1d4c6;border-radius:20px;background:#fffaf7;color:#29211d}
+.mcc-heading{font-size:20px;font-weight:900;color:#d9471d}
+.mcc-intro{margin:0;color:#66564e;font-size:13px;line-height:1.5}
+.mcc-messages{display:flex;flex-direction:column;gap:10px;max-height:55vh;min-height:180px;overflow:auto;padding:8px;background:#fff;border:1px solid #f0e4de;border-radius:15px}
+.mcc-message{position:relative;padding:12px;border:1px solid #eee5df;border-radius:14px;background:#fff}
+.mcc-admin-message{border-color:#f3b18f;background:#fff5ef}
+.mcc-message-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mcc-sender{font-size:13px;color:#2b2927}
+.mcc-role,.mcc-kind{padding:3px 7px;border-radius:20px;background:#f4eee9;color:#65564e;font-size:10px;font-weight:800}
+.mcc-admin-message .mcc-role{background:#f4511e;color:#fff}
+.mcc-body{margin:9px 0;color:#2e2926;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mcc-date{color:#887d76;font-size:10px}
+.mcc-delete{float:right;border:0;border-radius:10px;padding:5px 9px;background:#fce5e1;color:#a52d20;font-weight:800}
+.mcc-form{display:grid;gap:9px}
+.mcc-category,.mcc-input{width:100%;box-sizing:border-box;border:1px solid #e6d5cc;border-radius:12px;padding:11px;background:#fff;color:#29211d;font:inherit}
+.mcc-input{resize:vertical;min-height:76px}
+.mcc-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mcc-count,.mcc-status{color:#76655c;font-size:12px}
+.mcc-send{border:0;border-radius:13px;padding:11px 22px;background:linear-gradient(110deg,#ff6427,#ed421d);color:#fff;font-weight:900}
+.mcc-send:disabled{opacity:.55}
+.mcc-error,.mcc-status.error{color:#b42318}
+.mcc-empty{margin:auto;padding:24px 10px;text-align:center;color:#81736c}
+.admin-community-chat{margin:16px 0}
