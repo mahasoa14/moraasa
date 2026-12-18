@@ -15,6 +15,16 @@
   };
   function setPage(name) {
     active = name;
+    const vipPage = dashboard.querySelector('[data-member-page="VIP"]');
+    if (name === "VIP") {
+      const vipSection = document.querySelector("#vipMemberSection");
+      if (vipSection && vipPage && vipSection.parentElement !== vipPage) vipPage.append(vipSection);
+      if (vipSection) {
+        vipSection.hidden = false;
+        vipSection.style.display = "grid";
+        decorateVip(vipSection);
+      }
+    }
     dashboard.querySelectorAll("[data-member-page]").forEach(page => {
       page.hidden = page.dataset.memberPage !== name;
     });
@@ -23,10 +33,6 @@
       button.classList.toggle("active", selected);
       button.setAttribute("aria-current", selected ? "page" : "false");
     });
-    if (name === "VIP") {
-      const vip = document.querySelector("#vipMemberSection");
-      if (vip) vip.hidden = false;
-    }
   }
   function build() {
     if (built || dashboard.hidden) return;
@@ -112,14 +118,20 @@
     pages.append(home,tasks,vip,gains,profile);
     card.replaceChildren(brand,pages,nav);
     setPage("Accueil");
-    const vipObserver = new MutationObserver(() => {
+    // VIP can be created asynchronously by vip.js after the member dashboard.
+    // Watch the whole document so it is mounted in the VIP page regardless of load order.
+    const mountVipSection = () => {
       const vipSection = document.querySelector("#vipMemberSection");
-      if (vipSection && vipSection.parentElement !== vip) {
-        vip.append(vipSection);
-        decorateVip(vipSection);
-      }
-    });
-    vipObserver.observe(card,{childList:true,subtree:true});
+      const vipPage = dashboard.querySelector('[data-member-page="VIP"]');
+      if (!vipSection || !vipPage) return;
+      if (vipSection.parentElement !== vipPage) vipPage.append(vipSection);
+      vipSection.hidden = false;
+      decorateVip(vipSection);
+      if (active === "VIP") vipSection.style.display = "grid";
+    };
+    const vipObserver = new MutationObserver(mountVipSection);
+    vipObserver.observe(document.body,{childList:true,subtree:true});
+    mountVipSection();
     const rewardObserver = new MutationObserver(() => {
       const value=document.querySelector("#memberRewardTotal")?.textContent || "0 Ar";
       const target=document.querySelector("#inadviceBalanceValue");
