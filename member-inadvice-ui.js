@@ -6,7 +6,7 @@
   let active = "Accueil";
   let advertiserActive = false;
   const navItems = [
-    ["Accueil","⌂"],["Tâches","▣"],["VIP","◇"],["Gains","▤"],["Profil","♙"]
+    ["Accueil","⌂"],["Asa sy vidéo","▶"],["Valisoa","★"],["VIP MoraAsa","♛"],["Chat","☷"]
   ];
   const make = (tag, cls, text) => {
     const node = document.createElement(tag);
@@ -16,8 +16,8 @@
   };
   function setPage(name) {
     active = name;
-    const vipPage = dashboard.querySelector('[data-member-page="VIP"]');
-    if (name === "VIP") {
+    const vipPage = dashboard.querySelector('[data-member-page="VIP MoraAsa"]');
+    if (name === "VIP MoraAsa") {
       const vipSection = document.querySelector("#vipMemberSection");
       if (vipSection && vipPage && vipSection.parentElement !== vipPage) vipPage.append(vipSection);
       if (vipSection) {
@@ -54,17 +54,19 @@
     const brand = make("div","inadvice-brandbar");
     const mark = make("span","inadvice-mark","M");
     const brandText = make("div","inadvice-brand-copy");
-    brandText.append(make("strong","","MoraAsa"),make("small","","WATCH · REVIEW · EARN"));
+    brandText.append(make("strong","","MoraAsa"),make("small","","MADAGASIKARA · ASA SY VALISOA"));
     const actions = make("div","inadvice-brand-actions");
     const bell = make("span","inadvice-bell","♧");
+    bell.setAttribute("aria-label","Fampandrenesana");
     const avatar = make("span","inadvice-avatar","M");
+    avatar.setAttribute("aria-label","Profil");
     const menuButton = make("button","inadvice-menu-toggle","☰ Menu");
     menuButton.type = "button";
     menuButton.setAttribute("aria-expanded","false");
     const menuPanel = make("div","inadvice-menu-panel");
     menuPanel.hidden = true;
     menuPanel.setAttribute("aria-label","Menu espace membre");
-    [["Accueil","⌂"],["Tâches","▣"],["VIP","◇"],["Gains","▤"],["Profil","♙"],["Annonceur","▣"]].forEach(([name,glyph])=>{
+    [["Accueil","⌂"],["Asa sy vidéo","▶"],["Valisoa","★"],["Retrait","↗"],["VIP MoraAsa","♛"],["Chat","☷"],["Profil","♙"],["Annonceur","▣"]].forEach(([name,glyph])=>{
       const item=make("button","inadvice-menu-link",glyph+"  "+name);
       item.type="button";
       item.addEventListener("click",()=>{menuPanel.hidden=true;menuButton.setAttribute("aria-expanded","false");setPage(name);});
@@ -76,9 +78,11 @@
 
     const pages = make("div","inadvice-pages");
     const home = make("section","inadvice-page"); home.dataset.memberPage = "Accueil";
-    const tasks = make("section","inadvice-page"); tasks.dataset.memberPage = "Tâches";
-    const vip = make("section","inadvice-page"); vip.dataset.memberPage = "VIP";
-    const gains = make("section","inadvice-page"); gains.dataset.memberPage = "Gains";
+    const tasks = make("section","inadvice-page"); tasks.dataset.memberPage = "Asa sy vidéo";
+    const vip = make("section","inadvice-page"); vip.dataset.memberPage = "VIP MoraAsa";
+    const gains = make("section","inadvice-page"); gains.dataset.memberPage = "Valisoa";
+    const withdrawal = make("section","inadvice-page"); withdrawal.dataset.memberPage = "Retrait";
+    const chat = make("section","inadvice-page"); chat.dataset.memberPage = "Chat";
     const profile = make("section","inadvice-page"); profile.dataset.memberPage = "Profil";
     const advertiser = make("section","inadvice-page"); advertiser.dataset.memberPage = "Annonceur";
 
@@ -94,26 +98,30 @@
       originalStats.classList.add("inadvice-stats");
       home.append(originalStats);
     }
+    const banner = make("div","inadvice-hero");
+    banner.append(make("div","inadvice-hero-copy", "MoraAsa"));
+    banner.append(make("p","","Mitadiava asa madinika, mandrosoa tsikelikely."));
+    home.append(banner);
     const balance = make("div","inadvice-balance");
-    balance.append(make("span","","Solde disponible"));
+    balance.append(make("span","","Valisoa voamarina"));
     const balanceValue = make("strong","",document.querySelector("#memberRewardTotal")?.textContent || "0 Ar");
     balanceValue.id = "inadviceBalanceValue";
     balance.append(balanceValue);
     const gainsShortcut = make("button","inadvice-balance-action","Voir mes gains");
     gainsShortcut.type = "button";
-    gainsShortcut.addEventListener("click",() => setPage("Gains"));
+    gainsShortcut.addEventListener("click",() => setPage("Valisoa"));
     balance.append(gainsShortcut);
     home.insertBefore(balance, originalStats || null);
 
     const homeLinks = make("div","inadvice-home-links");
-    [["Tâches","Voir les tâches"],["VIP","Voir les offres VIP"],["Gains","Historique des gains"]].forEach(([target,label]) => {
+    [["Asa sy vidéo","Hijery vidéo"],["VIP MoraAsa","Hijery VIP"],["Valisoa","Tantaran’ny valisoa"]].forEach(([target,label]) => {
       const b=make("button","inadvice-shortcut",label); b.type="button"; b.addEventListener("click",()=>setPage(target)); homeLinks.append(b);
     });
     home.append(homeLinks);
 
     if (taskSection) { taskSection.classList.add("inadvice-content-card"); tasks.append(taskSection); }
     if (rewardSection) { rewardSection.classList.add("inadvice-content-card"); gains.append(rewardSection); }
-    if (withdrawalSection) { withdrawalSection.classList.add("inadvice-content-card"); gains.append(withdrawalSection); }
+    if (withdrawalSection) { withdrawalSection.classList.add("inadvice-content-card"); withdrawal.append(withdrawalSection); }
     if (existingVipSection) { vip.append(existingVipSection); decorateVip(existingVipSection); }
     if (note) profile.append(note);
     const advertiserChoices = make("section","inadvice-advertiser-choices");
@@ -172,6 +180,12 @@
       accessMessage.hidden=false;
     });
 
+    const sideNav = make("nav","inadvice-side-nav");
+    sideNav.setAttribute("aria-label","Navigation MoraAsa");
+    [["Accueil","⌂"],["Asa sy vidéo","▶"],["Valisoa","★"],["Retrait","↗"],["VIP MoraAsa","♛"],["Chat","☷"],["Profil","♙"],["Annonceur","▣"]].forEach(([name,glyph])=>{
+      const b=make("button","inadvice-side-link",glyph+"  "+name); b.type="button";
+      b.addEventListener("click",()=>setPage(name)); sideNav.append(b);
+    });
     const nav = make("nav","inadvice-bottom-nav");
     nav.setAttribute("aria-label","Navigation espace membre");
     navItems.forEach(([name,glyph]) => {
@@ -181,14 +195,14 @@
       b.addEventListener("click",()=>setPage(name));
       nav.append(b);
     });
-    pages.append(home,tasks,vip,gains,profile,advertiser);
-    card.replaceChildren(brand,pages,nav);
+    pages.append(home,tasks,gains,withdrawal,vip,chat,profile,advertiser);
+    card.replaceChildren(brand,sideNav,pages,nav);
     setPage("Accueil");
     // VIP can be created asynchronously by vip.js after the member dashboard.
     // Watch the whole document so it is mounted in the VIP page regardless of load order.
     const mountVipSection = () => {
       const vipSection = document.querySelector("#vipMemberSection");
-      const vipPage = dashboard.querySelector('[data-member-page="VIP"]');
+      const vipPage = dashboard.querySelector('[data-member-page="VIP MoraAsa"]');
       if (!vipSection || !vipPage) return;
       if (vipSection.parentElement !== vipPage) vipPage.append(vipSection);
       vipSection.hidden = false;
@@ -246,7 +260,7 @@
   });
   document.addEventListener("moraasa:vip-ready",()=>{
     const vip=document.querySelector("#vipMemberSection");
-    if(vip){const target=dashboard.querySelector('[data-member-page="VIP"]');if(target)target.append(vip);decorateVip(vip);}
+    if(vip){const target=dashboard.querySelector('[data-member-page="VIP MoraAsa"]');if(target)target.append(vip);decorateVip(vip);}
   });
   dashboard.addEventListener("click",event=>{
     const signout=event.target.closest("#signOutButton");
