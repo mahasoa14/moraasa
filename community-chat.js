@@ -18,6 +18,7 @@
   function buildPanel(host, isAdmin) {
     if (!host || host.querySelector(".moraasa-community-chat")) return;
     const panel=make("section","moraasa-community-chat");
+    panel.dataset.admin=isAdmin?"yes":"no";
     panel.append(make("div","mcc-heading",isAdmin?"Chat iombonan'ny mpikambana":"Chat iombonana"));
     panel.append(make("p","mcc-intro","Asehoy eto ny hevitra, fanontaniana ary fitarainana. Hitan'ny mpikambana sy ny fitantanana ny hafatra rehetra."));
     const messages=make("div","mcc-messages");
@@ -100,7 +101,7 @@
     if(error||!data)return;
     currentRole=data.role;
     const isAdmin=data.role==="super_admin"||data.role==="admin";
-    if(data.account_status!=="active"&&!isAdmin)return;
+    if(data.account_status!=="active")return;
     if(isAdmin){
       const adminDashboard=document.querySelector("#adminDashboard");
       if(adminDashboard) {
@@ -132,8 +133,8 @@
     channel=client.channel("moraasa-community-chat")
       .on("postgres_changes",{event:"*",schema:"public",table},payload=>{
         document.querySelectorAll(".moraasa-community-chat .mcc-messages").forEach(node=>{
-          const admin=node.closest(".moraasa-community-chat")?.querySelector(".mcc-heading")?.textContent?.includes("fitantanana");
-          loadMessages(node,!!admin);
+          const admin=node.closest(".moraasa-community-chat")?.dataset.admin==="yes";
+          loadMessages(node,admin);
         });
       }).subscribe();
   }
