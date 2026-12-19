@@ -10,7 +10,6 @@
   const searchInput = document.querySelector("#memberSearch");
   const statusFilter = document.querySelector("#memberStatusFilter");
   const refreshButton = document.querySelector("#refreshMembers");
-  const deleteTestMembersButton = document.querySelector("#deleteTestMembers");
   let memberRows = [];
   let renderVersion = 0;
   let advertiserRows = [];
@@ -688,7 +687,6 @@
   searchInput?.addEventListener("input",renderMemberRows);
   statusFilter?.addEventListener("change",renderMemberRows);
   refreshButton?.addEventListener("click",loadMembers);
-  deleteTestMembersButton?.addEventListener("click",deleteAllTestMembers);
   document.querySelector("#refreshAdvertisers")?.addEventListener("click",loadAdvertisers);
   document.querySelector("#refreshCampaigns")?.addEventListener("click",loadCampaigns);
   document.querySelector("#refreshAdminTasks")?.addEventListener("click",loadAdminTasks);
