@@ -10,6 +10,7 @@
   const searchInput = document.querySelector("#memberSearch");
   const statusFilter = document.querySelector("#memberStatusFilter");
   const refreshButton = document.querySelector("#refreshMembers");
+  const deleteTestMembersButton = document.querySelector("#deleteTestMembers");
   let memberRows = [];
   let renderVersion = 0;
   let advertiserRows = [];
@@ -178,9 +179,7 @@
 
   async function deleteManagedAccount(account,button){
     if(!client||!activeAdminId||!account?.id)return;
-    if(!window.confirm("Hamafa tanteraka ny kaonty "+account.label+" ve ianao? Tsy azo averina ity hetsika ity."))return;
-    const phrase=window.prompt("Soraty FAFAO mba hanamafisana ny famafana ny kaonty "+account.label+".");
-    if(phrase!=="FAFAO"){showListMessage("Nofoanana ny famafana.",true);return;}
+    if(!window.confirm("Fafaina?"))return;
     if(button)button.disabled=true;
     showListMessage("Eo am-panamarinana sy famafana ny kaonty...");
     try{
@@ -220,29 +219,17 @@
 
   async function deleteAllTestMembers(){
     if(!client||!activeAdminId||!deleteTestMembersButton)return;
-    const first=window.confirm("Hamafa ny kaonty MPikambana rehetra (role=member) ve ianao? Voafafa miaraka amin'izany ny mombamomba azy sy ny angona mifamatotra aminy. Tsy azo averina ity hetsika ity. Tsy voakitika ny Super Admin, Annonceurs, campagnes ary VIP.");
-    if(!first)return;
-    const phrase=window.prompt("Mba hanamafisana, soraty marina ity teny ity: FAFAO_MPIKAMBANA_FITSAPANA");
-    if(phrase!=="FAFAO_MPIKAMBANA_FITSAPANA") {
-      showListMessage("Nofoanana ny famafana: tsy nifanaraka ny fanamafisana.",true);
-      return;
-    }
+    if(!window.confirm("Fafaina?"))return;
     deleteTestMembersButton.disabled=true;
-    showListMessage("Hamarinin'ny rafitra aloha ny zo Super Admin. Tsy mbola misy kaonty voafafa...");
+    showListMessage("Eo am-panamarinana...");
     try{
       const check=await invokeTestMemberCleanup(true);
-      if(check?.dry_run!==true||check?.ok!==true)throw new Error("Tsy nahomby ny fanamarinana mialoha. Tsy nisy kaonty voafafa.");
-      const eligible=Number(check.eligible||0);
-      if(!window.confirm("Voamarina ny zo Super Admin. Kaonty mpikambana "+eligible+" no ho voafafa. Tohizana ve?")) {
-        showListMessage("Nofoanana ny famafana. Tsy nisy kaonty voafafa.");
-        return;
-      }
-      showListMessage("Voamarina ny zo. Eo am-panatanterahana ny famafana...");
+      if(check?.dry_run!==true||check?.ok!==true)throw new Error("Tsy nahomby ny fanamarinana.");
       const result=await invokeTestMemberCleanup(false);
       showListMessage((result?.message||"Vita.")+" Isany voafafa: "+(result?.deleted??0)+".");
       await loadMembers();
     }catch(error){
-      showListMessage("Tsy nahomby ny fanamarinana/famafana: "+(error?.message||"Hadisoana tsy fantatra.")+". Tsy nisy famafana raha tsy nandalo ny fanamarinana mialoha.",true);
+      showListMessage("Tsy nahomby: "+(error?.message||"Hadisoana tsy fantatra."),true);
     }finally{
       deleteTestMembersButton.disabled=false;
     }
@@ -687,6 +674,7 @@
   searchInput?.addEventListener("input",renderMemberRows);
   statusFilter?.addEventListener("change",renderMemberRows);
   refreshButton?.addEventListener("click",loadMembers);
+  deleteTestMembersButton?.addEventListener("click",deleteAllTestMembers);
   document.querySelector("#refreshAdvertisers")?.addEventListener("click",loadAdvertisers);
   document.querySelector("#refreshCampaigns")?.addEventListener("click",loadCampaigns);
   document.querySelector("#refreshAdminTasks")?.addEventListener("click",loadAdminTasks);
