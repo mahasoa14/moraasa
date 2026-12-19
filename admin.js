@@ -127,6 +127,10 @@
       pill.textContent=row.account_status==="active"?words.active:row.account_status==="inactive"?words.inactive:words.unknown;
       state.append(pill);
       const actions=document.createElement("td");
+      const remove=document.createElement("button");
+      remove.type="button";remove.className="secondary-button";remove.textContent="Fafao";
+      remove.addEventListener("click",()=>deleteManagedAccount({id:row.id,label:row.full_name||words.unnamed},remove));
+      actions.append(remove);
       const reset=document.createElement("button");
       reset.type="button";reset.className="secondary-button";
       reset.textContent="Hanova tenimiafina";
@@ -171,6 +175,28 @@
       newPassword="";
       button.disabled=false;
     }
+  }
+
+  async function deleteManagedAccount(account,button){
+    if(!client||!activeAdminId||!account?.id)return;
+    if(!window.confirm("Hamafa tanteraka ny kaonty "+account.label+" ve ianao? Tsy azo averina ity hetsika ity."))return;
+    const phrase=window.prompt("Soraty FAFAO mba hanamafisana ny famafana ny kaonty "+account.label+".");
+    if(phrase!=="FAFAO"){showListMessage("Nofoanana ny famafana.",true);return;}
+    if(button)button.disabled=true;
+    showListMessage("Eo am-panamarinana sy famafana ny kaonty...");
+    try{
+      const {data,error}=await client.functions.invoke("admin-delete-account",{body:{user_id:account.id}});
+      if(error){
+        let detail=error.message||"Hadisoana tsy fantatra.";
+        try{const response=error.context;if(response&&typeof response.clone==="function"){const payload=await response.clone().json();detail=payload?.error||payload?.message||detail;}}catch(_){}
+        throw new Error(detail);
+      }
+      if(data?.error||data?.ok!==true)throw new Error(data?.error||"Tsy voamarina ny fahombiazan'ny famafana.");
+      showListMessage(data.message||"Voafafa ny kaonty.");
+      await Promise.all([loadMembers(),loadAdvertisers()]);
+    }catch(error){
+      showListMessage("Tsy nahomby ny famafana: "+(error?.message||"Hadisoana tsy fantatra."),true);
+    }finally{if(button)button.disabled=false;}
   }
 
   async function invokeTestMemberCleanup(dryRun){
@@ -251,6 +277,11 @@
       [row.business_name,row.owner_name,row.phone].forEach(value=>{const td=document.createElement("td");td.textContent=value||"—";tr.append(td)});
       const status=document.createElement("td");status.textContent=row.status==="approved"?w.approvedApp:row.status==="rejected"?w.rejectedApp:w.pendingApp;tr.append(status);
       const actions=document.createElement("td");
+      if(row.user_id){
+        const remove=document.createElement("button");remove.type="button";remove.className="secondary-button";remove.textContent="Fafao";
+        remove.addEventListener("click",()=>deleteManagedAccount({id:row.user_id,label:row.business_name||row.owner_name||"annonceur"},remove));
+        actions.append(remove);
+      }
       if(row.status==="pending"){
         const yes=document.createElement("button");yes.type="button";yes.className="secondary-button";yes.textContent=w.approve;yes.addEventListener("click",()=>reviewAdvertiser(row.id,"approved"));
         const no=document.createElement("button");no.type="button";no.className="secondary-button";no.textContent=w.reject;no.addEventListener("click",()=>reviewAdvertiser(row.id,"rejected"));
