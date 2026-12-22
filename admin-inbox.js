@@ -106,6 +106,17 @@
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         card.append(link);
+      } else if (item.proofPath) {
+        const proofButton = el("button", t().proofLink, "secondary-button");
+        proofButton.type = "button";
+        proofButton.addEventListener("click", async () => {
+          proofButton.disabled = true;
+          const {data,error} = await client.storage.from("vip-payment-proofs").createSignedUrl(item.proofPath, 300);
+          proofButton.disabled = false;
+          if (error || !data?.signedUrl) { setMessage(t().error + ": " + (error?.message || "Tsy afaka nanokatra ny porofo."), true); return; }
+          window.open(data.signedUrl, "_blank", "noopener");
+        });
+        card.append(proofButton);
       }
       const actions = el("div", undefined, "admin-members-actions");
       addAction(actions, t().approve, () => decide(item, "approved"));
@@ -118,6 +129,9 @@
   async function load() {
     if (!adminId || busy) return;
     refresh.disabled = true;
+    root.querySelector("#adminRequestsInboxTitle").textContent = t().title;
+    root.querySelector(".admin-members-heading p").textContent = t().intro;
+    refresh.textContent = t().refresh;
     setMessage(t().loading);
     list.replaceChildren();
     const queries = await Promise.all([
