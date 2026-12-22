@@ -20,9 +20,9 @@
   panel.replaceChildren();
   const langCode=lang?.value||"mg";
   const labels={
-   mg:{title:"Dingana Stage sy VIP",loading:"Hamarininay ny satan'ny Stage sy VIP...",stage:"Ao anatin'ny Stage 5 andro ianao.",until:"Hifarana amin'ny: ",remaining:"Mbola afaka manao asa sy manangona valisoa ianao. Tsy mbola azo atao ny retrait.",vip:"Tapitra ny Stage 5 andro. Mila misafidy VIP ianao ary miandry ny fankatoavan'ny Super Admin vao afaka mangataka retrait.",active:"VIP mavitrika. Afaka mangataka retrait ianao raha ampy ny solde.",expired:"Tapitra na tsy mavitrika intsony ny VIP. Mila havaozina sy ankatoavin'ny Super Admin.",error:"Tsy afaka nanamarina ny satan'ny Stage/VIP. Voasakana vonjimaika ny retrait mba hiarovana ny kaontinao.",goVip:"Jereo ny tolotra VIP"},
-   fr:{title:"Période Stage et VIP",loading:"Vérification du statut Stage et VIP...",stage:"Vous êtes dans votre période Stage de 5 jours.",until:"Fin de la période : ",remaining:"Vous pouvez effectuer des tâches et cumuler des récompenses. Les retraits ne sont pas encore autorisés.",vip:"La période Stage est terminée. Choisissez un VIP et attendez l'approbation du Super Admin avant de demander un retrait.",active:"VIP actif. Vous pouvez demander un retrait si votre solde est suffisant.",expired:"Votre VIP est expiré ou inactif. Il doit être renouvelé et approuvé par le Super Admin.",error:"Impossible de vérifier le statut Stage/VIP. Les retraits sont temporairement bloqués pour protéger votre compte.",goVip:"Voir les offres VIP"},
-   en:{title:"Stage and VIP status",loading:"Checking your Stage and VIP status...",stage:"You are in your 5-day Stage period.",until:"Stage ends: ",remaining:"You can complete tasks and accumulate rewards. Withdrawals are not available yet.",vip:"Your 5-day Stage has ended. Choose a VIP plan and wait for Super Admin approval before requesting a withdrawal.",active:"Active VIP. You may request a withdrawal if your balance is sufficient.",expired:"Your VIP has expired or is inactive. It must be renewed and approved by the Super Admin.",error:"Could not verify Stage/VIP status. Withdrawals are temporarily blocked to protect your account.",goVip:"View VIP plans"}
+   mg:{title:"Satan'ny Stage sy VIP",loading:"Hamarininay ny satan'ny VIP...",stage:"STAGIER — mbola tsy nisafidy VIP ianao.",remaining:"Afaka misafidy sy mividy VIP avy hatrany ianao. Afaka manao asa sy manangona valisoa ihany koa.",active:"VIP ACTIVE. Afaka mangataka retrait ianao raha ampy ny solde.",expired:"Tapitra na tsy mavitrika intsony ny VIP. Mila mividy na manavao VIP ianao.",error:"Tsy afaka nanamarina ny satan'ny VIP. Voasakana vonjimaika ny retrait mba hiarovana ny kaontinao.",goVip:"Jereo sy vidio ny VIP"},
+   fr:{title:"Statut Stage et VIP",loading:"Vérification du statut VIP...",stage:"STAGIER — vous n'avez pas encore choisi de VIP.",remaining:"Vous pouvez choisir et acheter un VIP immédiatement. Vous pouvez aussi effectuer des tâches et cumuler des récompenses.",active:"VIP ACTIF. Vous pouvez demander un retrait si votre solde est suffisant.",expired:"Votre VIP est expiré ou inactif. Vous devez acheter ou renouveler un VIP.",error:"Impossible de vérifier le statut VIP. Les retraits sont temporairement bloqués pour protéger votre compte.",goVip:"Voir et acheter un VIP"},
+   en:{title:"Stage and VIP status",loading:"Checking your VIP status...",stage:"STAGIER — you have not chosen a VIP yet.",remaining:"You can choose and buy a VIP immediately. You can also complete tasks and earn rewards.",active:"ACTIVE VIP. You may request a withdrawal if your balance is sufficient.",expired:"Your VIP has expired or is inactive. You need to buy or renew a VIP.",error:"Could not verify VIP status. Withdrawals are temporarily blocked to protect your account.",goVip:"View and buy VIP"}
   };
   const d=labels[langCode]||labels.mg;
   const heading=document.createElement("strong");heading.textContent=d.title;panel.append(heading);
@@ -30,29 +30,21 @@
   panel.hidden=false;
   memberAccessState={allowed:false,profile,vip:null};
   if(button)button.disabled=true;
-  if(!profile?.created_at){body.textContent=d.error;return;}
-  const createdAt=new Date(profile.created_at);
-  if(Number.isNaN(createdAt.getTime())){body.textContent=d.error;return;}
-  const stageEnd=new Date(createdAt.getTime()+5*24*60*60*1000);
-  const now=new Date();
-  const inStage=now<stageEnd;
   const vipResult=await client.from("member_vips").select("status,expires_at").eq("member_id",user.id).maybeSingle();
   if(vipResult.error){body.textContent=d.error;return;}
   const vip=vipResult.data;
+  const now=new Date();
   const vipActive=Boolean(vip&&vip.status==="active"&&vip.expires_at&&new Date(vip.expires_at)>now);
-  memberAccessState={allowed:!inStage&&vipActive,profile,vip};
-  if(inStage){
-   body.textContent=d.stage+" "+d.until+stageEnd.toLocaleString();
-   const detail=document.createElement("p");detail.textContent=d.remaining;panel.append(detail);
-  }else if(vipActive){
+  memberAccessState={allowed:vipActive,profile,vip};
+  if(vipActive){
    body.textContent=d.active;
   }else{
-   body.textContent=vip?d.expired:d.vip;
+   body.textContent=vip?d.expired:d.stage;
+   const detail=document.createElement("p");detail.textContent=d.remaining;panel.append(detail);
    const link=document.createElement("a");link.href="#vipMemberSection";link.className="stage-vip-link";link.textContent=d.goVip;panel.append(link);
   }
   if(button)button.disabled=!memberAccessState.allowed;
  }
-
  async function loadApplication(user,profile){
   if(!application||!client)return;
   if(profile?.role!=="member"||profile?.account_status!=="active"){application.hidden=true;return}
