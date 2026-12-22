@@ -114,7 +114,15 @@
     home.insertBefore(balance, originalStats || null);
 
     const homeLinks = make("div","inadvice-home-links");
-    [["Asa sy vidéo","Hijery vidéo"],["VIP MoraAsa","Hijery VIP"],["Valisoa","Tantaran’ny valisoa"]].forEach(([target,label]) => {
+    const stageButton = make("button","inadvice-shortcut","STAGIER · Hijery vidéo rehetra");
+    stageButton.type = "button";
+    stageButton.addEventListener("click",() => {
+      setPage("Asa sy vidéo");
+      const panel = dashboard.querySelector("#videoTasksPanel");
+      if (panel) panel.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    homeLinks.append(stageButton);
+    [["VIP MoraAsa","Hijery VIP"],["Valisoa","Tantaran’ny valisoa"]].forEach(([target,label]) => {
       const b=make("button","inadvice-shortcut",label); b.type="button"; b.addEventListener("click",()=>setPage(target)); homeLinks.append(b);
     });
     home.append(homeLinks);
