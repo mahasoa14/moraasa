@@ -126,6 +126,20 @@
     });
   }
 
+  async function fetchAllPending(table, columns) {
+    const rows = [];
+    for (let offset = 0; ; offset += 500) {
+      const result = await client.from(table).select(columns)
+        .eq("status", "pending")
+        .order("created_at", {ascending:false})
+        .range(offset, offset + 499);
+      if (result.error) return {data:null,error:result.error};
+      const page = result.data || [];
+      rows.push(...page);
+      if (page.length < 500) return {data:rows,error:null};
+    }
+  }
+
   async function load() {
     if (!adminId || busy) return;
     refresh.disabled = true;
@@ -135,21 +149,11 @@
     setMessage(t().loading);
     list.replaceChildren();
     const queries = await Promise.all([
-      client.from("advertiser_applications")
-        .select("id,user_id,business_name,owner_name,phone,activity_type,status,created_at")
-        .eq("status", "pending").order("created_at", {ascending:false}).limit(500),
-      client.from("campaign_payments")
-        .select("id,campaign_id,advertiser_id,payment_method,sender_name,sender_phone,amount,transaction_reference,proof_url,status,admin_notes,created_at")
-        .eq("status", "pending").order("created_at", {ascending:false}).limit(500),
-      client.from("vip_payments")
-        .select("id,member_id,amount,payment_method,sender_name,sender_phone,transaction_reference,proof_path,status,created_at,vip_plans(name)")
-        .eq("status", "pending").order("created_at", {ascending:false}).limit(500),
-      client.from("withdrawal_requests")
-        .select("id,member_id,method,phone,amount,status,created_at")
-        .eq("status", "pending").order("created_at", {ascending:false}).limit(500),
-      client.from("submissions")
-        .select("id,task_id,member_id,proof_text,proof_url,status,created_at")
-        .eq("status", "pending").order("created_at", {ascending:false}).limit(500)
+      fetchAllPending("advertiser_applications","id,user_id,business_name,owner_name,phone,activity_type,status,created_at"),
+      fetchAllPending("campaign_payments","id,campaign_id,advertiser_id,payment_method,sender_name,sender_phone,amount,transaction_reference,proof_url,status,admin_notes,created_at"),
+      fetchAllPending("vip_payments","id,member_id,amount,payment_method,sender_name,sender_phone,transaction_reference,proof_path,status,created_at,vip_plans(name)"),
+      fetchAllPending("withdrawal_requests","id,member_id,method,phone,amount,status,created_at"),
+      fetchAllPending("submissions","id,task_id,member_id,proof_text,proof_url,status,created_at")
     ]);
     refresh.disabled = false;
     const categories = [
@@ -181,7 +185,6 @@
     requests = next;
     render();
     if (failures.length) setMessage(t().error+": "+failures.join(" | "), true);
-    if (next.length >= 2500) setMessage("Maro loatra ny fangatahana naseho; jereo ny lisitra tsirairay raha misy mihoatra ny 500 isaky ny sokajy.", true);
   }
 
   async function decide(item, decision) {
