@@ -12,7 +12,7 @@
       refresh:"Havaozy", loading:"Ampidirina ny fangatahana...", empty:"Tsy misy fangatahana miandry amin'izao fotoana izao.",
       error:"Tsy afaka naka ny fangatahana", approve:"Ankatoavy", reject:"Lavina", confirm:"Hamarino ny fanapahan-kevitra?",
       reason:"Antony fandavana (tsy voatery):", saved:"Voatahiry ny fanapahan-kevitra.", stale:"Efa nohavaozina na tsy miandry intsony ity fangatahana ity.",
-      advertiser:"Fisoratana annonceur", campaign:"Fandoavana campagne", vip:"Fividianana VIP", withdrawal:"Fangatahana retrait", proof:"Porofo asa",
+      advertiser:"Fisoratana annonceur", campaign:"Fandoavana campagne", campaignActivation:"Fanekena campagne", vip:"Fividianana VIP", withdrawal:"Fangatahana retrait", proof:"Porofo asa",
       sender:"Mpandefa", phone:"Finday", amount:"Vola", reference:"Référence", plan:"Tolotra", business:"Orinasa", owner:"Tompon'andraikitra",
       member:"Mpikambana", task:"Asa", date:"Daty", status:"Sata", proofLink:"Jereo ny porofo",
       paymentWarning:"Hamarino aloha amin'ny kaonty mpandray fa tena tafiditra ny vola. Hanamarina ny fandoavana ve?",
@@ -23,7 +23,7 @@
       refresh:"Actualiser", loading:"Chargement des demandes...", empty:"Aucune demande en attente.",
       error:"Impossible de charger les demandes", approve:"Approuver", reject:"Refuser", confirm:"Confirmer cette décision ?",
       reason:"Motif du refus (facultatif) :", saved:"Décision enregistrée.", stale:"Cette demande a déjà été traitée ou n'est plus en attente.",
-      advertiser:"Inscription annonceur", campaign:"Paiement de campagne", vip:"Achat VIP", withdrawal:"Demande de retrait", proof:"Preuve de tâche",
+      advertiser:"Inscription annonceur", campaign:"Paiement de campagne", campaignActivation:"Validation de campagne", vip:"Achat VIP", withdrawal:"Demande de retrait", proof:"Preuve de tâche",
       sender:"Expéditeur", phone:"Téléphone", amount:"Montant", reference:"Référence", plan:"Offre", business:"Entreprise", owner:"Responsable",
       member:"Membre", task:"Tâche", date:"Date", status:"Statut", proofLink:"Voir la preuve",
       paymentWarning:"Vérifiez sur le compte destinataire que les fonds sont réellement reçus. Confirmer le paiement ?",
@@ -34,7 +34,7 @@
       refresh:"Refresh", loading:"Loading requests...", empty:"No requests are currently waiting.",
       error:"Could not load requests", approve:"Approve", reject:"Reject", confirm:"Confirm this decision?",
       reason:"Reason for rejection (optional):", saved:"Decision saved.", stale:"This request has already been handled or is no longer pending.",
-      advertiser:"Advertiser application", campaign:"Campaign payment", vip:"VIP purchase", withdrawal:"Withdrawal request", proof:"Task proof",
+      advertiser:"Advertiser application", campaign:"Campaign payment", campaignActivation:"Campaign approval", vip:"VIP purchase", withdrawal:"Withdrawal request", proof:"Task proof",
       sender:"Sender", phone:"Phone", amount:"Amount", reference:"Reference", plan:"Plan", business:"Business", owner:"Contact",
       member:"Member", task:"Task", date:"Date", status:"Status", proofLink:"View proof",
       paymentWarning:"Verify that the funds were actually received in the recipient account. Confirm payment?",
@@ -151,14 +151,15 @@
     const queries = await Promise.all([
       fetchAllPending("advertiser_applications","id,user_id,business_name,owner_name,phone,activity_type,status,created_at"),
       fetchAllPending("campaign_payments","id,campaign_id,advertiser_id,payment_method,sender_name,sender_phone,amount,transaction_reference,proof_url,status,admin_notes,created_at"),
+      fetchAllPending("campaigns","id,title,budget_total,budget_remaining,reward_per_task,status,video_path,video_duration_seconds,created_at"),
       fetchAllPending("vip_payments","id,member_id,amount,payment_method,sender_name,sender_phone,transaction_reference,proof_path,status,created_at,vip_plans(name)"),
       fetchAllPending("withdrawal_requests","id,member_id,method,phone,amount,status,created_at"),
       fetchAllPending("submissions","id,task_id,member_id,proof_text,proof_url,status,created_at")
     ]);
     refresh.disabled = false;
     const categories = [
-      ["advertiser", queries[0]], ["campaign", queries[1]], ["vip", queries[2]],
-      ["withdrawal", queries[3]], ["proof", queries[4]]
+      ["advertiser", queries[0]], ["campaign", queries[1]], ["campaignActivation", queries[2]], ["vip", queries[3]],
+      ["withdrawal", queries[4]], ["proof", queries[5]]
     ];
     const failures = [];
     const next = [];
@@ -173,6 +174,8 @@
           details:[t().business+": "+(row.business_name||"—"),t().owner+": "+(row.owner_name||"—"),t().phone+": "+(row.phone||"—"),"Activité: "+(row.activity_type||"—")]});
         if (type === "campaign") next.push({...base, label:t().campaign, row,
           details:[t().sender+": "+(row.sender_name||"—"),t().phone+": "+(row.sender_phone||"—"),t().amount+": "+money(row.amount),t().reference+": "+(row.transaction_reference||"—"),"Fomba: "+(row.payment_method||"—")],proofUrl:row.proof_url||null});
+        if (type === "campaignActivation") next.push({...base, label:t().campaignActivation, row,
+          details:["Campagne: "+(row.title||"—"),"Tetibola: "+money(row.budget_total),"Valisoa: "+money(row.reward_per_task),"Vidéo: "+(row.video_duration_seconds||0)+"s"]});
         if (type === "vip") next.push({...base, label:t().vip, row,
           details:[t().member+": "+shortId(row.member_id),t().plan+": "+(row.vip_plans?.name||"VIP"),t().amount+": "+money(row.amount),t().sender+": "+(row.sender_name||"—"),t().phone+": "+(row.sender_phone||"—"),t().reference+": "+(row.transaction_reference||"—")],
           proofPath:row.proof_path||null});
@@ -207,6 +210,30 @@
         p_application_id:item.id, p_decision:decision, p_rejection_reason:reason
       });
       error = result.error;
+    } else if (item.type === "campaignActivation") {
+      if (!reject) {
+        if (!item.row.video_path || Number(item.row.video_duration_seconds) !== 15) {
+          setMessage("Tsy azo alefa: tsy mbola misy vidéo 15 segondra voatahiry.", true);
+          return;
+        }
+        const funding = await client.from("campaign_payments").select("amount")
+          .eq("campaign_id", item.id).eq("status", "confirmed");
+        if (funding.error) { setMessage(t().error + ": " + funding.error.message, true); return; }
+        const confirmed = (funding.data || []).reduce((sum, p) => sum + Number(p.amount || 0), 0);
+        if (confirmed < Number(item.row.budget_total || 0)) {
+          setMessage("Tsy azo alefa: mbola tsy voamarina ny fandoavana feno (" +
+            money(confirmed) + " / " + money(item.row.budget_total) + ").", true);
+          return;
+        }
+      }
+      const result = await client.from("campaigns").update({status:reject?"rejected":"active"})
+        .eq("id",item.id).eq("status","pending").select("id");
+      error = result.error;
+      if (!error && !result.data?.length) {
+        setMessage(t().stale, true);
+        await load();
+        return;
+      }
     } else if (item.type === "vip") {
       const result = await client.rpc("review_vip_payment", {
         p_payment_id:item.id, p_decision:decision, p_admin_notes:reason
