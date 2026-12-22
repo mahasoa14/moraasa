@@ -100,6 +100,27 @@
       details.style.gap = "5px";
       item.details.forEach(line => details.append(el("p", line)));
       card.append(details);
+      if (item.videoPath) {
+        const videoButton = el("button", "Jereo ny vidéo", "secondary-button");
+        videoButton.type = "button";
+        videoButton.addEventListener("click", async () => {
+          const popup = window.open("about:blank", "_blank");
+          if (!popup) {
+            setMessage("Avelao ny navigateur hanokatra onglet vaovao hijerena vidéo.", true);
+            return;
+          }
+          videoButton.disabled = true;
+          const {data,error} = await client.storage.from("campaign-videos").createSignedUrl(item.videoPath, 600);
+          videoButton.disabled = false;
+          if (error || !data?.signedUrl) {
+            popup.close();
+            setMessage(t().error + ": " + (error?.message || "Tsy afaka nanokatra ny vidéo."), true);
+            return;
+          }
+          popup.location.href = data.signedUrl;
+        });
+        card.append(videoButton);
+      }
       if (item.proofUrl) {
         const link = el("a", t().proofLink);
         link.href = item.proofUrl;
@@ -174,7 +195,7 @@
           details:[t().business+": "+(row.business_name||"—"),t().owner+": "+(row.owner_name||"—"),t().phone+": "+(row.phone||"—"),"Activité: "+(row.activity_type||"—")]});
         if (type === "campaign") next.push({...base, label:t().campaign, row,
           details:[t().sender+": "+(row.sender_name||"—"),t().phone+": "+(row.sender_phone||"—"),t().amount+": "+money(row.amount),t().reference+": "+(row.transaction_reference||"—"),"Fomba: "+(row.payment_method||"—")],proofUrl:row.proof_url||null});
-        if (type === "campaignActivation") next.push({...base, label:t().campaignActivation, row,
+        if (type === "campaignActivation") next.push({...base, label:t().campaignActivation, row, videoPath:row.video_path||null,
           details:["Campagne: "+(row.title||"—"),"Tetibola: "+money(row.budget_total),"Valisoa: "+money(row.reward_per_task),"Vidéo: "+(row.video_duration_seconds||0)+"s"]});
         if (type === "vip") next.push({...base, label:t().vip, row,
           details:[t().member+": "+shortId(row.member_id),t().plan+": "+(row.vip_plans?.name||"VIP"),t().amount+": "+money(row.amount),t().sender+": "+(row.sender_name||"—"),t().phone+": "+(row.sender_phone||"—"),t().reference+": "+(row.transaction_reference||"—")],
