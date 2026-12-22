@@ -141,7 +141,7 @@
   }
 
   async function load() {
-    if (!adminId || busy) return;
+    if (!adminId) return;
     refresh.disabled = true;
     root.querySelector("#adminRequestsInboxTitle").textContent = t().title;
     root.querySelector(".admin-members-heading p").textContent = t().intro;
