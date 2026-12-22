@@ -41,7 +41,7 @@
   <script src="vip.js" defer></script>
   <script src="member-inadvice-ui.js" defer></script>
   <script src="community-chat.js" defer></script>
-  <script src="admin-dashboard-ui.js" defer></script>
+  <script src="admin-inbox.js" defer></script>\n  <script src="admin-dashboard-ui.js" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
@@ -237,7 +237,16 @@
           <article><span data-admin-i18n="tasks">Asa</span><strong id="adminStatTasks">—</strong><small data-admin-i18n="statsLive">Isan'ny voarakitra</small></article>
           <article><span data-admin-i18n="proofs">Porofo miandry</span><strong id="adminStatProofs">—</strong><small data-admin-i18n="statsPending">Miandry fanamarinana</small></article>
         </div>
-        <nav class="dashboard-nav admin-dashboard-nav" aria-label="Fizarana fitantanana"><a href="#adminMembersSection">Mpikambana</a><a href="#campaignManagementSection">Campagnes</a><a href="#adminTaskSection">Asa sy vidéo</a><a href="#advertiserManagementSection">Annonceurs</a><a href="#proofManagementSection">Porofo</a><a href="#rewardManagementSection">Valisoa</a><a href="#withdrawAdminSection">Retrait</a></nav>
+        <nav class="dashboard-nav admin-dashboard-nav" aria-label="Fizarana fitantanana"><a href="#adminRequestsInbox">Fangatahana rehetra</a><a href="#adminMembersSection">Mpikambana</a><a href="#campaignManagementSection">Campagnes</a><a href="#adminTaskSection">Asa sy vidéo</a><a href="#advertiserManagementSection">Annonceurs</a><a href="#proofManagementSection">Porofo</a><a href="#rewardManagementSection">Valisoa</a><a href="#withdrawAdminSection">Retrait</a></nav>
+        <section class="admin-members" id="adminRequestsInbox" aria-labelledby="adminRequestsInboxTitle">
+          <div class="admin-members-heading">
+            <div><h3 id="adminRequestsInboxTitle">Fangatahana rehetra</h3><p>Toerana iray hijerena sy handraisana fanapahan-kevitra amin’ireo fangatahana miandry rehetra.</p></div>
+            <div class="admin-members-actions"><strong id="adminRequestsCount" aria-live="polite">—</strong><button type="button" id="refreshAdminRequests" class="secondary-button">Havaozy</button></div>
+          </div>
+          <p id="adminRequestsMessage" class="admin-list-message" role="status" aria-live="polite">Ampidirina ny fangatahana...</p>
+          <div id="adminRequestsList"></div>
+        </section>
+
         <section class="admin-members" id="adminMembersSection" aria-labelledby="memberManagementTitle">
           <div class="admin-members-heading">
             <div><h3 id="memberManagementTitle" data-admin-i18n="memberListTitle">Lisitry ny mpikambana</h3>
