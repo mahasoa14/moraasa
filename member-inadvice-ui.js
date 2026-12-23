@@ -44,6 +44,7 @@
 
     const originalHeading = card.querySelector(".member-heading");
     const originalStats = card.querySelector(".member-stats");
+    const stageStatus = card.querySelector("#memberStageStatus");
     const taskSection = card.querySelector("#memberTasksSection");
     const rewardSection = card.querySelector("#memberRewardsSection");
     const withdrawalSection = card.querySelector("#memberWithdrawalSection");
@@ -98,6 +99,7 @@
       originalStats.classList.add("inadvice-stats");
       home.append(originalStats);
     }
+    if (stageStatus) home.append(stageStatus);
     const banner = make("div","inadvice-hero");
     banner.append(make("div","inadvice-hero-copy", "MoraAsa"));
     banner.append(make("p","","Mitadiava asa madinika, mandrosoa tsikelikely."));
