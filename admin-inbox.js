@@ -238,7 +238,7 @@
           return;
         }
         const funding = await client.from("campaign_payments").select("amount")
-          .eq("campaign_id", item.id).eq("status", "confirmed");
+          .eq("campaign_id", item.row.id).eq("status", "confirmed");
         if (funding.error) { setMessage(t().error + ": " + funding.error.message, true); return; }
         const confirmed = (funding.data || []).reduce((sum, p) => sum + Number(p.amount || 0), 0);
         if (confirmed < Number(item.row.budget_total || 0)) {
