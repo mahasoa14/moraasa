@@ -238,7 +238,7 @@
           return;
         }
         const funding = await client.from("campaign_payments").select("amount")
-          .eq("campaign_id", item.id).eq("status", "confirmed");
+          .eq("campaign_id", item.row.id).eq("status", "confirmed");
         if (funding.error) { setMessage(t().error + ": " + funding.error.message, true); return; }
         const confirmed = (funding.data || []).reduce((sum, p) => sum + Number(p.amount || 0), 0);
         if (confirmed < Number(item.row.budget_total || 0)) {
@@ -298,6 +298,23 @@
         setMessage(t().stale, true);
         await load();
         return;
+      }
+      if (!error && decision === "approved") {
+        // Proof approval does not mint rewards. Video rewards are created only
+        // by submit_video_reaction inside the campaign-budget transaction.
+        const rewardCheck = await client.from("rewards").select("id,status,amount")
+          .eq("task_id", item.row.task_id).eq("member_id", item.row.member_id);
+        if (rewardCheck.error) {
+          setMessage("Nankatoavina ny porofo, saingy tsy voamarina ny valisoa: " + rewardCheck.error.message, true);
+          await load();
+          return;
+        }
+        const credited = (rewardCheck.data || []).filter(reward => reward.status === "credited");
+        if (!credited.length) {
+          setMessage("Nankatoavina ny porofo. Tsy namorona valisoa ny fanamarinana porofo; ny valisoa vidéo dia avy amin'ny réaction voarakitra ao amin'ny campagne.", true);
+          await load();
+          return;
+        }
       }
     }
 

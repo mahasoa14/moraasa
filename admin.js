@@ -352,7 +352,7 @@
   async function ensureProofReward(row,button){
     if(button)button.disabled=true;
     const {data:existing,error}=await client.from("rewards").select("id,status,amount")
-      .eq("task_id",row.task_id).eq("member_id",row.member_id).limit(1);
+      .eq("task_id",row.task_id).eq("member_id",row.member_id);
     if(button)button.disabled=false;
     if(error){showProofMessage(t().proofUpdateError+error.message,true);return;}
     if(existing?.some(item=>item.status==="credited")){
