@@ -1,16 +1,51 @@
-/* Super Admin navigation — presentation only. No database, auth or permission changes. */
+/* Super Admin navigation: one section at a time, including dynamically-added VIP panel. */
 (() => {
   "use strict";
   const dashboard = document.getElementById("adminDashboard");
   if (!dashboard) return;
   const panel = dashboard.querySelector(".admin-panel");
   const nav = panel?.querySelector(".admin-dashboard-nav");
-  const sections = Array.from(panel?.querySelectorAll(".admin-members") || []);
-  if (!nav || !sections.length) return;
-  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  if (!panel || !nav) return;
+
   let currentId = null;
+  let syncing = false;
+
+  function getSections() {
+    return Array.from(panel.querySelectorAll(".admin-members"))
+      .filter(section => section.closest(".admin-panel") === panel && section.id);
+  }
+
+  function labelFor(section) {
+    const heading = section.querySelector("h3");
+    return (heading?.textContent || section.id.replace(/([A-Z])/g, " $1")).trim();
+  }
+
+  function syncMenu() {
+    if (syncing) return;
+    syncing = true;
+    const sections = getSections();
+    const known = new Set(sections.map(section => section.id));
+    Array.from(nav.querySelectorAll('a[href^="#"]')).forEach(link => {
+      const id = (link.getAttribute("href") || "").slice(1);
+      if (!known.has(id)) link.remove();
+    });
+    sections.forEach(section => {
+      let link = nav.querySelector('a[href="#' + section.id + '"]');
+      if (!link) {
+        link = document.createElement("a");
+        link.href = "#" + section.id;
+        nav.append(link);
+      }
+      if (!link.dataset.customLabel) link.textContent = labelFor(section);
+      link.setAttribute("aria-controls", section.id);
+      link.setAttribute("role", "button");
+    });
+    syncing = false;
+  }
 
   function activate(id, updateHash = false) {
+    syncMenu();
+    const sections = getSections();
     const selected = sections.find(section => section.id === id) || sections[0];
     if (!selected) return;
     currentId = selected.id;
@@ -20,7 +55,7 @@
       section.classList.toggle("is-active", active);
       section.setAttribute("aria-hidden", active ? "false" : "true");
     });
-    links.forEach(link => {
+    Array.from(nav.querySelectorAll('a[href^="#"]')).forEach(link => {
       const active = link.getAttribute("href") === "#" + selected.id;
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
@@ -30,28 +65,40 @@
     }
   }
 
-  links.forEach(link => link.addEventListener("click", event => {
+  nav.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || !nav.contains(link)) return;
     const id = (link.getAttribute("href") || "").slice(1);
-    if (!sections.some(section => section.id === id)) return;
+    if (!getSections().some(section => section.id === id)) return;
     event.preventDefault();
     activate(id, true);
-    dashboard.scrollIntoView({behavior:"smooth", block:"start"});
-    link.scrollIntoView({behavior:"smooth", block:"nearest", inline:"nearest"});
-  }));
-
-  window.addEventListener("hashchange", () => {
-    const id = (window.location.hash || "").slice(1);
-    if (sections.some(section => section.id === id)) activate(id);
+    const active = getSections().find(section => section.id === id);
+    active?.scrollIntoView({behavior:"smooth", block:"start"});
   });
 
   function showDefault() {
     if (dashboard.hidden) return;
+    syncMenu();
     const hash = (window.location.hash || "").slice(1);
-    const requested = sections.some(section => section.id === hash) ? hash : currentId;
-    activate(requested || sections[0].id);
+    const sections = getSections();
+    const requested = sections.some(section => section.id === hash) ? hash :
+      (sections.some(section => section.id === currentId) ? currentId : sections[0]?.id);
+    if (requested) activate(requested);
   }
+
+  window.addEventListener("hashchange", () => {
+    const id = (window.location.hash || "").slice(1);
+    if (getSections().some(section => section.id === id)) activate(id);
+  });
+
   if (window.MutationObserver) {
+    new MutationObserver(() => {
+      syncMenu();
+      if (currentId && !getSections().some(section => section.id === currentId)) currentId = null;
+      if (!dashboard.hidden) showDefault();
+    }).observe(panel, {childList:true, subtree:true});
     new MutationObserver(showDefault).observe(dashboard, {attributes:true, attributeFilter:["hidden"]});
   }
+  syncMenu();
   showDefault();
 })();
