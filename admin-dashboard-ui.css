@@ -46,3 +46,67 @@
 }
 @media(max-width:360px){.admin-dashboard-nav{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.admin-dashboard-nav a{transition:background .16s ease,border-color .16s ease,color .16s ease}}
+
+
+/* Super Admin: clean menu landing screen and focused section detail. */
+.admin-panel:not(.admin-detail-view) .admin-members { display:none!important; }
+.admin-panel:not(.admin-detail-view) .admin-dashboard-nav { display:grid!important; }
+.admin-dashboard-nav[hidden] { display:none!important; }
+.admin-stats[hidden] { display:none!important; }
+.admin-panel.admin-detail-view {
+  grid-template-areas:"top top" "content content";
+  grid-template-columns:minmax(0,1fr);
+}
+.admin-panel.admin-detail-view .admin-members.is-active {
+  grid-area:content;
+  display:block;
+  width:100%;
+  min-height:55vh;
+  padding:4px 0 18px;
+}
+.admin-menu-back {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:42px;
+  margin:0 0 16px;
+  padding:10px 16px;
+  border:1px solid #c9def5;
+  border-radius:12px;
+  background:#edf6ff;
+  color:#175f9f;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+}
+.admin-menu-back:active { transform:translateY(1px); }
+.admin-panel:not(.admin-detail-view) .admin-dashboard-nav a {
+  min-height:58px;
+  padding:14px;
+  border:1px solid #e2eaf3;
+  box-shadow:0 3px 10px rgba(24,49,82,.04);
+}
+.admin-panel:not(.admin-detail-view) .admin-dashboard-nav a::before {
+  content:"›";
+  flex:0 0 20px;
+  width:20px;
+  height:20px;
+  display:grid;
+  place-items:center;
+  border-radius:7px;
+  background:#e7f2ff;
+  color:#2876c7;
+  font-size:19px;
+}
+.admin-panel.admin-detail-view .admin-members-heading p,
+.admin-panel.admin-detail-view .admin-members>p:not(.admin-list-message):not(.admin-list-footnote),
+.admin-panel.admin-detail-view .admin-note,
+.admin-panel.admin-detail-view .admin-intro { display:none!important; }
+.admin-panel.admin-detail-view .admin-members-heading { margin-bottom:14px; }
+@media(max-width:760px) {
+  .admin-panel:not(.admin-detail-view) .admin-dashboard-nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .admin-panel:not(.admin-detail-view) .admin-dashboard-nav a { min-height:58px; }
+  .admin-panel.admin-detail-view { grid-template-areas:"top" "content"; }
+  .admin-panel.admin-detail-view .admin-members.is-active { min-height:60vh; }
+}
