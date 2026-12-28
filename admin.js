@@ -17,6 +17,17 @@
   let campaignRows = [];
   let activeAdminId = null;
 
+  async function fetchAllRows(query) {
+    const rows = [];
+    for (let offset = 0; ; offset += 500) {
+      const { data, error } = await query.range(offset, offset + 499);
+      if (error) return { data: null, error };
+      const page = data || [];
+      rows.push(...page);
+      if (page.length < 500) return { data: rows, error: null };
+    }
+  }
+
   const copy = {
     mg: {
       label:"Foibe fitantanana",title:"Dashboard Super Admin",welcome:"Tongasoa, Super Administrateur",
@@ -31,7 +42,7 @@
       memberListTitle:"Lisitry ny mpikambana",memberListIntro:"Mpikambana voasoratra ao amin'ny MoraAsa.",
       refresh:"Havaozy",filterAll:"Sata rehetra",filterActive:"Mavitrika",filterInactive:"Tsy mavitrika",
       memberName:"Anarana",memberStatus:"Satan'ny kaonty",membersLoading:"Ampidirina ny lisitra...",
-      memberLimit:"Mpikambana 100 farafahabetsany no aseho eto isaky ny fangatahana.",
+      memberLimit:"Aseho eto ny mpikambana rehetra voasoratra.",
       noMembers:"Mbola tsy misy mpikambana hita.",noMatch:"Tsy misy mifanaraka amin'ny fikarohana.",
       memberLoadError:"Tsy afaka naka ny lisitry ny mpikambana. Mety tsy ampy ny fahazoan-dalana mamaky profiles.",
       active:"Mavitrika",inactive:"Tsy mavitrika",unknown:"Tsy fantatra",unnamed:"Tsy misy anarana",advertiserListTitle:"Fangatahana ho Annonceur",advertiserListIntro:"Jereo sy diniho ny fangatahana nalefan'ny mpikambana.",appLoading:"Ampidirina ny fangatahana...",appNone:"Tsy mbola misy fangatahana.",appError:"Tsy afaka naka ny fangatahana.",approve:"Ankatoavy",reject:"Lavina",business:"Orinasa / activité",owner:"Tompon'andraikitra",phone:"Finday",activity:"Karazana activité",appStatus:"Sata",pendingApp:"Miandry",approvedApp:"Nankatoavina",rejectedApp:"Nolavina",reviewed:"Voatahiry ny fanapahan-kevitra.",rejectReason:"Antony fandavana (tsy voatery):",
@@ -52,7 +63,7 @@
       memberListTitle:"Liste des membres",memberListIntro:"Membres inscrits sur MoraAsa.",
       refresh:"Actualiser",filterAll:"Tous les statuts",filterActive:"Actif",filterInactive:"Inactif",
       memberName:"Nom",memberStatus:"Statut du compte",membersLoading:"Chargement de la liste...",
-      memberLimit:"Jusqu'à 100 membres affichés par demande.",noMembers:"Aucun membre trouvé.",
+      memberLimit:"Tous les membres inscrits sont affichés.",noMembers:"Aucun membre trouvé.",
       noMatch:"Aucun résultat correspondant.",memberLoadError:"Impossible de charger les membres. Vérifiez les autorisations de lecture des profils.",
       active:"Actif",inactive:"Inactif",unknown:"Inconnu",unnamed:"Sans nom",advertiserListTitle:"Demandes annonceur",advertiserListIntro:"Consultez et examinez les demandes envoyées par les membres.",appLoading:"Chargement des demandes...",appNone:"Aucune demande pour le moment.",appError:"Impossible de charger les demandes.",approve:"Approuver",reject:"Refuser",business:"Entreprise / activité",owner:"Responsable",phone:"Téléphone",activity:"Type d'activité",appStatus:"Statut",pendingApp:"En attente",approvedApp:"Approuvée",rejectedApp:"Refusée",reviewed:"Décision enregistrée.",rejectReason:"Motif du refus (facultatif) :",
       campaignTitle:"Campagnes",campaignIntro:"",campaignReviewTitle:"Vérification des campagnes",campaignReviewIntro:"Consultez la vidéo et le paiement. Le Super Admin valide avant l’activation.",campaignVideo:"Vidéo",campaignVideoView:"Voir",campaignVideoMissing:"Vidéo absente",campaignName:"Nom de la campagne",campaignDescription:"Description et consignes",campaignBudget:"Budget (Ar)",campaignReward:"Récompense par tâche (Ar)",campaignCreate:"Enregistrer la campagne",campaignStatus:"Statut",campaignLoading:"Chargement des campagnes...",campaignNone:"Aucune campagne pour le moment.",campaignSaved:"Campagne enregistrée, en attente de vérification du financement.",campaignError:"Impossible d’enregistrer ou de charger la campagne : ",campaignPending:"En attente",campaignActive:"Active",campaignPaused:"En pause",campaignCompleted:"Terminée",campaignRejected:"Refusée",
@@ -72,7 +83,7 @@
       memberListTitle:"Member list",memberListIntro:"Members registered on MoraAsa.",
       refresh:"Refresh",filterAll:"All statuses",filterActive:"Active",filterInactive:"Inactive",
       memberName:"Name",memberStatus:"Account status",membersLoading:"Loading members...",
-      memberLimit:"Up to 100 members are shown per request.",noMembers:"No members found.",
+      memberLimit:"All registered members are displayed.",noMembers:"No members found.",
       noMatch:"No matching results.",memberLoadError:"Could not load members. Check profile read permissions.",
       active:"Active",inactive:"Inactive",unknown:"Unknown",unnamed:"Unnamed",advertiserListTitle:"Advertiser applications",advertiserListIntro:"Review applications submitted by members.",appLoading:"Loading applications...",appNone:"No applications yet.",appError:"Could not load applications.",approve:"Approve",reject:"Reject",business:"Business / activity",owner:"Contact person",phone:"Phone",activity:"Activity type",appStatus:"Status",pendingApp:"Pending",approvedApp:"Approved",rejectedApp:"Rejected",reviewed:"Decision saved.",rejectReason:"Reason for rejection (optional):",
       campaignTitle:"Campaigns",campaignIntro:"",campaignReviewTitle:"Campaign review",campaignReviewIntro:"Review the video and payment. The Super Admin approves before activation.",campaignVideo:"Video",campaignVideoView:"Watch",campaignVideoMissing:"No video",campaignName:"Campaign name",campaignDescription:"Description and instructions",campaignBudget:"Budget (Ar)",campaignReward:"Reward per task (Ar)",campaignCreate:"Save campaign",campaignStatus:"Status",campaignLoading:"Loading campaigns...",campaignNone:"No campaigns yet.",campaignSaved:"Campaign saved and awaiting funding verification.",campaignError:"Could not save or load campaign: ",campaignPending:"Pending",campaignActive:"Active",campaignPaused:"Paused",campaignCompleted:"Completed",campaignRejected:"Rejected",
@@ -239,11 +250,10 @@
     if(!client||!listMessage) return;
     if(refreshButton) refreshButton.disabled=true;
     showListMessage(t().membersLoading);
-    const {data,error,count}=await client.from("profiles")
+    const {data,error}=await fetchAllRows(client.from("profiles")
       .select("id, full_name, role, account_status",{count:"exact"})
       .eq("role","member")
-      .order("full_name",{ascending:true})
-      .limit(100);
+      .order("full_name",{ascending:true}));
     if(refreshButton) refreshButton.disabled=false;
     if(error) {
       memberRows=[];
@@ -279,7 +289,7 @@
   }
   async function loadAdvertisers(){
     const button=document.querySelector("#refreshAdvertisers");if(button)button.disabled=true;showAdvertiserMessage(t().appLoading);
-    const {data,error}=await client.from("advertiser_applications").select("id,user_id,business_name,owner_name,phone,activity_type,status,rejection_reason,created_at").order("created_at",{ascending:false}).limit(100);
+    const {data,error}=await fetchAllRows(client.from("advertiser_applications").select("id,user_id,business_name,owner_name,phone,activity_type,status,rejection_reason,created_at").order("created_at",{ascending:false}));
     if(button)button.disabled=false;
     if(error){advertiserRows=[];renderAdvertisers();showAdvertiserMessage(t().appError+" ("+error.message+")",true);return;}
     advertiserRows=data||[];setAdminStat("adminStatAdvertisers",advertiserRows.filter(row=>row.status==="approved").length);renderAdvertisers();
@@ -344,7 +354,7 @@
     if(!client)return;
     const button=document.querySelector("#refreshProofs");if(button)button.disabled=true;
     showProofMessage(t().proofLoading);
-    const {data,error}=await client.from("submissions").select("id,task_id,member_id,proof_text,proof_url,status,created_at,reviewed_by,reviewed_at").order("created_at",{ascending:false}).limit(100);
+    const {data,error}=await fetchAllRows(client.from("submissions").select("id,task_id,member_id,proof_text,proof_url,status,created_at,reviewed_by,reviewed_at").order("created_at",{ascending:false}));
     if(button)button.disabled=false;
     if(error){proofRows=[];renderProofs();showProofMessage(t().proofError+error.message,true);return;}
     proofRows=data||[];setAdminStat("adminStatProofs",proofRows.filter(row=>row.status==="pending").length);renderProofs();
@@ -408,7 +418,7 @@
     if(!client)return;
     const button=document.querySelector("#refreshRewards");if(button)button.disabled=true;
     showRewardMessage(t().rewardLoading);
-    const {data,error}=await client.from("rewards").select("id,task_id,member_id,amount,status,created_at").order("created_at",{ascending:false}).limit(100);
+    const {data,error}=await fetchAllRows(client.from("rewards").select("id,task_id,member_id,amount,status,created_at").order("created_at",{ascending:false}));
     if(button)button.disabled=false;
     if(error){rewardRows=[];renderRewards();showRewardMessage(t().rewardError+error.message,true);return;}
     rewardRows=data||[];renderRewards();
@@ -453,7 +463,7 @@
     if(!client)return;
     const button=document.querySelector("#refreshWithdrawals");if(button)button.disabled=true;
     showWithdrawalAdminMessage(t().withdrawAdminLoading);
-    const {data,error}=await client.from("withdrawal_requests").select("id,member_id,method,phone,amount,status,rejection_reason,payment_reference,created_at,paid_at").order("created_at",{ascending:false}).limit(100);
+    const {data,error}=await fetchAllRows(client.from("withdrawal_requests").select("id,member_id,method,phone,amount,status,rejection_reason,payment_reference,created_at,paid_at").order("created_at",{ascending:false}));
     if(button)button.disabled=false;
     if(error){withdrawalRows=[];renderWithdrawalRequests();showWithdrawalAdminMessage(t().withdrawAdminError+error.message,true);return;}
     withdrawalRows=data||[];renderWithdrawalRequests();
@@ -491,9 +501,9 @@
     if(button)button.disabled=true;
     taskAdminMessage.textContent="Ampidirina ny lisitry ny asa...";
     taskAdminMessage.classList.remove("error");
-    const {data,error}=await client.from("tasks")
+    const {data,error}=await fetchAllRows(client.from("tasks")
       .select("id,title,member_id,reward_amount,status,assigned_at")
-      .order("assigned_at",{ascending:false}).limit(100);
+      .order("assigned_at",{ascending:false}));
     if(button)button.disabled=false;
     if(error){
       taskAdminBody.replaceChildren();
@@ -582,7 +592,7 @@
     if(!client)return;
     const button=document.querySelector("#refreshCampaigns");if(button)button.disabled=true;
     showCampaignMessage(t().campaignLoading);
-    const {data,error}=await client.from("campaigns").select("id,title,budget_total,budget_remaining,reward_per_task,status,created_at,video_path,video_duration_seconds").order("created_at",{ascending:false}).limit(100);
+    const {data,error}=await fetchAllRows(client.from("campaigns").select("id,title,budget_total,budget_remaining,reward_per_task,status,created_at,video_path,video_duration_seconds").order("created_at",{ascending:false}));
     if(button)button.disabled=false;
     if(error){campaignRows=[];renderCampaigns();showCampaignMessage(t().campaignError+error.message,true);return;}
     campaignRows=data||[];renderCampaigns();
