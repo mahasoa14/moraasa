@@ -194,24 +194,23 @@ async function loadAdvertiserCampaigns(user){
    if(renderVersion!==memberRenderVersion)return;
    if(error){application.hidden=true;return}
    if(status)status.textContent=data?.account_status==="active"?words().active:words().inactive;
-   await loadApplication(user,data);
-   if(renderVersion!==memberRenderVersion)return;
    const isActiveMember=data?.role==="member"&&data?.account_status==="active";
-   if(isActiveMember){await updateStageVipStatus(user,data);if(renderVersion!==memberRenderVersion)return;}
+   const advertiserActive=data?.role==="advertiser"&&data?.account_status==="active";
+   // Ireo fangatahana tsy mifampiankina dia alefa miaraka mba tsy hiandry misesy.
+   await Promise.all([
+    loadApplication(user,data),
+    isActiveMember?updateStageVipStatus(user,data):Promise.resolve()
+   ]);
+   if(renderVersion!==memberRenderVersion)return;
    ["#memberTasksSection","#memberRewardsSection","#memberWithdrawalSection"].forEach(selector=>{
     const section=document.querySelector(selector);if(section)section.hidden=!isActiveMember;
    });
    const advertiserSection=document.querySelector("#advertiserCampaignSection");
-   const advertiserActive=data?.role==="advertiser"&&data?.account_status==="active";
    if(advertiserSection)advertiserSection.hidden=!advertiserActive;
    document.dispatchEvent(new CustomEvent("moraasa:profile-ready",{detail:{role:data?.role||null,accountStatus:data?.account_status||null}}));
-   // Ny video-tasks.js no mitantana ny lisitry ny campagnes Annonceur, anisan'izany ny fampidirana vidéo.
+   // Asa, valisoa ary tantaran'ny retrait dia tsy mifampiankina; alaina miaraka.
    if(isActiveMember){
-    await loadTasks(user);
-    if(renderVersion!==memberRenderVersion)return;
-    await loadRewards(user);
-    if(renderVersion!==memberRenderVersion)return;
-    await loadWithdrawals(user);
+    await Promise.all([loadTasks(user),loadRewards(user),loadWithdrawals(user)]);
     if(renderVersion!==memberRenderVersion)return;
    }
   }

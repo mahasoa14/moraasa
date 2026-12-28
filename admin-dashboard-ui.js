@@ -44,7 +44,6 @@
   }
 
   function activate(id, updateHash = false) {
-    syncMenu();
     const sections = getSections();
     const selected = sections.find(section => section.id === id) || sections[0];
     if (!selected) return;
@@ -72,8 +71,6 @@
     if (!getSections().some(section => section.id === id)) return;
     event.preventDefault();
     activate(id, true);
-    const active = getSections().find(section => section.id === id);
-    active?.scrollIntoView({behavior:"smooth", block:"start"});
   });
 
   function showDefault() {
@@ -92,10 +89,19 @@
   });
 
   if (window.MutationObserver) {
-    new MutationObserver(() => {
+    // Aza averina scan-na isaky ny miova ny lisitra/karatra ao anaty section.
+    // Ny section vaovao ihany (oh: VIP admin) no mitaky fanavaozana menu.
+    new MutationObserver(records => {
+      const sectionChanged = records.some(record =>
+        [...record.addedNodes, ...record.removedNodes].some(node =>
+          node.nodeType === 1 && (node.matches?.(".admin-members") || node.querySelector?.(".admin-members"))
+        )
+      );
+      if (!sectionChanged) return;
       syncMenu();
-      if (currentId && !getSections().some(section => section.id === currentId)) currentId = null;
-      if (!dashboard.hidden) showDefault();
+      const sections = getSections();
+      if (currentId && sections.some(section => section.id === currentId)) activate(currentId);
+      else if (!dashboard.hidden) showDefault();
     }).observe(panel, {childList:true, subtree:true});
     new MutationObserver(showDefault).observe(dashboard, {attributes:true, attributeFilter:["hidden"]});
   }
