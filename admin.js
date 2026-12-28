@@ -262,7 +262,7 @@
       return;
     }
     memberRows=data||[];
-    setAdminStat("adminStatMembers",count??memberRows.length);
+    setAdminStat("adminStatMembers",memberRows.length);
     renderMemberRows();
   }
 
