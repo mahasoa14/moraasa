@@ -100,7 +100,7 @@
 
   window.moraasaRefreshRewardTotal=async function(memberId){
    if(!client||!memberId)throw new Error("Kaonty tsy fantatra.");
-   let total=0,offset=0;
+   let earned=0,offset=0;
    const pageSize=500;
    while(true){
     const {data,error}=await client.from("rewards").select("amount")
@@ -108,12 +108,18 @@
       .order("created_at",{ascending:false}).range(offset,offset+pageSize-1);
     if(error)throw error;
     const rows=data||[];
-    total+=rows.reduce((sum,row)=>sum+Number(row.amount||0),0);
+    earned+=rows.reduce((sum,row)=>sum+Number(row.amount||0),0);
     if(rows.length<pageSize)break;
     offset+=pageSize;
    }
-   if(rewardTotal)rewardTotal.textContent=total.toLocaleString()+" Ar";
-   return total;
+   const {data:withdrawals,error:withdrawalError}=await client.from("withdrawal_requests")
+    .select("amount,status").eq("member_id",memberId)
+    .in("status",["pending","approved","paid"]);
+   if(withdrawalError)throw withdrawalError;
+   const reserved=(withdrawals||[]).reduce((sum,row)=>sum+Number(row.amount||0),0);
+   const available=Math.max(0,earned-reserved);
+   if(rewardTotal)rewardTotal.textContent=available.toLocaleString()+" Ar";
+   return available;
   };
     async function loadRewards(user){
 if(!rewardsList||!client)return;
