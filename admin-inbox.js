@@ -52,12 +52,14 @@
   const shortId = value => value ? String(value).slice(0, 8) + "…" : "—";
   let adminId = null;
   let requests = [];
+  let activeType = "all";
   let busy = false;
 
   const message = root.querySelector("#adminRequestsMessage");
   const list = root.querySelector("#adminRequestsList");
   const counter = root.querySelector("#adminRequestsCount");
   const refresh = root.querySelector("#refreshAdminRequests");
+  const categories = root.querySelector("#adminRequestCategories");
 
   function setMessage(value, isError = false) {
     message.textContent = value || "";
@@ -80,70 +82,45 @@
 
   function render() {
     list.replaceChildren();
-    counter.textContent = String(requests.length);
-    if (!requests.length) {
-      setMessage(t().empty);
-      return;
-    }
+    const types = [["all","Rehetra"],["advertiser",t().advertiser],["campaign",t().campaign],["campaignActivation",t().campaignActivation],["vip",t().vip],["withdrawal",t().withdrawal],["proof",t().proof]];
+    categories.replaceChildren();
+    types.forEach(([type,label]) => {
+      const count = type === "all" ? requests.length : requests.filter(item => item.type === type).length;
+      const button = el("button", label + " (" + count + ")", "admin-request-category" + (activeType === type ? " is-active" : ""));
+      button.type = "button"; button.setAttribute("aria-pressed", String(activeType === type));
+      button.addEventListener("click", () => { activeType = type; render(); }); categories.append(button);
+    });
+    const visible = activeType === "all" ? requests : requests.filter(item => item.type === activeType);
+    counter.textContent = String(visible.length);
+    if (!visible.length) { setMessage(requests.length ? "Tsy misy fangatahana amin'ity sokajy ity." : t().empty); return; }
     setMessage("");
-    requests.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
-    requests.forEach(item => {
-      const card = el("article", undefined, "member-task-card");
-      card.style.marginBottom = "12px";
-      const top = el("div", undefined, "admin-members-heading");
-      const heading = el("strong", item.label);
-      const date = el("small", item.created_at ? new Date(item.created_at).toLocaleString() : "—");
-      top.append(heading, date);
-      card.append(top);
-      const details = el("div");
-      details.style.display = "grid";
-      details.style.gap = "5px";
-      item.details.forEach(line => details.append(el("p", line)));
-      card.append(details);
-      if (item.videoPath) {
-        const videoButton = el("button", "Jereo ny vidéo", "secondary-button");
-        videoButton.type = "button";
-        videoButton.addEventListener("click", async () => {
-          const popup = window.open("about:blank", "_blank");
-          if (!popup) {
-            setMessage("Avelao ny navigateur hanokatra onglet vaovao hijerena vidéo.", true);
-            return;
-          }
-          videoButton.disabled = true;
-          const {data,error} = await client.storage.from("campaign-videos").createSignedUrl(item.videoPath, 600);
-          videoButton.disabled = false;
-          if (error || !data?.signedUrl) {
-            popup.close();
-            setMessage(t().error + ": " + (error?.message || "Tsy afaka nanokatra ny vidéo."), true);
-            return;
-          }
-          popup.location.href = data.signedUrl;
-        });
-        card.append(videoButton);
+    visible.sort((a,b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+    visible.forEach(item => {
+      const card=el("article",undefined,"member-task-card"); card.style.marginBottom="12px";
+      const top=el("div",undefined,"admin-members-heading");
+      top.append(el("strong",item.label),el("small",item.created_at?new Date(item.created_at).toLocaleString():"—")); card.append(top);
+      const details=el("div"); details.style.display="grid"; details.style.gap="5px";
+      item.details.forEach(line=>details.append(el("p",line))); card.append(details);
+      if(item.videoPath){
+        const videoButton=el("button","Jereo ny vidéo","secondary-button");videoButton.type="button";
+        videoButton.addEventListener("click",async()=>{
+          const popup=window.open("about:blank","_blank");
+          if(!popup){setMessage("Avelao ny navigateur hanokatra onglet vaovao hijerena vidéo.",true);return;}
+          videoButton.disabled=true;const {data,error}=await client.storage.from("campaign-videos").createSignedUrl(item.videoPath,600);videoButton.disabled=false;
+          if(error||!data?.signedUrl){popup.close();setMessage(t().error+": "+(error?.message||"Tsy afaka nanokatra ny vidéo."),true);return;}popup.location.href=data.signedUrl;
+        });card.append(videoButton);
       }
-      if (item.proofUrl) {
-        const link = el("a", t().proofLink);
-        link.href = item.proofUrl;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        card.append(link);
-      } else if (item.proofPath) {
-        const proofButton = el("button", t().proofLink, "secondary-button");
-        proofButton.type = "button";
-        proofButton.addEventListener("click", async () => {
-          proofButton.disabled = true;
-          const {data,error} = await client.storage.from("vip-payment-proofs").createSignedUrl(item.proofPath, 300);
-          proofButton.disabled = false;
-          if (error || !data?.signedUrl) { setMessage(t().error + ": " + (error?.message || "Tsy afaka nanokatra ny porofo."), true); return; }
-          window.open(data.signedUrl, "_blank", "noopener");
-        });
-        card.append(proofButton);
+      if(item.proofUrl){const link=el("a",t().proofLink);link.href=item.proofUrl;link.target="_blank";link.rel="noopener noreferrer";card.append(link);}
+      else if(item.proofPath){
+        const proofButton=el("button",t().proofLink,"secondary-button");proofButton.type="button";
+        proofButton.addEventListener("click",async()=>{
+          proofButton.disabled=true;const {data,error}=await client.storage.from("vip-payment-proofs").createSignedUrl(item.proofPath,300);proofButton.disabled=false;
+          if(error||!data?.signedUrl){setMessage(t().error+": "+(error?.message||"Tsy afaka nanokatra ny porofo."),true);return;}window.open(data.signedUrl,"_blank","noopener");
+        });card.append(proofButton);
       }
-      const actions = el("div", undefined, "admin-members-actions");
-      addAction(actions, t().approve, () => decide(item, "approved"));
-      addAction(actions, t().reject, () => decide(item, "rejected"));
-      card.append(actions);
-      list.append(card);
+      card.append(el("p","Sata: "+(item.status||"pending")));
+      const actions=el("div",undefined,"admin-members-actions");
+      addAction(actions,t().approve,()=>decide(item,"approved"));addAction(actions,t().reject,()=>decide(item,"rejected"));card.append(actions);list.append(card);
     });
   }
 
