@@ -4,7 +4,7 @@ ALTER TABLE public.vip_plans ADD COLUMN IF NOT EXISTS daily_video_limit integer 
 
 -- The original VIP schema constrained duration_days to exactly 90.
 -- Replace only that obsolete constraint so the new 120-day plans can be stored.
-DO $
+DO $vip$
 DECLARE r record;
 BEGIN
   FOR r IN
@@ -19,9 +19,9 @@ BEGIN
   LOOP
     EXECUTE format('ALTER TABLE public.vip_plans DROP CONSTRAINT %I', r.conname);
   END LOOP;
-END $;
+END $vip$;
 
-DO $
+DO $vip$
 BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM pg_constraint c
@@ -34,7 +34,7 @@ BEGIN
       ADD CONSTRAINT vip_plans_duration_days_range_check
       CHECK (duration_days BETWEEN 1 AND 365);
   END IF;
-END $;
+END $vip$;
 
 UPDATE public.vip_plans p
 SET name='VIP'||v.tier, price_ariary=v.price, duration_days=120, daily_video_limit=5,
