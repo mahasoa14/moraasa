@@ -46,7 +46,7 @@ BEGIN
     WHERE c.id = p_campaign_id
       AND c.status = 'active'
       AND c.video_path IS NOT NULL
-      AND c.video_duration_seconds = 15
+      AND c.video_duration_seconds = 10
       AND c.budget_remaining >= c.reward_per_task
   ) THEN
     RAISE EXCEPTION 'Tsy misy na tsy mavitrika intsony ilay vidéo.';
@@ -140,7 +140,7 @@ BEGIN
   FROM public.campaigns c
   WHERE c.status = 'active'
     AND c.video_path IS NOT NULL
-    AND c.video_duration_seconds = 15
+    AND c.video_duration_seconds = 10
     AND c.budget_remaining >= c.reward_per_task
     AND NOT EXISTS (
       SELECT 1 FROM public.video_reactions vr
@@ -207,8 +207,8 @@ BEGIN
     AND ws.member_id = v_user_id
   FOR UPDATE;
   IF NOT FOUND OR v_watch.used_at IS NOT NULL
-     OR v_watch.started_at > now() - interval '15 seconds' THEN
-    RAISE EXCEPTION 'Tsy maintsy jerena mandritra ny 15 segondra aloha ilay vidéo.';
+     OR v_watch.started_at > now() - interval '10 seconds' THEN
+    RAISE EXCEPTION 'Tsy maintsy jerena mandritra ny 10 segondra aloha ilay vidéo.';
   END IF;
 
   SELECT * INTO v_campaign
@@ -249,7 +249,7 @@ BEGIN
     campaign_id, member_id, title, instructions, reward_amount, status, assigned_at
   ) VALUES (
     v_campaign.id, v_user_id, v_campaign.title,
-    COALESCE(v_campaign.description, 'Jereo ny vidéo 15 segondra ary fidio ny réaction.'),
+    COALESCE(v_campaign.description, 'Jereo ny vidéo 10 segondra ary fidio ny réaction.'),
     v_campaign.reward_per_task, 'assigned', now()
   )
   RETURNING id INTO v_task_id;
