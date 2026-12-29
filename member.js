@@ -213,7 +213,7 @@ async function loadAdvertiserCampaigns(user){
    });
    const advertiserSection=document.querySelector("#advertiserCampaignSection");
    if(advertiserSection)advertiserSection.hidden=!advertiserActive;
-   document.dispatchEvent(new CustomEvent("moraasa:profile-ready",{detail:{role:data?.role||null,accountStatus:data?.account_status||null}}));
+   document.dispatchEvent(new CustomEvent("moraasa:profile-ready",{detail:{role:data?.role||null,accountStatus:data?.account_status||null,memberId:user.id,fullName:user.user_metadata?.full_name||user.user_metadata?.name||user.phone||user.email||"Mpikambana"}}));
    // Asa, valisoa ary tantaran'ny retrait dia tsy mifampiankina; alaina miaraka.
    if(isActiveMember){
     await Promise.all([loadTasks(user),loadRewards(user),loadWithdrawals(user)]);
