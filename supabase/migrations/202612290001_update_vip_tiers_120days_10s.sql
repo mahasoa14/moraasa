@@ -2,6 +2,40 @@
 -- Preserves existing member/payment/campaign/withdrawal records and approval workflow.
 ALTER TABLE public.vip_plans ADD COLUMN IF NOT EXISTS daily_video_limit integer NOT NULL DEFAULT 5 CHECK(daily_video_limit BETWEEN 1 AND 100), ADD COLUMN IF NOT EXISTS reward_per_task numeric NOT NULL DEFAULT 0 CHECK(reward_per_task>=0);
 
+-- The original VIP schema constrained duration_days to exactly 90.
+-- Replace only that obsolete constraint so the new 120-day plans can be stored.
+DO $
+DECLARE r record;
+BEGIN
+  FOR r IN
+    SELECT c.conname
+    FROM pg_constraint c
+    JOIN pg_class t ON t.oid = c.conrelid
+    JOIN pg_namespace n ON n.oid = t.relnamespace
+    WHERE n.nspname = 'public'
+      AND t.relname = 'vip_plans'
+      AND c.contype = 'c'
+      AND pg_get_constraintdef(c.oid) ~* 'duration_days\\s*=\\s*90'
+  LOOP
+    EXECUTE format('ALTER TABLE public.vip_plans DROP CONSTRAINT %I', r.conname);
+  END LOOP;
+END $;
+
+DO $
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint c
+    JOIN pg_class t ON t.oid = c.conrelid
+    JOIN pg_namespace n ON n.oid = t.relnamespace
+    WHERE n.nspname='public' AND t.relname='vip_plans'
+      AND c.conname='vip_plans_duration_days_range_check'
+  ) THEN
+    ALTER TABLE public.vip_plans
+      ADD CONSTRAINT vip_plans_duration_days_range_check
+      CHECK (duration_days BETWEEN 1 AND 365);
+  END IF;
+END $;
+
 UPDATE public.vip_plans p
 SET name='VIP'||v.tier, price_ariary=v.price, duration_days=120, daily_video_limit=5,
     reward_per_task=v.reward, is_active=true, updated_at=now()
@@ -337,3 +371,77 @@ $$;
 
 REVOKE ALL ON FUNCTION public.submit_video_reaction(uuid, text, uuid) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.submit_video_reaction(uuid, text, uuid) TO authenticated;
+
+-- Use the selected plan's configured duration when a VIP payment is approved.
+-- Preserve the existing admin authorization, payment review, and renewal behavior.
+CREATE OR REPLACE FUNCTION public.review_vip_payment(
+  p_payment_id uuid,
+  p_decision text,
+  p_admin_notes text DEFAULT NULL
+) RETURNS uuid
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, auth
+AS $$
+DECLARE
+  v_payment public.vip_payments%rowtype;
+  v_member_vip_id uuid;
+  v_duration_days integer;
+BEGIN
+  IF auth.uid() IS NULL OR NOT public.is_admin() THEN
+    RAISE EXCEPTION 'Tsy manana alalana Super Admin.';
+  END IF;
+  IF p_decision NOT IN ('approved','rejected') THEN
+    RAISE EXCEPTION 'Fanapahan-kevitra tsy ekena.';
+  END IF;
+
+  SELECT * INTO v_payment
+  FROM public.vip_payments
+  WHERE id = p_payment_id
+  FOR UPDATE;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Tsy hita ny fangatahana VIP.'; END IF;
+  IF v_payment.status <> 'pending' THEN
+    RAISE EXCEPTION 'Efa voadinika ity fangatahana ity.';
+  END IF;
+
+  UPDATE public.vip_payments
+  SET status = p_decision,
+      admin_notes = nullif(trim(coalesce(p_admin_notes,'')),''),
+      reviewed_by = auth.uid(),
+      reviewed_at = now()
+  WHERE id = p_payment_id;
+
+  IF p_decision = 'approved' THEN
+    SELECT duration_days INTO v_duration_days
+    FROM public.vip_plans
+    WHERE id = v_payment.plan_id;
+    IF v_duration_days IS NULL OR v_duration_days < 1 THEN
+      RAISE EXCEPTION 'Tsy mety ny faharetan’ny tolotra VIP.';
+    END IF;
+
+    INSERT INTO public.member_vips(
+      member_id, plan_id, payment_id, started_at, expires_at, status
+    ) VALUES (
+      v_payment.member_id, v_payment.plan_id, v_payment.id,
+      now(), now() + make_interval(days => v_duration_days), 'active'
+    )
+    ON CONFLICT (member_id) DO UPDATE SET
+      plan_id = excluded.plan_id,
+      payment_id = excluded.payment_id,
+      started_at = CASE
+        WHEN public.member_vips.expires_at > now()
+          THEN public.member_vips.started_at
+        ELSE now()
+      END,
+      expires_at = greatest(public.member_vips.expires_at, now())
+                   + make_interval(days => v_duration_days),
+      status = 'active',
+      updated_at = now()
+    RETURNING id INTO v_member_vip_id;
+  END IF;
+  RETURN v_payment.member_id;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.review_vip_payment(uuid,text,text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.review_vip_payment(uuid,text,text) TO authenticated;
