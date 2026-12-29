@@ -15,7 +15,7 @@ BEGIN
     WHERE n.nspname = 'public'
       AND t.relname = 'vip_plans'
       AND c.contype = 'c'
-      AND pg_get_constraintdef(c.oid) ~* 'duration_days\\s*=\\s*90'
+      AND pg_get_constraintdef(c.oid) ~* 'duration_days[[:space:]]*=[[:space:]]*90'
   LOOP
     EXECUTE format('ALTER TABLE public.vip_plans DROP CONSTRAINT %I', r.conname);
   END LOOP;
