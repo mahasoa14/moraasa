@@ -205,6 +205,24 @@
       b.addEventListener("click",()=>setPage(name));
       nav.append(b);
     });
+    // Add the same clear return control used by Super Admin to member and advertiser subpages.
+    [tasks,gains,withdrawal,vip,chat,profile,advertiser].forEach(page => {
+      const back = make("button","admin-menu-back","← Retour");
+      back.type = "button";
+      back.setAttribute("aria-label","Hiverina amin'ny pejy fandraisana");
+      back.addEventListener("click",() => {
+        if (page === advertiser) {
+          registrationPanel.hidden = true;
+          accountPanel.hidden = true;
+          accessMessage.hidden = true;
+          if (advertiserCampaign) advertiserCampaign.hidden = true;
+        }
+        setPage("Accueil");
+        window.scrollTo({top:0,behavior:"smooth"});
+      });
+      page.insertBefore(back,page.firstChild);
+    });
+
     pages.append(home,tasks,gains,withdrawal,vip,chat,profile,advertiser);
     card.replaceChildren(brand,sideNav,pages,nav);
     setPage("Accueil");
