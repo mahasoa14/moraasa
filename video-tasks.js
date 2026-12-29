@@ -9,11 +9,11 @@
   const language = () => document.querySelector("#language")?.value || "mg";
   const words = {
     mg: {
-      videoLabel: "Vidéo dokam-barotra (15 segondra, MP4/WebM/MOV)",
-      videoHint: "15 segondra. Habe farany ambony: 50 MB.",
-      videoRequired: "Ampidiro ny vidéo 15 segondra.",
+      videoLabel: "Vidéo dokam-barotra (10 segondra, MP4/WebM/MOV)",
+      videoHint: "10 segondra. Habe farany ambony: 50 MB.",
+      videoRequired: "Ampidiro ny vidéo 10 segondra.",
       videoInvalid: "Tsy maintsy vidéo MP4, WebM na MOV, ary 50 MB farafahabetsany.",
-      videoDuration: "Tokony ho 15 segondra ny vidéo. Jereo ary ahitsio aloha ilay rakitra.",
+      videoDuration: "Tokony ho 10 segondra ny vidéo. Jereo ary ahitsio aloha ilay rakitra.",
       uploading: "Ampidirina ny vidéo...",
       campaignSaved: "Voatahiry ny campagne sy ny vidéo. Miandry ny fandoavana sy ny fanamarinana ataon’ny Super Admin.",
       campaignNone: "Mbola tsy manana campagne ianao.",
@@ -23,12 +23,12 @@
       statusCompleted: "Vita",
       statusRejected: "Nolavina",
       uploadFailed: "Voatahiry ny campagne fa tsy tafiditra ny vidéo: ",
-      uploadRetry: "Ampidiro eto ny vidéo 15 segondra",
+      uploadRetry: "Ampidiro eto ny vidéo 10 segondra",
       retry: "Ampidiro / avereno",
       videoReady: "Efa nampidirina ny vidéo",
       videoMissing: "Mbola tsy misy vidéo",
       memberTitle: "Vidéo dokam-barotra",
-      memberIntro: "Jereo hatramin’ny farany ny vidéo 15 segondra, avy eo fidio ny réaction iray. Valisoa indray mandeha isaky ny vidéo; miankina amin’ny tolotra VIP ny fetra isan’andro.",
+      memberIntro: "Jereo hatramin’ny farany ny vidéo 10 segondra, avy eo fidio ny réaction iray. Valisoa indray mandeha isaky ny vidéo; miankina amin’ny tolotra VIP ny fetra isan’andro.",
       noVideos: "Tsy misy vidéo azo jerena amin’izao fotoana izao. Mety efa tratra ny fetra isan’andro amin’ny tolotra ampiasainao.",
       loading: "Ampidirina ny vidéo...",
       watchFirst: "Jereo hatramin’ny farany aloha vao afaka misafidy réaction.",
@@ -42,11 +42,11 @@
       videoMissingAdmin: "Tsy mbola nampidirina ny vidéo"
     },
     fr: {
-      videoLabel: "Vidéo publicitaire (15 secondes, MP4/WebM/MOV)",
-      videoHint: "15 secondes. Taille maximale : 50 Mo.",
-      videoRequired: "Ajoutez une vidéo de 15 secondes.",
+      videoLabel: "Vidéo publicitaire (10 secondes, MP4/WebM/MOV)",
+      videoHint: "10 secondes. Taille maximale : 50 Mo.",
+      videoRequired: "Ajoutez une vidéo de 10 secondes.",
       videoInvalid: "La vidéo doit être au format MP4, WebM ou MOV et ne pas dépasser 50 Mo.",
-      videoDuration: "La vidéo doit durer 15 secondes. Vérifiez le fichier.",
+      videoDuration: "La vidéo doit durer 10 secondes. Vérifiez le fichier.",
       uploading: "Téléversement de la vidéo...",
       campaignSaved: "Campagne et vidéo enregistrées. En attente du paiement et de la validation du Super Admin.",
       campaignNone: "Vous n’avez pas encore de campagne.",
@@ -56,12 +56,12 @@
       statusCompleted: "Terminée",
       statusRejected: "Refusée",
       uploadFailed: "Campagne enregistrée, mais échec du téléversement : ",
-      uploadRetry: "Ajouter la vidéo de 15 secondes",
+      uploadRetry: "Ajouter la vidéo de 10 secondes",
       retry: "Téléverser / réessayer",
       videoReady: "Vidéo ajoutée",
       videoMissing: "Vidéo manquante",
       memberTitle: "Vidéos publicitaires",
-      memberIntro: "Regardez entièrement la vidéo de 15 secondes, puis choisissez une réaction. Une récompense par vidéo ; la limite quotidienne dépend de votre offre.",
+      memberIntro: "Regardez entièrement la vidéo de 10 secondes, puis choisissez une réaction. Une récompense par vidéo ; la limite quotidienne dépend de votre offre.",
       noVideos: "Aucune vidéo disponible pour le moment. La limite quotidienne de votre offre est peut-être atteinte.",
       loading: "Chargement des vidéos...",
       watchFirst: "Regardez la vidéo jusqu’à la fin avant de choisir une réaction.",
@@ -75,11 +75,11 @@
       videoMissingAdmin: "Vidéo non ajoutée"
     },
     en: {
-      videoLabel: "Advertisement video (15 seconds, MP4/WebM/MOV)",
-      videoHint: "15 seconds. Maximum size: 50 MB.",
+      videoLabel: "Advertisement video (10 seconds, MP4/WebM/MOV)",
+      videoHint: "10 seconds. Maximum size: 50 MB.",
       videoRequired: "Please add a 15-second video.",
       videoInvalid: "Video must be MP4, WebM or MOV and no larger than 50 MB.",
-      videoDuration: "The video must be 15 seconds long. Please check the file.",
+      videoDuration: "The video must be 10 seconds long. Please check the file.",
       uploading: "Uploading video...",
       campaignSaved: "Campaign and video saved. Awaiting payment and Super Admin approval.",
       campaignNone: "You do not have any campaigns yet.",
@@ -164,7 +164,7 @@
   async function uploadCampaignVideo(campaignId, file, user, statusNode, button) {
     if (!validateVideoFile(file)) throw new Error(t().videoInvalid);
     const duration = await readDuration(file);
-    if (!Number.isFinite(duration) || duration < 14.5 || duration > 15.5) {
+    if (!Number.isFinite(duration) || duration < 9.5 || duration > 10.5) {
       throw new Error(t().videoDuration);
     }
     if (button) button.disabled = true;
@@ -184,7 +184,7 @@
     const { error: attachError } = await client.rpc("attach_campaign_video", {
       p_campaign_id: campaignId,
       p_video_path: path,
-      p_duration_seconds: 15
+      p_duration_seconds: 10
     });
     if (attachError) {
       if (button) button.disabled = false;
@@ -278,7 +278,7 @@
     let duration;
     try { duration = await readDuration(file); }
     catch (err) { message(msg, t().error + err.message, true); return; }
-    if (!Number.isFinite(duration) || duration < 14.5 || duration > 15.5) {
+    if (!Number.isFinite(duration) || duration < 9.5 || duration > 10.5) {
       message(msg, t().videoDuration, true);
       return;
     }
