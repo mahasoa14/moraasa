@@ -50,7 +50,7 @@ END; $$;
 DROP TRIGGER IF EXISTS campaigns_require_video_and_funding ON public.campaigns;
 CREATE TRIGGER campaigns_require_video_and_funding BEFORE UPDATE OF status ON public.campaigns FOR EACH ROW EXECUTE FUNCTION public.enforce_campaign_activation_requirements();
 
--- MoraAsa: require an active, verified 90-day VIP for video tasks.
+-- MoraAsa: require an active, verified 120-day VIP for video tasks.
 -- Daily limits reset at Madagascar midnight. Additive: does not change existing
 -- tables' RLS policies, profiles, rewards, withdrawals, or Super Admin access.
 
@@ -156,6 +156,7 @@ DECLARE
   v_day_start timestamptz;
   v_count integer;
   v_daily_limit integer;
+  v_reward numeric;
 BEGIN
   IF v_user_id IS NULL OR NOT EXISTS (
     SELECT 1 FROM public.profiles p
@@ -226,6 +227,7 @@ DECLARE
   v_remaining numeric;
   v_watch public.video_watch_sessions%ROWTYPE;
   v_daily_limit integer;
+  v_reward numeric;
 BEGIN
   IF v_user_id IS NULL THEN
     RAISE EXCEPTION 'Tsy maintsy miditra aloha.';
@@ -271,7 +273,7 @@ BEGIN
 
   IF NOT FOUND OR v_campaign.status <> 'active'
      OR v_campaign.video_path IS NULL
-     OR v_campaign.video_duration_seconds <> 15 THEN
+     OR v_campaign.video_duration_seconds <> 10 THEN
     RAISE EXCEPTION 'Tsy misy na tsy mavitrika intsony ilay vidéo.';
   END IF;
 
