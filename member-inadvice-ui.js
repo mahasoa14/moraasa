@@ -87,6 +87,24 @@
     const profile = make("section","inadvice-page"); profile.dataset.memberPage = "Profil";
     const advertiser = make("section","inadvice-page"); advertiser.dataset.memberPage = "Annonceur";
 
+    const identityCard = make("section","inadvice-profile-identity");
+    identityCard.setAttribute("aria-label","Mombamomba ny mpikambana");
+    const identityLogo = make("img","inadvice-profile-logo");
+    identityLogo.src = "/icons/moraasa-192.svg";
+    identityLogo.alt = "Logo MoraAsa";
+    identityLogo.loading = "eager";
+    const identityBrand = make("strong","inadvice-profile-brand","MoraAsa");
+    const identityIdLabel = make("span","inadvice-profile-label","ID MPikambana");
+    const identityId = make("strong","inadvice-profile-id","—");
+    identityId.id = "inadviceProfileMemberId";
+    const identityNameLabel = make("span","inadvice-profile-label","ANARANA");
+    const identityName = make("strong","inadvice-profile-name","—");
+    identityName.id = "inadviceProfileMemberName";
+    const identityLogoWrap = make("div","inadvice-profile-logo-wrap");
+    identityLogoWrap.append(identityLogo);
+    identityCard.append(identityLogoWrap,identityBrand,identityIdLabel,identityId,identityNameLabel,identityName);
+    profile.append(identityCard);
+
     if (originalHeading) {
       originalHeading.classList.add("inadvice-welcome");
       home.append(originalHeading);
@@ -282,6 +300,10 @@
   observer.observe(dashboard,{attributes:true,attributeFilter:["hidden"]});
   if (!dashboard.hidden) build();
   document.addEventListener("moraasa:profile-ready",(event)=>{
+    const memberId = document.querySelector("#inadviceProfileMemberId");
+    const memberName = document.querySelector("#inadviceProfileMemberName");
+    if (memberId && event.detail?.memberId) memberId.textContent = event.detail.memberId;
+    if (memberName && event.detail?.fullName) memberName.textContent = event.detail.fullName;
     advertiserActive = event.detail?.role === "advertiser" && event.detail?.accountStatus === "active";
     const campaign = document.querySelector("#advertiserCampaignSection");
     if (campaign && !advertiserActive) campaign.hidden = true;
