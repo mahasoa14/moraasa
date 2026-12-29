@@ -135,15 +135,18 @@ BEGIN
     RAISE EXCEPTION 'Tsy misy na tsy mavitrika intsony ilay vidéo.';
   END IF;
 
-  IF EXISTS (
-    SELECT 1 FROM public.video_reactions vr
-    WHERE vr.campaign_id = p_campaign_id AND vr.member_id = v_user_id
-  ) THEN
-    RAISE EXCEPTION 'Efa nahazo valisoa tamin’ity vidéo ity ianao.';
-  END IF;
-
   v_day_start := date_trunc('day', now() AT TIME ZONE 'Indian/Antananarivo')
                  AT TIME ZONE 'Indian/Antananarivo';
+
+  IF EXISTS (
+    SELECT 1 FROM public.video_reactions vr
+    WHERE vr.campaign_id = p_campaign_id
+      AND vr.member_id = v_user_id
+      AND vr.created_at >= v_day_start
+      AND vr.created_at < v_day_start + interval '1 day'
+  ) THEN
+    RAISE EXCEPTION 'Efa nahazo valisoa tamin’ity vidéo ity ianao androany.';
+  END IF;
   SELECT count(*)::integer INTO v_count
   FROM public.video_reactions vr
   WHERE vr.member_id = v_user_id
@@ -228,7 +231,10 @@ BEGIN
     AND c.budget_remaining >= v_reward
     AND NOT EXISTS (
       SELECT 1 FROM public.video_reactions vr
-      WHERE vr.campaign_id = c.id AND vr.member_id = v_user_id
+      WHERE vr.campaign_id = c.id
+        AND vr.member_id = v_user_id
+        AND vr.created_at >= v_day_start
+        AND vr.created_at < v_day_start + interval '1 day'
     )
   ORDER BY c.created_at ASC
   LIMIT greatest(v_daily_limit - v_count, 0);
@@ -307,15 +313,18 @@ BEGIN
     RAISE EXCEPTION 'Tsy misy na tsy mavitrika intsony ilay vidéo.';
   END IF;
 
-  IF EXISTS (
-    SELECT 1 FROM public.video_reactions vr
-    WHERE vr.campaign_id = p_campaign_id AND vr.member_id = v_user_id
-  ) THEN
-    RAISE EXCEPTION 'Efa nahazo valisoa tamin’ity vidéo ity ianao.';
-  END IF;
-
   v_day_start := date_trunc('day', now() AT TIME ZONE 'Indian/Antananarivo')
                  AT TIME ZONE 'Indian/Antananarivo';
+
+  IF EXISTS (
+    SELECT 1 FROM public.video_reactions vr
+    WHERE vr.campaign_id = p_campaign_id
+      AND vr.member_id = v_user_id
+      AND vr.created_at >= v_day_start
+      AND vr.created_at < v_day_start + interval '1 day'
+  ) THEN
+    RAISE EXCEPTION 'Efa nahazo valisoa tamin’ity vidéo ity ianao androany.';
+  END IF;
   SELECT count(*)::integer INTO v_count
   FROM public.video_reactions vr
   WHERE vr.member_id = v_user_id
