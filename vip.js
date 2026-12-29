@@ -78,7 +78,7 @@
     if(!planCache.length){plansNode.append(el("p",t().noPlans));}
     planCache.forEach(p=>{
       const card=el("article",undefined,"vip-plan-card");
-      card.append(el("strong",p.name),el("p",Number(p.price_ariary).toLocaleString()+" Ar · "+t().days+" · "+Number(p.duration_days||120)+" andro · "+Number(p.daily_video_limit||5)+" asa/andro · "+Number(p.reward_per_task||0).toLocaleString()+" Ar/asa"));
+      card.append(el("strong",p.name),el("p",Number(p.price_ariary).toLocaleString()+" Ar · "+Number(p.duration_days||120)+" andro · "+Number(p.daily_video_limit||5)+" asa/andro · "+Number(p.reward_per_task||0).toLocaleString()+" Ar/asa"));
       plansNode.append(card);
       const option=el("option",p.name+" — "+Number(p.price_ariary).toLocaleString()+" Ar");option.value=p.id;select.append(option);
     });
@@ -100,7 +100,8 @@
     const price=el("input");price.type="number";price.min="1";price.step="1";price.required=true;
     const dailyLimit=el("input");dailyLimit.type="number";dailyLimit.min="1";dailyLimit.max="100";dailyLimit.step="1";dailyLimit.value="5";dailyLimit.required=true;
     const add=el("button",t().addPlan,"primary-button");add.type="submit";
-    const reward=el("input");reward.type="number";reward.min="1";reward.step="1";reward.required=true;reward.value="80";\n    planForm.append(field(t().planName,name),field(t().price,price),field("Valisoa isaky ny asa (Ar)",reward),field("Asa azo atao isan’andro",dailyLimit),add);
+    const reward=el("input");reward.type="number";reward.min="1";reward.step="1";reward.required=true;reward.value="80";
+    planForm.append(field(t().planName,name),field(t().price,price),field("Valisoa isaky ny asa (Ar)",reward),field("Asa azo atao isan’andro",dailyLimit),add);
     const planMessage=el("p");planMessage.id="vipAdminPlanMessage";planForm.append(planMessage);
     adminRoot.append(planForm);
     const planList=el("div");planList.id="vipAdminPlans";adminRoot.append(planList);
