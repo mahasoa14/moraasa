@@ -88,10 +88,6 @@ CREATE TRIGGER campaigns_require_video_and_funding BEFORE UPDATE OF status ON pu
 -- Daily limits reset at Madagascar midnight. Additive: does not change existing
 -- tables' RLS policies, profiles, rewards, withdrawals, or Super Admin access.
 
-ALTER TABLE public.vip_plans
-  ADD COLUMN IF NOT EXISTS daily_video_limit integer NOT NULL DEFAULT 5
-  CHECK (daily_video_limit BETWEEN 1 AND 100);
-
 -- Resolve only the member's current, unexpired VIP quota. Members without an
 -- active VIP cannot receive or complete video tasks.
 CREATE OR REPLACE FUNCTION public.start_video_watch(p_campaign_id uuid)
@@ -373,7 +369,7 @@ REVOKE ALL ON FUNCTION public.submit_video_reaction(uuid, text, uuid) FROM PUBLI
 GRANT EXECUTE ON FUNCTION public.submit_video_reaction(uuid, text, uuid) TO authenticated;
 
 -- Use the selected plan's configured duration when a VIP payment is approved.
--- Preserve the existing admin authorization, payment review, and renewal behavior.
+-- Preserve admin authorization and payment review; a newly approved VIP starts a fresh term.
 CREATE OR REPLACE FUNCTION public.review_vip_payment(
   p_payment_id uuid,
   p_decision text,
@@ -428,13 +424,8 @@ BEGIN
     ON CONFLICT (member_id) DO UPDATE SET
       plan_id = excluded.plan_id,
       payment_id = excluded.payment_id,
-      started_at = CASE
-        WHEN public.member_vips.expires_at > now()
-          THEN public.member_vips.started_at
-        ELSE now()
-      END,
-      expires_at = greatest(public.member_vips.expires_at, now())
-                   + make_interval(days => v_duration_days),
+      started_at = now(),
+      expires_at = now() + make_interval(days => v_duration_days),
       status = 'active',
       updated_at = now()
     RETURNING id INTO v_member_vip_id;
