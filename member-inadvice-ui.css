@@ -397,3 +397,39 @@
   box-shadow:0 2px 0 #a8c6e6,inset 0 2px 4px rgba(35,70,110,.12)!important;
 }
 @media(prefers-reduced-motion:reduce){#memberDashboard .admin-menu-back{transition:none!important}}
+
+
+/* Clear member identity card: MoraAsa logo, member ID and full name. */
+#memberDashboard .inadvice-profile-identity{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:9px!important;width:100%!important;max-width:520px!important;margin:0 auto 8px!important;
+  padding:24px 18px!important;border:2px solid #9bc7ff!important;border-radius:24px!important;
+  background:linear-gradient(145deg,#ffffff 0%,#edf5ff 58%,#e8eaff 100%)!important;
+  color:#123d82!important;text-align:center!important;
+  box-shadow:inset 0 2px 0 #fff,0 6px 0 #c2d9fa,0 13px 24px #164b8b20!important;
+}
+#memberDashboard .inadvice-profile-logo-wrap{
+  display:grid!important;place-items:center!important;width:86px!important;height:86px!important;
+  padding:10px!important;border:2px solid #fff!important;border-radius:22px!important;
+  background:linear-gradient(145deg,#d9edff,#fff)!important;
+  box-shadow:0 4px 0 #b8d5fa,0 8px 16px #164b8b20!important;
+}
+#memberDashboard .inadvice-profile-logo{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+#memberDashboard .inadvice-profile-brand{color:#0758d5!important;font-size:25px!important;font-weight:950!important;letter-spacing:.3px!important}
+#memberDashboard .inadvice-profile-label{margin-top:5px!important;color:#58739b!important;font-size:11px!important;font-weight:900!important;letter-spacing:1.2px!important}
+#memberDashboard .inadvice-profile-id{
+  display:block!important;width:100%!important;max-width:100%!important;padding:10px 12px!important;
+  overflow-wrap:anywhere!important;border:1px solid #b8d5fa!important;border-radius:12px!important;
+  background:#fff!important;color:#174a8e!important;font-size:13px!important;font-weight:850!important;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important;
+}
+#memberDashboard .inadvice-profile-name{
+  display:block!important;width:100%!important;padding:10px 12px!important;
+  border:1px solid #b8d5fa!important;border-radius:12px!important;
+  background:#fff!important;color:#123d82!important;font-size:20px!important;font-weight:950!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:390px){
+  #memberDashboard .inadvice-profile-identity{padding:20px 13px!important;border-radius:19px!important}
+  #memberDashboard .inadvice-profile-id{font-size:11px!important}
+}
