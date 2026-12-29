@@ -376,3 +376,24 @@
 @media(prefers-reduced-motion:reduce){
   #memberDashboard .inadvice-home-links .inadvice-shortcut{transition:none!important}
 }
+
+
+/* Match the Super Admin's raised blue return button on member and advertiser subpages. */
+#memberDashboard .admin-menu-back{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;min-height:42px!important;margin:0 0 4px!important;padding:10px 16px!important;
+  border:1px solid #b5d2f1!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#ffffff,#dcecff)!important;color:#175f9f!important;
+  font-size:14px!important;font-weight:900!important;cursor:pointer!important;
+  box-shadow:0 5px 0 #a8c6e6,0 8px 14px rgba(30,91,153,.15),inset 0 2px 0 rgba(255,255,255,.95)!important;
+  transition:transform .16s ease,box-shadow .16s ease!important;
+}
+#memberDashboard .admin-menu-back:hover{
+  transform:translateY(-2px)!important;
+  box-shadow:0 7px 0 #a8c6e6,0 11px 17px rgba(30,91,153,.18)!important;
+}
+#memberDashboard .admin-menu-back:active{
+  transform:translateY(3px)!important;
+  box-shadow:0 2px 0 #a8c6e6,inset 0 2px 4px rgba(35,70,110,.12)!important;
+}
+@media(prefers-reduced-motion:reduce){#memberDashboard .admin-menu-back{transition:none!important}}
