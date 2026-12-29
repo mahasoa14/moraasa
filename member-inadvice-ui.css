@@ -325,3 +325,54 @@
 @media(prefers-reduced-motion:reduce){
   #memberDashboard .inadvice-side-link,#memberDashboard .inadvice-shortcut{transition:none!important}
 }
+
+
+/* 3D shortcut typography: STAGIER, VIP and reward history. */
+#memberDashboard .inadvice-home-links .inadvice-shortcut{
+  position:relative!important;isolation:isolate!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-height:82px!important;padding:17px 13px!important;
+  border:1px solid #8fc2ff!important;border-radius:18px!important;
+  background:linear-gradient(155deg,#ffffff 0%,#e7f2ff 48%,#c8e2ff 100%)!important;
+  color:#06449f!important;
+  font-size:clamp(16px,2.2vw,20px)!important;
+  line-height:1.3!important;font-weight:950!important;letter-spacing:.15px!important;
+  text-align:center!important;
+  text-shadow:0 1px 0 #fff,0 2px 0 #b8d5fa,0 3px 5px #174b8b55!important;
+  box-shadow:inset 0 2px 0 #ffffff,0 5px 0 #8db9ed,0 10px 18px #164b8b25!important;
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease!important;
+}
+#memberDashboard .inadvice-home-links .inadvice-shortcut:nth-child(1){
+  border-color:#e5b52c!important;
+  background:linear-gradient(145deg,#fff7c9 0%,#ffdf68 52%,#ffb928 100%)!important;
+  color:#704000!important;
+  text-shadow:0 1px 0 #fff8d8,0 2px 0 #e6ad32,0 3px 5px #81500055!important;
+  box-shadow:inset 0 2px 0 #fffde9,0 5px 0 #d99716,0 10px 18px #9b65002b!important;
+}
+#memberDashboard .inadvice-home-links .inadvice-shortcut:nth-child(2){
+  border-color:#a995ef!important;
+  background:linear-gradient(145deg,#f5efff 0%,#d8caff 52%,#b6a1ff 100%)!important;
+  color:#40218d!important;
+  text-shadow:0 1px 0 #fff,0 2px 0 #b8a4ef,0 3px 5px #40218d55!important;
+  box-shadow:inset 0 2px 0 #fff,0 5px 0 #8f79d5,0 10px 18px #4b31952b!important;
+}
+#memberDashboard .inadvice-home-links .inadvice-shortcut:nth-child(3){
+  border-color:#70c9ad!important;
+  background:linear-gradient(145deg,#eafff5 0%,#bff4dc 52%,#82dfba 100%)!important;
+  color:#075c43!important;
+  text-shadow:0 1px 0 #fff,0 2px 0 #8fd5b7,0 3px 5px #075c4355!important;
+  box-shadow:inset 0 2px 0 #fff,0 5px 0 #54b28f,0 10px 18px #075c432b!important;
+}
+#memberDashboard .inadvice-home-links .inadvice-shortcut:active{
+  transform:translateY(4px)!important;
+  box-shadow:inset 0 2px 0 #ffffff,0 1px 0 #8db9ed,0 4px 9px #164b8b20!important;
+}
+@media(max-width:760px){
+  #memberDashboard .inadvice-home-links .inadvice-shortcut{
+    min-height:76px!important;font-size:18px!important;padding:16px!important;
+    border-radius:17px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #memberDashboard .inadvice-home-links .inadvice-shortcut{transition:none!important}
+}
