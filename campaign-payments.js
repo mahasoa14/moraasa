@@ -66,7 +66,7 @@
     });
     panel.append(wallets);
     const paymentForm=el("form",undefined,"member-proof-form"); paymentForm.id="campaignPaymentForm";
-    const campaignSelect=el("select");campaignSelect.name="campaign_id";campaignSelect.required=true;
+    const campaignSelect=el("select");campaignSelect.name="campaign_id";campaignSelect.required=true;campaignSelect.multiple=true;campaignSelect.size=4;
     const method=el("select");method.name="payment_method";method.required=true;
     [["mvola","MVola"],["airtel_money","Airtel Money"]].forEach(([v,l])=>{const o=el("option",l);o.value=v;method.append(o)});
     const sender=el("input");sender.name="sender_name";sender.required=true;sender.maxLength=150;
@@ -83,9 +83,14 @@
     paymentForm.addEventListener("submit",async ev=>{
       ev.preventDefault();
       const values=Object.fromEntries(new FormData(paymentForm).entries());
+      const selectedOptions=Array.from(campaignSelect.selectedOptions).filter(option=>option.value);
+      const selectedCampaigns=selectedOptions.map(option=>({id:option.value,budget:Number(option.dataset.budget||0)}));
       const amt=Number(values.amount);
-      if(!values.campaign_id||!values.sender_name.trim()||!values.sender_phone.trim()||!values.transaction_reference.trim()||!Number.isSafeInteger(amt)||amt<=0){
-        message.textContent=tr().err+"Hamarino ny saha rehetra.";message.classList.add("error");return;
+      const expectedTotal=selectedCampaigns.reduce((sum,campaign)=>sum+campaign.budget,0);
+      if(!selectedCampaigns.length||!values.sender_name.trim()||!values.sender_phone.trim()||!values.transaction_reference.trim()||
+         !Number.isSafeInteger(amt)||amt<=0||!Number.isSafeInteger(expectedTotal)||amt!==expectedTotal){
+        message.textContent=tr().err+"Safidio ny campagne rehetra tianao hovatsiana vola, ary ampidiro ny fitambaran’ny tetibolan’izy ireo marina.";
+        message.classList.add("error");return;
       }
       if(values.proof_url.trim()){
         try{if(new URL(values.proof_url).protocol!=="https:")throw new Error("https");}
@@ -95,11 +100,12 @@
       const {data:duplicate,error:duplicateError}=await client.from("campaign_payments").select("id").eq("advertiser_id",user.id).eq("transaction_reference",values.transaction_reference.trim()).limit(1);
       if(duplicateError){submit.disabled=false;message.textContent=tr().err+duplicateError.message;message.classList.add("error");return;}
       if(duplicate?.length){submit.disabled=false;message.textContent=tr().err+"Efa nampiasaina tamin'ny fangatahana teo aloha io référence io.";message.classList.add("error");return;}
-      const {error}=await client.from("campaign_payments").insert({
-        campaign_id:values.campaign_id,advertiser_id:user.id,payment_method:values.payment_method,
-        sender_name:values.sender_name.trim(),sender_phone:values.sender_phone.trim(),amount:amt,
+      const paymentRows=selectedCampaigns.map(campaign=>({
+        campaign_id:campaign.id,advertiser_id:user.id,payment_method:values.payment_method,
+        sender_name:values.sender_name.trim(),sender_phone:values.sender_phone.trim(),amount:campaign.budget,
         transaction_reference:values.transaction_reference.trim(),proof_url:values.proof_url.trim()||null,status:"pending"
-      });
+      }));
+      const {error}=await client.from("campaign_payments").insert(paymentRows);
       submit.disabled=false;
       if(error){message.textContent=tr().err+error.message;message.classList.add("error");return;}
       paymentForm.reset();message.textContent=tr().sent;await loadAdvertiser(user);
@@ -135,7 +141,7 @@
     if(cError){message.textContent=tr().err+cError.message;message.classList.add("error");}
     select.replaceChildren();const placeholder=el("option",tr().choose);placeholder.value="";placeholder.disabled=true;placeholder.selected=true;select.append(placeholder);
     const pendingCampaigns=(campaigns||[]).filter(c=>c.status==="pending");
-    pendingCampaigns.forEach(c=>{const o=el("option",c.title+" — "+money(c.budget_total));o.value=c.id;select.append(o)});
+    pendingCampaigns.forEach(c=>{const o=el("option",c.title+" — "+money(c.budget_total));o.value=c.id;o.dataset.budget=String(Number(c.budget_total||0));select.append(o)});
     select.disabled=!pendingCampaigns.length;
     const submit=document.querySelector("#campaignPaymentForm button[type=submit]");if(submit)submit.disabled=!pendingCampaigns.length;
     history.replaceChildren(el("p",tr().loading));
