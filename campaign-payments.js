@@ -129,6 +129,7 @@
     }
     const labels=[w.campaign,w.methodLabel,w.sender,w.phone,w.amount,w.reference,w.proof];
     panel.querySelectorAll("#campaignPaymentForm label").forEach((n,i)=>{if(labels[i])n.textContent=labels[i]});
+    const campaignHint=panel.querySelector("#campaignPaymentForm small");if(campaignHint)campaignHint.textContent=w.chooseCampaigns;
     const submit=panel.querySelector("#campaignPaymentForm button[type=submit]");if(submit)submit.textContent=w.send;
     const historyTitle=panel.querySelector("#campaignPaymentHistory")?.previousElementSibling;if(historyTitle)historyTitle.textContent=w.history;
   }
