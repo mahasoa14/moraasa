@@ -168,7 +168,6 @@
     if (!Number.isFinite(duration) || duration < 9.5 || duration > 10.5) {
       throw new Error(t().videoDuration);
     }
-    if (button) button.disabled = true;
     message(statusNode, t().uploading);
     const ext = file.type === "video/webm" ? "webm" : file.type === "video/quicktime" ? "mov" : "mp4";
     const fileToken = window.crypto?.randomUUID ? window.crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2));
@@ -178,20 +177,13 @@
       cacheControl: "3600",
       upsert: false
     });
-    if (uploadError) {
-      if (button) button.disabled = false;
-      throw uploadError;
-    }
+    if (uploadError) throw uploadError;
     const { error: attachError } = await client.rpc("attach_campaign_video", {
       p_campaign_id: campaignId,
       p_video_path: path,
       p_duration_seconds: 10
     });
-    if (attachError) {
-      if (button) button.disabled = false;
-      throw attachError;
-    }
-    if (button) button.disabled = false;
+    if (attachError) throw attachError;
   }
 
   async function loadAdvertiserCampaigns(user) {
@@ -238,6 +230,7 @@
             message(msg, t().videoRequired, true);
             return;
           }
+          retry.disabled = true;
           try {
             await uploadCampaignVideo(row.id, currentFile, user, msg, retry);
             await loadAdvertiserCampaigns(user);
@@ -245,6 +238,8 @@
             message(msg, t().videoReady);
           } catch (err) {
             message(msg, t().uploadFailed + (err?.message || String(err)), true);
+          } finally {
+            retry.disabled = false;
           }
         });
         card.append(file, retry);
