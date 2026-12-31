@@ -478,12 +478,14 @@
     const campaigns = data || [];
     const ids = campaigns.map(campaign => campaign.id).sort().join(",");
     const remaining = Number(campaigns[0]?.remaining_today ?? 0);
-    if (list.dataset.campaignIds === ids) {
+    const signedAt = Number(list.dataset.signedAt || 0);
+    if (list.dataset.campaignIds === ids && Date.now() - signedAt < 8 * 60 * 1000) {
       message(msg, campaigns.length ? t().remaining + remaining : t().noVideos);
       return;
     }
     list.replaceChildren();
     list.dataset.campaignIds = ids;
+    list.dataset.signedAt = String(Date.now());
     if (!campaigns.length) {
       message(msg, t().noVideos);
       return;
