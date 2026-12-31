@@ -10,7 +10,7 @@
   const words = {
     mg: {
       videoLabel: "Vidéo dokam-barotra (10 segondra, MP4/WebM/MOV)",
-      videoHint: "10 segondra. Habe farany ambony: 50 MB.",
+      videoHint: "10 segondra isaky ny vidéo, 50 MB max. Afaka misafidy vidéo maromaro ianao; zaraina mitovy amin’izy ireo ny tetibola.",
       videoRequired: "Ampidiro ny vidéo 10 segondra.",
       videoInvalid: "Tsy maintsy vidéo MP4, WebM na MOV, ary 50 MB farafahabetsany.",
       videoDuration: "Tokony ho 10 segondra ny vidéo. Jereo ary ahitsio aloha ilay rakitra.",
@@ -43,7 +43,7 @@
     },
     fr: {
       videoLabel: "Vidéo publicitaire (10 secondes, MP4/WebM/MOV)",
-      videoHint: "10 secondes. Taille maximale : 50 Mo.",
+      videoHint: "10 secondes par vidéo, 50 Mo maximum. Plusieurs vidéos possibles ; le budget total est réparti entre elles.",
       videoRequired: "Ajoutez une vidéo de 10 secondes.",
       videoInvalid: "La vidéo doit être au format MP4, WebM ou MOV et ne pas dépasser 50 Mo.",
       videoDuration: "La vidéo doit durer 10 secondes. Vérifiez le fichier.",
@@ -76,7 +76,7 @@
     },
     en: {
       videoLabel: "Advertisement video (10 seconds, MP4/WebM/MOV)",
-      videoHint: "10 seconds. Maximum size: 50 MB.",
+      videoHint: "10 seconds each, 50 MB max. Select multiple videos; the total budget is split between them.",
       videoRequired: "Please add a 10-second video.",
       videoInvalid: "Video must be MP4, WebM or MOV and no larger than 50 MB.",
       videoDuration: "The video must be 10 seconds long. Please check the file.",
@@ -127,6 +127,7 @@
     input.id = "advertiserCampaignVideo";
     input.name = "campaign_video";
     input.accept = "video/mp4,video/webm,video/quicktime";
+    input.multiple = true;
     input.required = true;
     input.setAttribute("aria-describedby", "advertiserCampaignVideoHint");
     const hint = document.createElement("small");
@@ -262,24 +263,27 @@
     const user = userResult.data?.user;
     const msg = document.querySelector("#advertiserCampaignMessage");
     const button = document.querySelector("#advertiserCampaignSubmit");
-    const file = document.querySelector("#advertiserCampaignVideo")?.files?.[0];
+    const files = Array.from(document.querySelector("#advertiserCampaignVideo")?.files || []);
     if (!user) {
       message(msg, t().error + "Tsy tafiditra ny kaonty.", true);
       return;
     }
-    if (!file) {
+    if (!files.length) {
       message(msg, t().videoRequired, true);
       return;
     }
-    if (!validateVideoFile(file)) {
+    if (files.some(file => !validateVideoFile(file))) {
       message(msg, t().videoInvalid, true);
       return;
     }
-    let duration;
-    try { duration = await readDuration(file); }
-    catch (err) { message(msg, t().error + err.message, true); return; }
-    if (!Number.isFinite(duration) || duration < 9.5 || duration > 10.5) {
-      message(msg, t().videoDuration, true);
+    try {
+      const durations = await Promise.all(files.map(readDuration));
+      if (durations.some(duration => !Number.isFinite(duration) || duration < 9.5 || duration > 10.5)) {
+        message(msg, t().videoDuration, true);
+        return;
+      }
+    } catch (err) {
+      message(msg, t().error + err.message, true);
       return;
     }
     const values = Object.fromEntries(new FormData(advertiserForm).entries());
@@ -288,35 +292,41 @@
     const budget = Number(values.budget);
     const reward = Number(values.reward);
     if (!title || !description || !Number.isSafeInteger(budget) || !Number.isSafeInteger(reward) ||
-        budget <= 0 || reward <= 0 || reward > budget) {
-      message(msg, t().error + "Hamarino ny saha sy ny vola.", true);
+        budget <= 0 || reward <= 0 || budget < reward * files.length) {
+      message(msg, t().error + "Hamarino ny saha sy ny tetibola: tokony hahafeno valisoa iray farafahakeliny isaky ny vidéo ny tetibola.", true);
       return;
     }
     button.disabled = true;
+    let completed = 0;
+    let failed = null;
     message(msg, t().loading);
-    const { data: campaign, error } = await client.from("campaigns").insert({
-      advertiser_id: user.id,
-      title,
-      description,
-      budget_total: budget,
-      budget_remaining: budget,
-      reward_per_task: reward,
-      status: "pending"
-    }).select("id").single();
-    if (error || !campaign) {
-      button.disabled = false;
-      message(msg, t().error + (error?.message || "Tsy voatahiry ny campagne."), true);
-      return;
-    }
-    window.dispatchEvent(new Event("moraasa:campaign-updated"));
     try {
-      await uploadCampaignVideo(campaign.id, file, user, msg, button);
+      for (let index = 0; index < files.length; index++) {
+        const share = Math.floor(budget / files.length) + (index < budget % files.length ? 1 : 0);
+        const { data: campaign, error } = await client.from("campaigns").insert({
+          advertiser_id: user.id,
+          title: files.length > 1 ? title + " (" + (index + 1) + "/" + files.length + ")" : title,
+          description,
+          budget_total: share,
+          budget_remaining: share,
+          reward_per_task: reward,
+          status: "pending"
+        }).select("id").single();
+        if (error || !campaign) throw new Error(error?.message || "Tsy voatahiry ny campagne.");
+        window.dispatchEvent(new Event("moraasa:campaign-updated"));
+        await uploadCampaignVideo(campaign.id, files[index], user, msg, button);
+        completed++;
+        message(msg, "Vita ny fampidirana vidéo " + completed + "/" + files.length + "...");
+      }
       advertiserForm.reset();
       await loadAdvertiserCampaigns(user);
-      message(msg, t().campaignSaved);
+      message(msg, t().campaignSaved + " " + completed + " vidéo.");
     } catch (err) {
-      message(msg, t().uploadFailed + (err?.message || String(err)), true);
+      failed = err;
       await loadAdvertiserCampaigns(user);
+      message(msg, "Tafiditra ny vidéo " + completed + "/" + files.length + ". " +
+        t().uploadFailed + (err?.message || String(err)) +
+        " Raha misy campagne tsy mbola misy vidéo dia azonao averina ampidirina ao amin’ny lisitra.", true);
     } finally {
       button.disabled = false;
     }
@@ -460,20 +470,26 @@
     const list = panel.querySelector("#videoTasksList");
     heading.textContent = t().memberTitle;
     intro.textContent = t().memberIntro;
-    list.replaceChildren();
-    message(msg, t().loading);
     const { data, error } = await client.rpc("get_member_video_campaigns");
     if (error) {
       message(msg, t().error + error.message, true);
       return;
     }
-    if (!data?.length) {
+    const campaigns = data || [];
+    const ids = campaigns.map(campaign => campaign.id).sort().join(",");
+    const remaining = Number(campaigns[0]?.remaining_today ?? 0);
+    if (list.dataset.campaignIds === ids) {
+      message(msg, campaigns.length ? t().remaining + remaining : t().noVideos);
+      return;
+    }
+    list.replaceChildren();
+    list.dataset.campaignIds = ids;
+    if (!campaigns.length) {
       message(msg, t().noVideos);
       return;
     }
-    const remaining = Number(data[0].remaining_today ?? 5);
     message(msg, t().remaining + remaining);
-    for (const campaign of data) {
+    for (const campaign of campaigns) {
       const { data: signed, error: signError } = await client.storage.from(bucket)
         .createSignedUrl(campaign.video_path, 600);
       if (signError || !signed?.signedUrl) continue;
@@ -510,8 +526,22 @@
     if (fieldHint) fieldHint.textContent = t().videoHint;
   });
 
+  let activeMemberUser = null;
+  let memberVideoRefreshBusy = false;
+  async function refreshMemberVideos() {
+    if (!activeMemberUser || memberVideoRefreshBusy || document.visibilityState === "hidden") return;
+    memberVideoRefreshBusy = true;
+    try { await loadMemberVideos(activeMemberUser); }
+    finally { memberVideoRefreshBusy = false; }
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") refreshMemberVideos();
+  });
+  window.setInterval(refreshMemberVideos, 15000);
+
   client.auth.onAuthStateChange((_event, session) => {
     const user = session?.user || null;
+    activeMemberUser = user;
     setTimeout(() => route(user), 0);
   });
 })();
