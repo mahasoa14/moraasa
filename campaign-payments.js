@@ -6,7 +6,7 @@
   const text = {
     mg: {
       heading:"Famatsiam-bola ny campagne", intro:"Alefaso amin'ny iray amin'ireto laharana ofisialin'ny MoraAsa ireto ny vola. Tsy mandeha ho azy ny fanamarinana.", walletOwner:"Tompony: Hanitriniaina Mialisoa", copyNumber:"Adikao ny laharana", copied:"Voadika ny laharana!",
-      mvola:"MVola", airtel:"Airtel Money", campaign:"Campagne miandry fandoavana", sender:"Anaran'ny nandefa vola", phone:"Laharana nandefa vola",
+      mvola:"MVola", airtel:"Airtel Money", campaign:"Campagne miandry fandoavana", chooseCampaigns:"Afaka misafidy campagne maromaro miaraka ianao. Ampidiro ny fitambaran’ny tetibola asehon’izy ireo.", sender:"Anaran'ny nandefa vola", phone:"Laharana nandefa vola",
       amount:"Vola nalefa (Ar)", reference:"Référence / laharan'ny transaction", proof:"Rohy porofo (tsy voatery)", send:"Handefa porofo fandoavana",
       history:"Tantaran'ny fandoavana", loading:"Ampidirina...", none:"Mbola tsy misy fandoavana voarakitra.", sent:"Voaray ny porofo. Miandry fanamarinana ny Super Admin.",
       err:"Nisy olana: ", choose:"Safidio ny campagne", status:{pending:"Miandry fanamarinana",confirmed:"Voamarina",rejected:"Nolavina"},
@@ -17,7 +17,7 @@
     },
     fr: {
       heading:"Financement de campagne", intro:"Effectuez le transfert vers l'un des numéros officiels MoraAsa. La vérification n'est pas automatique.", walletOwner:"Titulaire : Hanitriniaina Mialisoa", copyNumber:"Copier le numéro", copied:"Numéro copié !",
-      mvola:"MVola", airtel:"Airtel Money", campaign:"Campagne en attente de paiement", sender:"Nom de l'expéditeur", phone:"Téléphone de l'expéditeur",
+      mvola:"MVola", airtel:"Airtel Money", campaign:"Campagnes en attente de paiement", chooseCampaigns:"Vous pouvez sélectionner plusieurs campagnes. Saisissez le total exact de leurs budgets.", sender:"Nom de l'expéditeur", phone:"Téléphone de l'expéditeur",
       amount:"Montant envoyé (Ar)", reference:"Référence / numéro de transaction", proof:"Lien de preuve (facultatif)", send:"Envoyer la preuve de paiement",
       history:"Historique des paiements", loading:"Chargement...", none:"Aucun paiement enregistré.", sent:"Preuve reçue. En attente de vérification du Super Admin.",
       err:"Une erreur est survenue : ", choose:"Choisir une campagne", status:{pending:"En attente",confirmed:"Confirmé",rejected:"Refusé"},
@@ -28,7 +28,7 @@
     },
     en: {
       heading:"Campaign funding", intro:"Transfer funds to one of these official MoraAsa numbers. Verification is manual, not automatic.", walletOwner:"Account holder: Hanitriniaina Mialisoa", copyNumber:"Copy number", copied:"Number copied!",
-      mvola:"MVola", airtel:"Airtel Money", campaign:"Campaign awaiting payment", sender:"Sender name", phone:"Sender phone number",
+      mvola:"MVola", airtel:"Airtel Money", campaign:"Campaigns awaiting payment", chooseCampaigns:"You can select multiple campaigns. Enter the exact sum of their budgets.", sender:"Sender name", phone:"Sender phone number",
       amount:"Amount sent (Ar)", reference:"Transaction reference", proof:"Proof link (optional)", send:"Submit payment proof",
       history:"Payment history", loading:"Loading...", none:"No payments recorded yet.", sent:"Proof received. Awaiting Super Admin verification.",
       err:"An error occurred: ", choose:"Choose campaign", status:{pending:"Pending review",confirmed:"Confirmed",rejected:"Rejected"},
@@ -75,7 +75,9 @@
     const reference=el("input");reference.name="transaction_reference";reference.required=true;reference.maxLength=180;
     const proof=el("input");proof.name="proof_url";proof.type="url";proof.placeholder="https://";proof.maxLength=1000;
     const submit=el("button",tr().send,"primary-button");submit.type="submit";
-    paymentForm.append(field(tr().campaign,campaignSelect),field(tr().mvola+" / "+tr().airtel,method),field(tr().sender,sender),field(tr().phone,phone),field(tr().amount,amount),field(tr().reference,reference),field(tr().proof,proof),submit);
+    paymentForm.append(field(tr().campaign,campaignSelect));
+    const campaignHint=el("small",tr().chooseCampaigns);paymentForm.append(campaignHint);
+    paymentForm.append(field(tr().mvola+" / "+tr().airtel,method),field(tr().sender,sender),field(tr().phone,phone),field(tr().amount,amount),field(tr().reference,reference),field(tr().proof,proof),submit);
     const message=el("p","","application-message");message.id="campaignPaymentMessage";message.setAttribute("role","status");
     const historyTitle=el("h4",tr().history),history=el("div");history.id="campaignPaymentHistory";
     panel.append(paymentForm,message,historyTitle,history);
