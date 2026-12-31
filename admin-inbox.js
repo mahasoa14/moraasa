@@ -210,8 +210,8 @@
       error = result.error;
     } else if (item.type === "campaignActivation") {
       if (!reject) {
-        if (!item.row.video_path || Number(item.row.video_duration_seconds) !== 15) {
-          setMessage("Tsy azo alefa: tsy mbola misy vidéo 15 segondra voatahiry.", true);
+        if (!item.row.video_path || Number(item.row.video_duration_seconds) !== 10) {
+          setMessage("Tsy azo alefa: tsy mbola misy vidéo 10 segondra voatahiry.", true);
           return;
         }
         const funding = await client.from("campaign_payments").select("amount")
